@@ -36,3 +36,41 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+---
+
+# CleanEZ Workspace Rules
+
+## Tech Stack
+- Next.js (App Router), TypeScript, Tailwind CSS v4.
+- UI Icons: `@phosphor-icons/react` ONLY. Do NOT install `lucide-react`, `heroicons`, or other icon libraries.
+  - In Client Components (`"use client"`), import from `@phosphor-icons/react`.
+  - In Server Components, import from `@phosphor-icons/react/dist/ssr`.
+
+## Design System & Tokens
+- `app/globals.css` is the single source of truth for all colors, typography, spacing, radii, and layout variables (exported from Figma Tokens Studio).
+- NEVER hardcode hex codes, arbitrary pixel font sizes, or random spacing values when a semantic token or theme utility exists in `app/globals.css`.
+- Typography: **Zain** for headings, **Nunito Sans** for body copy (already loaded in `app/layout.tsx`).
+- Build responsive layouts cleanly across Mobile, Tablet, and Desktop breakpoints.
+- Use docs/webcopy.md for all page copy and docs/pricing-spec.md for booking calculator pricing.
+
+## Assets & Media (`public/`)
+- Always check the existing files inside `public/` before referencing an image, icon, or video path. Never invent placeholder URLs.
+- Reuse shared assets from their single source of truth (e.g., testimonial portraits reused as Hero rating avatars, shared room background reused across banners, shared gallery photos reused on About Us).
+- Use Next.js `<Image>` for photos (with `object-cover` and `object-top` for portraits) and `<picture>` for art-directed responsive hero images (`hero-desktop`, `hero-tablet`, `hero-mobile`).
+- Brand Overview uses `<video>` with `autoPlay loop muted playsInline` and a poster image.
+
+## Code-First Visual Elements
+- Do NOT ask for exported image/SVG files for simple UI graphics. Build these in code:
+  - Concentric corner rings (`components/ui/CornerCircles.tsx`) using CSS/inline SVG with semantic token variants (`mint`, `light`, `navy`).
+  - The "5-star promise" circular badge, dark stat cards (`1,200+`, `85%`), rating pill card, and text-readability gradient overlays.
+
+## Component Architecture
+- `components/ui/` — Reusable primitives (`Button`, `CornerCircles`, `Badge`, etc.).
+- `components/layout/` — Global shell (`Navbar`, `Footer`) mounted in `app/layout.tsx`.
+- `components/sections/` — Landing page sections composed inside `app/page.tsx`.
+- Keep components modular, accessible (semantic HTML, proper contrast, `alt` text), and strictly faithful to provided Figma screenshots.
+
+## Motion & Animations (Deferred)
+- Keep interactions minimal during initial layout builds (basic CSS hover/focus transitions only).
+- Do NOT install Framer Motion, GSAP, or other animation libraries yet. A dedicated motion pass will be done later using `jakubkrehel/skills` (`/better-motion`).

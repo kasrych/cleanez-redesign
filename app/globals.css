@@ -1,26 +1,385 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   1. PRIMITIVES, SEMANTIC COLORS, RADII & MOBILE TOKENS (DEFAULT)
+   ========================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- Primitive: Brand Green --- */
+  --primitive-brand-green-50: #aeffd3;
+  --primitive-brand-green-100: #00f8a5;
+  --primitive-brand-green-200: #00d089;
+  --primitive-brand-green-300: #00a86e;
+  --primitive-brand-green-400: #008355;
+  --primitive-brand-green-500: #00603d;
+  --primitive-brand-green-600: #004d30;
+  --primitive-brand-green-700: #003b24;
+  --primitive-brand-green-800: #002a18;
+  --primitive-brand-green-900: #001a0d;
+  --primitive-brand-green-950: #001208;
+
+  /* --- Primitive: Brand Mint --- */
+  --primitive-brand-mint-50: #f8fef9;
+  --primitive-brand-mint-100: #f8fef9;
+  --primitive-brand-mint-200: #e8fbec;
+  --primitive-brand-mint-300: #e0fae6;
+  --primitive-brand-mint-400: #cef8d8;
+  --primitive-brand-mint-500: #c5f7d1;
+  --primitive-brand-mint-600: #77c78d;
+  --primitive-brand-mint-700: #579367;
+  --primitive-brand-mint-800: #376042;
+  --primitive-brand-mint-900: #1b3322;
+  --primitive-brand-mint-950: #0d1d11;
+
+  /* --- Primitive: Brand Yellow --- */
+  --primitive-brand-yellow-50: #ffffff;
+  --primitive-brand-yellow-100: #fffdee;
+  --primitive-brand-yellow-200: #fffadc;
+  --primitive-brand-yellow-300: #fff8c9;
+  --primitive-brand-yellow-400: #fff5b3;
+  --primitive-brand-yellow-500: #fff399;
+  --primitive-brand-yellow-600: #cdbe00;
+  --primitive-brand-yellow-700: #968b00;
+  --primitive-brand-yellow-800: #625b00;
+  --primitive-brand-yellow-900: #332f00;
+  --primitive-brand-yellow-950: #1f1c00;
+
+  /* --- Primitive: Brand Slate --- */
+  --primitive-brand-slate-50: #e3e8f4;
+  --primitive-brand-slate-100: #c4cfe8;
+  --primitive-brand-slate-200: #8aa4d4;
+  --primitive-brand-slate-300: #5b78a8;
+  --primitive-brand-slate-400: #3a4e70;
+  --primitive-brand-slate-500: #1d293d;
+  --primitive-brand-slate-600: #172233;
+  --primitive-brand-slate-700: #131c2b;
+  --primitive-brand-slate-800: #0e1623;
+  --primitive-brand-slate-900: #060b14;
+  --primitive-brand-slate-950: #04070f;
+
+  /* --- Primitive: Neutral --- */
+  --primitive-neutral-00: #ffffff;
+  --primitive-neutral-50: #fafafa;
+  --primitive-neutral-100: #f5f5f5;
+  --primitive-neutral-200: #e5e5e5;
+  --primitive-neutral-300: #d4d4d4;
+  --primitive-neutral-400: #a1a1a1;
+  --primitive-neutral-500: #737373;
+  --primitive-neutral-600: #525252;
+  --primitive-neutral-700: #404040;
+  --primitive-neutral-800: #262626;
+  --primitive-neutral-900: #171717;
+  --primitive-neutral-950: #0a0a0a;
+  --primitive-neutral-1000: #000000;
+
+  /* --- Primitive: Status Yellow & Red --- */
+  --primitive-yellow-500: #fcbc0c;
+  --primitive-red-500: #d83a52;
+  --primitive-red-50: #fcedee;
+
+  /* --- Semantic: Surfaces --- */
+  --surface-primary: var(--primitive-neutral-50);
+  --surface-primary-hover: var(--primitive-neutral-100);
+  --surface-primary-mint: var(--primitive-brand-mint-50);
+  --surface-secondary: var(--primitive-neutral-00);
+  --surface-brand: var(--primitive-brand-slate-500);
+  --surface-accent: var(--primitive-brand-mint-500);
+  --surface-disabled: rgba(212, 212, 212, 0.4);
+
+  /* --- Semantic: Overlays --- */
+  --overlay-mint-tint: rgba(197, 247, 209, 0.8);
+  --overlay-subtle-on-primary: rgba(255, 255, 255, 0.06);
+  --overlay-subtle-on-brand: rgba(232, 251, 236, 0.8);
+  --overlay-subtle-on-brand-navy: rgba(29, 41, 61, 0.7);
+
+  /* --- Semantic: Logo --- */
+  --logo-primary: var(--primitive-brand-slate-500);
+  --logo-accent: var(--primitive-brand-mint-600);
+
+  /* --- Semantic: Text --- */
+  --text-primary: var(--primitive-brand-slate-500);
+  --text-on-primary: var(--primitive-neutral-00);
+  --text-disabled: rgba(29, 41, 61, 0.4);
+  --text-body-primary: var(--primitive-neutral-700);
+  --text-body-secondary: var(--primitive-neutral-500);
+  --text-accent: var(--primitive-brand-mint-800);
+  --text-accent-on-primary: var(--primitive-brand-mint-600);
+  --text-secondary-on-primary: var(--primitive-neutral-200);
+  --text-subtle-accent-on-primary: var(--primitive-brand-mint-500);
+  --text-error: var(--primitive-red-500);
+
+  /* --- Semantic: Buttons --- */
+  --button-primary: var(--primitive-brand-slate-500);
+  --button-primary-hover: var(--primitive-brand-slate-600);
+  --button-secondary: var(--primitive-neutral-00);
+  --button-secondary-hover: var(--primitive-neutral-200);
+  --button-brand: var(--primitive-brand-mint-500);
+  --button-brand-hover: var(--primitive-brand-mint-600);
+  --button-tertiary-hover: rgba(29, 41, 61, 0.05);
+  --button-disabled: var(--primitive-neutral-200);
+
+  /* --- Semantic: Icons --- */
+  --icon-primary: var(--primitive-brand-slate-500);
+  --icon-primary-body: var(--primitive-neutral-800);
+  --icon-primary-secondary: var(--primitive-neutral-500);
+  --icon-on-primary: var(--primitive-neutral-00);
+  --icon-brand: var(--primitive-brand-mint-600);
+  --icon-brand-hover: var(--primitive-brand-mint-800);
+  --icon-warning: var(--primitive-yellow-500);
+  --icon-required: var(--primitive-red-500);
+  --icon-disabled: rgba(29, 41, 61, 0.4);
+
+  /* --- Semantic: Borders --- */
+  --border-primary: var(--primitive-neutral-100);
+  --border-secondary: var(--primitive-neutral-300);
+  --border-on-primary: var(--primitive-neutral-00);
+  --border-subtle-on-primary: rgba(255, 255, 255, 0.12);
+  --border-brand-mint: var(--primitive-brand-mint-600);
+  --border-brand-navy: var(--primitive-brand-slate-500);
+  --border-error: var(--primitive-red-500);
+  --border-disabled: rgba(29, 41, 61, 0.1);
+
+  /* --- Primitive: Spacing Scale --- */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-80: 80px;
+  --space-88: 88px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-140: 140px;
+
+  /* --- Radius Tokens --- */
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-pill: 100px;
+
+  /* --- Typography Scale (Mobile Default) --- */
+  --fs-display: 48px;      --lh-display: 52px;
+  --fs-h0: 44px;           --lh-h0: 48px;
+  --fs-h1: 40px;           --lh-h1: 48px;
+  --fs-h2: 34px;           --lh-h2: 40px;
+  --fs-h3: 30px;           --lh-h3: 36px;
+  --fs-h4: 28px;           --lh-h4: 36px;
+  --fs-h5: 26px;           --lh-h5: 34px;
+  --fs-h6: 20px;           --lh-h6: 30px;
+  --fs-tagline: 18px;      --lh-tagline: 26px;
+
+  --fs-body-xl: 20px;      --lh-body-xl: 32px;
+  --fs-body-lg: 18px;      --lh-body-lg: 28px;
+  --fs-body-md: 16px;      --lh-body-md: 26px;
+  --fs-body-reg: 14px;     --lh-body-reg: 24px;
+  --fs-body-sm: 12px;      --lh-body-sm: 20px;
+  --fs-body-tiny: 10px;    --lh-body-tiny: 18px;
+
+  /* --- Semantic Spacing (Mobile Default) --- */
+  --padding-horizontal: var(--space-20);
+  --padding-vertical: var(--space-20);
+  --card-padding: var(--space-20);
+  --card-padding-x: var(--space-20);
+  --card-padding-y: var(--space-20);
+  --card-padding-all: var(--space-20);
+  --section-intro-gap: var(--space-8);
+  --body-gap: var(--space-20);
+  --accordion-gap: var(--space-8);
+  --avatar-size: 32px;
+  --icon-button-size: 32px;
+  --stats-bar-gap: var(--space-40);
+  --stats-bar-top-padding: 92.5px;
+  --brand-intro-top-padding: var(--space-40);
+  --brand-intro-media-height: 400px;
+  --how-it-works-card-gap: 40px;
+  --how-it-works-card-2-pt: var(--space-0);
+  --how-it-works-card-3-pt: var(--space-0);
+  --how-it-works-card-4-pt: var(--space-0);
+  --testimonial-photo-height: 120px;
+  --footer-brand-right-padding: var(--space-0);
+
+  /* --- Booking Form Spacing (Mobile Default) --- */
+  --booking-card-padding: var(--space-20);
+  --booking-card-inner-padding: var(--space-16);
+  --booking-card-gap: var(--space-8);
+  --booking-inner-card-gap: var(--space-8);
+  --booking-quantity-card-padding: var(--space-12);
+  --booking-icon-size: 16px;
+  --booking-form-padding: var(--space-0);
+  --booking-progress-padding: 0px;
+  --booking-input-field-gap: var(--space-12);
+  --booking-indent: var(--space-40);
+  --booking-brand-icon-height: 20px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* ==========================================================================
+   2. TABLET MODE (>= 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --padding-horizontal: var(--space-40);
+    --padding-vertical: var(--space-40);
+    --card-padding-all: var(--space-40);
+    --accordion-gap: var(--space-12);
+    --brand-intro-top-padding: var(--space-80);
+    --testimonial-photo-height: 205px;
+    --footer-brand-right-padding: var(--space-24);
+
+    --booking-card-inner-padding: var(--space-20);
+    --booking-card-gap: var(--space-12);
+    --booking-inner-card-gap: var(--space-16);
+    --booking-quantity-card-padding: var(--space-16);
+    --booking-icon-size: 24px;
+    --booking-form-padding: var(--space-40);
+    --booking-progress-padding: 80px;
+    --booking-input-field-gap: var(--space-16);
+    --booking-indent: var(--space-48);
+    --booking-brand-icon-height: 40px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   3. DESKTOP MODE (>= 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  :root {
+    /* --- Typography Scale (Desktop) --- */
+    --fs-display: 72px;      --lh-display: 72px;
+    --fs-h0: 64px;           --lh-h0: 64px;
+    --fs-h1: 60px;           --lh-h1: 72px;
+    --fs-h2: 50px;           --lh-h2: 60px;
+    --fs-h3: 41px;           --lh-h3: 49px;
+    --fs-h4: 35px;           --lh-h4: 45px;
+    --fs-h5: 29px;           --lh-h5: 38px;
+    --fs-h6: 24px;           --lh-h6: 34px;
+    --fs-tagline: 20px;      --lh-tagline: 30px;
+
+    --fs-body-xl: 24px;      --lh-body-xl: 36px;
+    --fs-body-lg: 20px;      --lh-body-lg: 30px;
+    --fs-body-md: 18px;      --lh-body-md: 27px;
+    --fs-body-reg: 16px;     --lh-body-reg: 24px;
+    --fs-body-sm: 14px;      --lh-body-sm: 21px;
+    --fs-body-tiny: 12px;    --lh-body-tiny: 18px;
+
+    /* --- Semantic Spacing (Desktop) --- */
+    --padding-horizontal: var(--space-80);
+    --padding-vertical: var(--space-96);
+    --card-padding: var(--space-32);
+    --card-padding-x: var(--space-24);
+    --card-padding-y: var(--space-24);
+    --card-padding-all: var(--space-80);
+    --section-intro-gap: var(--space-24);
+    --body-gap: var(--space-24);
+    --avatar-size: 48px;
+    --icon-button-size: 40px;
+    --stats-bar-gap: var(--space-64);
+    --stats-bar-top-padding: 125.7px;
+    --brand-intro-top-padding: var(--space-120);
+    --brand-intro-media-height: 630px;
+    --how-it-works-card-gap: 80px;
+    --how-it-works-card-2-pt: var(--space-24);
+    --how-it-works-card-3-pt: var(--space-48);
+    --how-it-works-card-4-pt: var(--space-72);
+    --testimonial-photo-height: 240px;
+    --footer-brand-right-padding: var(--space-0);
+    --booking-progress-padding: 240px;
+  }
+}
+
+/* ==========================================================================
+   4. TAILWIND V4 THEME MAPPING
+   ========================================================================== */
+@theme inline {
+  /* Fonts */
+  --font-heading: var(--font-zain), sans-serif;
+  --font-body: var(--font-nunito-sans), sans-serif;
+
+  /* Semantic Surfaces */
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-primary-hover: var(--surface-primary-hover);
+  --color-surface-primary-mint: var(--surface-primary-mint);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-brand: var(--surface-brand);
+  --color-surface-accent: var(--surface-accent);
+  --color-surface-disabled: var(--surface-disabled);
+
+  /* Semantic Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-on-primary: var(--text-on-primary);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-body-primary: var(--text-body-primary);
+  --color-text-body-secondary: var(--text-body-secondary);
+  --color-text-accent: var(--text-accent);
+  --color-text-accent-on-primary: var(--text-accent-on-primary);
+  --color-text-secondary-on-primary: var(--text-secondary-on-primary);
+  --color-text-subtle-accent-on-primary: var(--text-subtle-accent-on-primary);
+  --color-text-error: var(--text-error);
+
+  /* Semantic Buttons */
+  --color-button-primary: var(--button-primary);
+  --color-button-primary-hover: var(--button-primary-hover);
+  --color-button-secondary: var(--button-secondary);
+  --color-button-secondary-hover: var(--button-secondary-hover);
+  --color-button-brand: var(--button-brand);
+  --color-button-brand-hover: var(--button-brand-hover);
+  --color-button-tertiary-hover: var(--button-tertiary-hover);
+  --color-button-disabled: var(--button-disabled);
+
+  /* Semantic Icons */
+  --color-icon-primary: var(--icon-primary);
+  --color-icon-primary-body: var(--icon-primary-body);
+  --color-icon-primary-secondary: var(--icon-primary-secondary);
+  --color-icon-on-primary: var(--icon-on-primary);
+  --color-icon-brand: var(--icon-brand);
+  --color-icon-brand-hover: var(--icon-brand-hover);
+  --color-icon-warning: var(--icon-warning);
+  --color-icon-required: var(--icon-required);
+  --color-icon-disabled: var(--icon-disabled);
+
+  /* Semantic Borders */
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-on-primary: var(--border-on-primary);
+  --color-border-subtle-on-primary: var(--border-subtle-on-primary);
+  --color-border-brand-mint: var(--border-brand-mint);
+  --color-border-brand-navy: var(--border-brand-navy);
+  --color-border-error: var(--border-error);
+  --color-border-disabled: var(--border-disabled);
+
+  /* Semantic Overlays & Brand */
+  --color-overlay-mint-tint: var(--overlay-mint-tint);
+  --color-overlay-subtle-on-primary: var(--overlay-subtle-on-primary);
+  --color-overlay-subtle-on-brand: var(--overlay-subtle-on-brand);
+  --color-overlay-subtle-on-brand-navy: var(--overlay-subtle-on-brand-navy);
+  --color-logo-primary: var(--logo-primary);
+  --color-logo-accent: var(--logo-accent);
+
+  /* Radii */
+  --radius-2: var(--radius-2);
+  --radius-4: var(--radius-4);
+  --radius-8: var(--radius-8);
+  --radius-12: var(--radius-12);
+  --radius-pill: var(--radius-pill);
+}
+
+/* ==========================================================================
+   5. BASE HEADING DEFAULTS
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+  }
 }

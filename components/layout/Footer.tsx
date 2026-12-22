@@ -68,11 +68,11 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
           <div className="flex flex-1 flex-col gap-[var(--space-12)]">
             <h3
               id="footer-newsletter-heading"
-              className="font-heading font-bold text-[length:var(--fs-h4)] leading-[var(--lh-h4)] text-text-accent-on-primary"
+              className="type-h4 text-text-accent-on-primary"
             >
               Get Cleaning Promos &amp; Updates
             </h3>
-            <p className="font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-secondary-on-primary">
+            <p className="type-body-regular text-text-secondary-on-primary">
               Join our mailing list for seasonal deep-clean discounts, new
               service areas, and home care tips.
             </p>
@@ -94,11 +94,11 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
                 required
                 aria-label="Email address"
                 placeholder="Enter your email address"
-                className="h-12 w-full rounded-4 border border-border-primary bg-surface-primary pl-[var(--space-16)] pr-[var(--space-12)] py-[var(--space-4)] font-body text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary placeholder:text-text-body-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-mint lg:w-[300px]"
+                className="type-body-regular h-12 w-full rounded-4 border border-border-primary bg-surface-primary pl-[var(--space-16)] pr-[var(--space-12)] py-[var(--space-4)] text-text-primary placeholder:text-text-body-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-mint lg:w-[300px]"
               />
               <button
                 type="submit"
-                className="inline-flex h-12 min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-brand px-[var(--space-24)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary transition-colors duration-200 hover:bg-button-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary lg:w-auto"
+                className="type-body-regular inline-flex h-12 min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-brand px-[var(--space-24)] font-bold text-text-primary transition-colors duration-200 hover:bg-button-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary lg:w-auto"
               >
                 <span>Subscribe</span>
                 <ArrowRight size={20} weight="regular" aria-hidden="true" />
@@ -108,7 +108,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
             {subscribedEmail && (
               <p
                 role="status"
-                className="font-body text-[length:var(--fs-body-sm)] leading-[var(--lh-body-sm)] text-text-subtle-accent-on-primary"
+                className="type-body-sm text-text-subtle-accent-on-primary"
               >
                 Thanks for subscribing! We&apos;ll send promos &amp; updates to{" "}
                 {subscribedEmail}.
@@ -127,7 +127,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
         <div className="grid w-full grid-cols-1 gap-[var(--space-40)] py-[var(--space-40)] md:grid-cols-2 lg:grid-cols-4 lg:pb-[var(--space-24)]">
           {/* Column 1: Brand Summary & Socials */}
           <div className="flex flex-col items-start gap-[var(--space-16)]">
-            <p className="font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-secondary-on-primary">
+            <p className="type-body-regular text-text-secondary-on-primary">
               Reliable residential, turnover, and commercial cleaning across
               Metro Manila. Upfront online pricing, background-checked cleaners,
               and all supplies included.
@@ -150,7 +150,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
 
           {/* Column 2: Services */}
           <div className="flex flex-col items-start gap-[var(--space-16)]">
-            <h4 className="font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-on-primary">
+            <h4 className="type-body-regular font-bold text-text-on-primary">
               Services
             </h4>
             <ul className="flex flex-col gap-[var(--space-8)] lg:gap-[var(--space-12)]">
@@ -158,7 +158,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="rounded-4 font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
+                    className="type-body-regular rounded-4 text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
                   >
                     {item.label}
                   </Link>
@@ -169,7 +169,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
 
           {/* Column 3: Quick Links */}
           <div className="flex flex-col items-start gap-[var(--space-16)]">
-            <h4 className="font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-on-primary">
+            <h4 className="type-body-regular font-bold text-text-on-primary">
               Quick Links
             </h4>
             <ul className="flex flex-col gap-[var(--space-8)] lg:gap-[var(--space-12)]">
@@ -177,7 +177,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="rounded-4 font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
+                    className="type-body-regular rounded-4 text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
                   >
                     {item.label}
                   </Link>
@@ -188,14 +188,14 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
 
           {/* Column 4: Contact Us & Dispatch Hours */}
           <div className="flex flex-col items-start gap-[var(--space-12)]">
-            <h4 className="font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-on-primary">
+            <h4 className="type-body-regular font-bold text-text-on-primary">
               Contact Us
             </h4>
 
             <div className="flex flex-col gap-[var(--space-12)]">
               <a
                 href="tel:+639218546737"
-                className="flex items-center gap-[var(--space-8)] rounded-4 font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
+                className="type-body-regular flex items-center gap-[var(--space-8)] rounded-4 text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
               >
                 <PhoneCall
                   size={24}
@@ -208,7 +208,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
 
               <a
                 href="mailto:info.cleanez24@gmail.com"
-                className="flex items-center gap-[var(--space-8)] rounded-4 font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
+                className="type-body-regular flex items-center gap-[var(--space-8)] rounded-4 text-text-secondary-on-primary transition-colors duration-200 hover:text-text-accent-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
               >
                 <EnvelopeSimple
                   size={24}
@@ -219,7 +219,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
                 <span className="break-all">info.cleanez24@gmail.com</span>
               </a>
 
-              <div className="flex items-start gap-[var(--space-8)] font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-secondary-on-primary">
+              <div className="type-body-regular flex items-start gap-[var(--space-8)] text-text-secondary-on-primary">
                 <MapPin
                   size={24}
                   weight="regular"
@@ -231,10 +231,10 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
             </div>
 
             <div className="flex w-full max-w-[276px] flex-col gap-[var(--space-8)] rounded-8 border border-border-subtle-on-primary bg-overlay-subtle-on-primary p-[var(--space-12)]">
-              <p className="font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-accent-on-primary">
+              <p className="type-body-regular font-bold text-text-accent-on-primary">
                 Dispatch Hours
               </p>
-              <div className="flex flex-col gap-[var(--space-4)] font-body font-normal text-[length:var(--fs-body-sm)] leading-[var(--lh-body-sm)] text-text-secondary-on-primary">
+              <div className="type-body-sm flex flex-col gap-[var(--space-4)] text-text-secondary-on-primary">
                 <p>Mon to Sat: 7:00 AM to 8:00 PM</p>
                 <p>Sun &amp; After-Hours: Scheduled bookings</p>
               </div>
@@ -260,7 +260,7 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
         />
 
         {/* Legal Bar */}
-        <div className="flex w-full flex-col items-start gap-[var(--space-8)] py-[var(--space-24)] font-body font-normal text-[length:var(--fs-body-sm)] leading-[var(--lh-body-sm)] text-text-secondary-on-primary md:flex-row md:items-center md:justify-between">
+        <div className="type-body-sm flex w-full flex-col items-start gap-[var(--space-8)] py-[var(--space-24)] text-text-secondary-on-primary md:flex-row md:items-center md:justify-between">
           <p>© 2026 CleanEZ Philippines. All rights reserved.</p>
           <div className="flex items-center gap-[var(--space-24)] whitespace-nowrap">
             <Link

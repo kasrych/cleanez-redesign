@@ -52,11 +52,11 @@ export default function AverageRating({ className = "" }: AverageRatingProps) {
             aria-hidden="true"
             className="shrink-0 text-icon-warning"
           />
-          <p className="font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary">
+          <p className="type-body-regular font-bold text-text-primary">
             4.9/5 average
           </p>
         </div>
-        <p className="font-body font-normal text-[length:var(--fs-body-sm)] leading-[var(--lh-body-sm)] text-text-body-primary">
+        <p className="type-body-sm text-text-body-primary">
           across 1,200+ spotless spaces
         </p>
       </div>

@@ -15,7 +15,7 @@ function HeroContent({ variant }: { variant: "base" | "navy" }) {
     <div className="mx-auto flex w-full max-w-[1679px] flex-1 flex-col gap-[var(--space-40)] px-[var(--padding-horizontal)] pt-[var(--space-120)] pb-[var(--space-24)] md:pb-[var(--space-40)] lg:justify-between lg:gap-0 lg:pb-[var(--space-80)]">
       {/* Body Copy (below CTA on mobile/tablet; top-left on desktop) */}
       <p
-        className={`order-2 max-w-[366px] font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] lg:order-1 lg:max-w-[280px] ${textColor}`}
+        className={`type-body-regular order-2 max-w-[366px] lg:order-1 lg:max-w-[280px] ${textColor}`}
       >
         {HERO_BODY}
       </p>
@@ -25,22 +25,15 @@ function HeroContent({ variant }: { variant: "base" | "navy" }) {
         {/* Headline + Primary CTA (top on mobile/tablet; bottom-left on desktop) */}
         <div className="order-1 flex w-full max-w-[366px] flex-col items-start gap-[var(--space-24)] lg:order-none lg:max-w-[575px]">
           {isNavy ? (
-            <p
-              className={`font-heading font-normal text-[length:var(--fs-display)] leading-[var(--lh-display)] ${textColor}`}
-            >
-              {HERO_HEADLINE}
-            </p>
+            <p className={`type-display ${textColor}`}>{HERO_HEADLINE}</p>
           ) : (
-            <h1
-              id="hero-heading"
-              className={`font-heading font-normal text-[length:var(--fs-display)] leading-[var(--lh-display)] ${textColor}`}
-            >
+            <h1 id="hero-heading" className={`type-display ${textColor}`}>
               {HERO_HEADLINE}
             </h1>
           )}
 
           {isNavy ? (
-            <div className="inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-primary py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-subtle-accent-on-primary">
+            <div className="type-body-regular inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-primary py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-bold text-text-subtle-accent-on-primary">
               <span className="whitespace-nowrap">Explore Services</span>
               <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-brand text-icon-primary lg:size-10">
                 <ArrowRight
@@ -53,7 +46,7 @@ function HeroContent({ variant }: { variant: "base" | "navy" }) {
           ) : (
             <Link
               href="#services"
-              className="inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-brand py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary transition-colors duration-200 hover:bg-button-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
+              className="type-body-regular inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-brand py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-bold text-text-primary transition-colors duration-200 hover:bg-button-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
             >
               <span className="whitespace-nowrap">Explore Services</span>
               <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-primary text-icon-on-primary lg:size-10">

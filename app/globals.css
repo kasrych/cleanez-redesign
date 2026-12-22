@@ -383,3 +383,128 @@
     color: var(--text-primary);
   }
 }
+
+/* ==========================================================================
+   6. COMPOSITE TYPOGRAPHY UTILITIES (FIGMA TEXT STYLES)
+   ========================================================================== */
+/* --- Headings (Zain) --- */
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-h0 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h0);
+  line-height: var(--lh-h0);
+  font-weight: var(--tw-font-weight, 800);
+  letter-spacing: 0;
+}
+
+@utility type-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-h2 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-h3 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--tw-font-weight, 700);
+  letter-spacing: 0;
+}
+
+@utility type-h4 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  font-weight: var(--tw-font-weight, 700);
+  letter-spacing: 0;
+}
+
+@utility type-h5 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h5);
+  line-height: var(--lh-h5);
+  font-weight: var(--tw-font-weight, 700);
+  letter-spacing: 0;
+}
+
+@utility type-h6 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h6);
+  line-height: var(--lh-h6);
+  font-weight: var(--tw-font-weight, 700);
+  letter-spacing: 0;
+}
+
+@utility type-tagline {
+  font-family: var(--font-heading);
+  font-size: var(--fs-tagline);
+  line-height: var(--lh-tagline);
+  font-weight: var(--tw-font-weight, 700);
+  letter-spacing: 0;
+}
+
+/* --- Body (Nunito Sans — composable with font-medium, font-bold, italic) --- */
+@utility type-body-xl {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-xl);
+  line-height: var(--lh-body-xl);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-body-md {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body-md);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-body-regular {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-reg);
+  line-height: var(--lh-body-reg);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-body-sm {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-body-sm);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}
+
+@utility type-body-tiny {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-tiny);
+  line-height: var(--lh-body-tiny);
+  font-weight: var(--tw-font-weight, 400);
+  letter-spacing: 0;
+}

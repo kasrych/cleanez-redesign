@@ -51,6 +51,9 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - `app/globals.css` is the single source of truth for all colors, typography, spacing, radii, and layout variables (exported from Figma Tokens Studio).
 - NEVER hardcode hex codes, arbitrary pixel font sizes, or random spacing values when a semantic token or theme utility exists in `app/globals.css`.
 - Typography: **Zain** for headings, **Nunito Sans** for body copy (already loaded in `app/layout.tsx`).
+- **Composite Typography Classes (Strict Rule):** ALWAYS use the official responsive `.type-*` utilities defined in `app/globals.css` instead of raw `text-[...]` / `leading-[...]` / `font-heading` / `font-body` combinations:
+  - **Headings (`Zain`):** `type-display` (400), `type-h0` (800), `type-h1` (400), `type-h2` (400), `type-h3` (700), `type-h4` (700), `type-h5` (700), `type-h6` (700), `type-tagline` (700).
+  - **Body (`Nunito Sans`):** `type-body-xl`, `type-body-lg`, `type-body-md`, `type-body-regular`, `type-body-sm`, `type-body-tiny` (default 400; compose with `font-medium`, `font-bold`, and `italic` for all 6 Figma Body weight/style variants).
 - Build responsive layouts cleanly across Mobile, Tablet, and Desktop breakpoints.
 - Use docs/webcopy.md for all page copy and docs/pricing-spec.md for booking calculator pricing.
 

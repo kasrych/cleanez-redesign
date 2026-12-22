@@ -52,10 +52,10 @@ export default function FooterBanner() {
           {/* Copy + CTA (top on mobile; flex-1 beside cleaners on md+) */}
           <div className="relative z-10 flex w-full flex-col items-start justify-center gap-[var(--space-20)] p-[var(--space-20)] md:flex-1 md:gap-[var(--space-16)] md:px-[var(--space-24)] md:py-[var(--space-20)] lg:gap-[var(--space-24)] lg:px-[var(--space-32)] lg:py-[var(--space-32)] xl:px-[var(--space-48)] xl:py-[var(--space-48)]">
             <div className="flex w-full flex-col gap-[var(--space-12)] lg:gap-[var(--space-16)]">
-              <h2 className="font-heading font-normal text-[length:var(--fs-h2)] leading-[var(--lh-h2)] text-text-primary md:text-[length:var(--fs-h3)] md:leading-[var(--lh-h3)] xl:text-[length:var(--fs-h2)] xl:leading-[var(--lh-h2)]">
+              <h2 className="type-h2 md:type-h3 xl:type-h2 font-normal text-text-primary">
                 Join thousands of happy clients and book today.
               </h2>
-              <p className="font-body font-normal text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-body-primary">
+              <p className="type-body-regular text-text-body-primary">
                 See your exact rate in under 60 seconds, pick a time slot that
                 fits your schedule, and let our equipped local team handle the
                 work.
@@ -64,7 +64,7 @@ export default function FooterBanner() {
 
             <Link
               href="/book"
-              className="inline-flex h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-primary px-[var(--space-24)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+              className="type-body-regular inline-flex h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-primary px-[var(--space-24)] font-bold text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
             >
               <span>Book a Clean Today</span>
               <ArrowRight size={20} weight="regular" aria-hidden="true" />

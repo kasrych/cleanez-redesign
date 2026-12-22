@@ -149,7 +149,7 @@ export default function Navbar() {
             className={`inline-flex items-center gap-[var(--space-12)] justify-self-start rounded-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${logoColorClass}`}
           >
             <BrandLogo className="size-10 shrink-0 lg:size-14" />
-            <span className="hidden font-heading font-bold text-[length:var(--fs-h5)] leading-[var(--lh-h5)] lg:inline">
+            <span className="type-h5 hidden lg:inline">
               CleanEZ
             </span>
           </Link>
@@ -163,7 +163,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`whitespace-nowrap rounded-4 font-body font-medium text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${linkColorClass}`}
+                className={`type-body-regular whitespace-nowrap rounded-4 font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${linkColorClass}`}
               >
                 {link.label}
               </Link>
@@ -174,7 +174,7 @@ export default function Navbar() {
           <div className="flex items-center justify-self-end">
             <Link
               href="/book"
-              className="hidden h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-primary px-[var(--space-24)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy lg:inline-flex"
+              className="type-body-regular hidden h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-primary px-[var(--space-24)] font-bold text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy lg:inline-flex"
             >
               Book an Appointment
             </Link>
@@ -212,7 +212,7 @@ export default function Navbar() {
               {/* Left: Navy Logo + Wordmark */}
               <div className="inline-flex items-center gap-[var(--space-12)] justify-self-start text-text-primary">
                 <BrandLogo className="size-10 shrink-0 lg:size-14" />
-                <span className="hidden font-heading font-bold text-[length:var(--fs-h5)] leading-[var(--lh-h5)] lg:inline">
+                <span className="type-h5 hidden lg:inline">
                   CleanEZ
                 </span>
               </div>
@@ -222,7 +222,7 @@ export default function Navbar() {
                 {NAV_LINKS.map((link) => (
                   <span
                     key={link.href}
-                    className="whitespace-nowrap font-body font-medium text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary"
+                    className="type-body-regular whitespace-nowrap font-medium text-text-primary"
                   >
                     {link.label}
                   </span>
@@ -231,7 +231,7 @@ export default function Navbar() {
 
               {/* Right: Inverted Brand-Mint CTA (lg+) & Navy Hamburger (< lg) */}
               <div className="flex items-center justify-self-end">
-                <span className="hidden h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-brand px-[var(--space-24)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary lg:inline-flex">
+                <span className="type-body-regular hidden h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-brand px-[var(--space-24)] font-bold text-text-primary lg:inline-flex">
                   Book an Appointment
                 </span>
 
@@ -259,7 +259,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={closeMenu}
-                    className="flex min-h-12 w-full items-center rounded-4 py-[var(--space-12)] font-body font-medium text-[length:var(--fs-body-lg)] leading-[var(--lh-body-lg)] text-text-primary transition-colors duration-200 hover:text-text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+                    className="type-body-lg flex min-h-12 w-full items-center rounded-4 py-[var(--space-12)] font-medium text-text-primary transition-colors duration-200 hover:text-text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
                   >
                     {link.label}
                   </Link>
@@ -276,7 +276,7 @@ export default function Navbar() {
               <Link
                 href="/book"
                 onClick={closeMenu}
-                className="inline-flex h-12 min-h-12 w-full items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-primary px-[var(--space-24)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+                className="type-body-regular inline-flex h-12 min-h-12 w-full items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-primary px-[var(--space-24)] font-bold text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
               >
                 Book an Appointment
               </Link>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Zain, Nunito_Sans } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 const zain = Zain({
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="bg-surface-primary text-text-body-primary font-body antialiased">
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

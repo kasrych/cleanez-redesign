@@ -40,9 +40,15 @@ function HeroContent({ variant }: { variant: "base" | "navy" }) {
           )}
 
           {isNavy ? (
-            <div className="invisible inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)]">
+            <div className="inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-primary py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-subtle-accent-on-primary">
               <span className="whitespace-nowrap">Explore Services</span>
-              <span className="inline-flex size-7 shrink-0 items-center justify-center lg:size-10" />
+              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-brand text-icon-primary lg:size-10">
+                <ArrowRight
+                  weight="bold"
+                  aria-hidden="true"
+                  className="size-4 lg:size-5"
+                />
+              </span>
             </div>
           ) : (
             <Link

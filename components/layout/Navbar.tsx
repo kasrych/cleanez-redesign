@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const NAV_LINKS = [
   { label: "Services", href: "/#services" },
@@ -16,6 +17,7 @@ const TOP_THRESHOLD = 10;
 const HIDE_THRESHOLD = 40;
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
@@ -100,8 +102,19 @@ export default function Navbar() {
   const isShown =
     isMenuOpen || isAtTop || isVisible || isHoveringTopZone || isHoveringHeader;
   const hasSurfaceFill = isMenuOpen || !isAtTop;
+  const isHeroTransparent = pathname === "/" && !hasSurfaceFill;
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  const logoColorClass = isHeroTransparent
+    ? "text-text-on-primary"
+    : "text-text-primary";
+  const linkColorClass = isHeroTransparent
+    ? "text-text-on-primary hover:text-text-subtle-accent-on-primary"
+    : "text-text-primary hover:text-text-accent";
+  const menuIconColorClass = isHeroTransparent
+    ? "text-icon-on-primary"
+    : "text-icon-primary";
 
   return (
     <>
@@ -126,24 +139,17 @@ export default function Navbar() {
           isMenuOpen ? "flex h-dvh flex-col lg:block lg:h-auto" : "",
         ].join(" ")}
       >
-        {/* Top Bar */}
-        <div className="mx-auto flex w-full max-w-[1679px] shrink-0 items-center justify-between px-[var(--padding-horizontal)] py-[var(--space-16)] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        {/* Top Bar (Base Layer) */}
+        <div className="relative mx-auto flex w-full max-w-[1679px] shrink-0 items-center justify-between px-[var(--padding-horizontal)] py-[var(--space-16)] lg:grid lg:grid-cols-[1fr_auto_1fr]">
           {/* Left: Logo (+ Wordmark on lg+) */}
           <Link
             href="/"
             onClick={closeMenu}
             aria-label="CleanEZ home"
-            className="inline-flex items-center gap-[var(--space-12)] justify-self-start rounded-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+            className={`inline-flex items-center gap-[var(--space-12)] justify-self-start rounded-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${logoColorClass}`}
           >
-            <Image
-              src="/icons/logo.svg"
-              alt=""
-              width={56}
-              height={56}
-              priority
-              className="size-10 shrink-0 lg:size-14"
-            />
-            <span className="hidden font-heading font-bold text-[length:var(--fs-h5)] leading-[var(--lh-h5)] text-text-primary lg:inline">
+            <BrandLogo className="size-10 shrink-0 lg:size-14" />
+            <span className="hidden font-heading font-bold text-[length:var(--fs-h5)] leading-[var(--lh-h5)] lg:inline">
               CleanEZ
             </span>
           </Link>
@@ -157,7 +163,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap rounded-4 font-body font-medium text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary transition-colors duration-200 hover:text-text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+                className={`whitespace-nowrap rounded-4 font-body font-medium text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${linkColorClass}`}
               >
                 {link.label}
               </Link>
@@ -181,7 +187,7 @@ export default function Navbar() {
               aria-label={
                 isMenuOpen ? "Close navigation menu" : "Open navigation menu"
               }
-              className="inline-flex size-8 items-center justify-center rounded-4 text-icon-primary transition-colors duration-200 hover:bg-button-tertiary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy lg:hidden"
+              className={`inline-flex size-8 items-center justify-center rounded-4 transition-colors duration-200 hover:bg-button-tertiary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy lg:hidden ${menuIconColorClass}`}
             >
               {isMenuOpen ? (
                 <X size={32} weight="regular" aria-hidden="true" />
@@ -191,6 +197,51 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Hero Spotlight Reveal Overlay Layer (homepage transparent top state only) */}
+        {isHeroTransparent && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 select-none"
+            style={{
+              clipPath:
+                "circle(var(--hero-spot-r, 0px) at var(--hero-spot-vx, -999px) var(--hero-spot-vy, -999px))",
+            }}
+          >
+            <div className="mx-auto flex w-full max-w-[1679px] shrink-0 items-center justify-between px-[var(--padding-horizontal)] py-[var(--space-16)] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+              {/* Left: Navy Logo + Wordmark */}
+              <div className="inline-flex items-center gap-[var(--space-12)] justify-self-start text-text-primary">
+                <BrandLogo className="size-10 shrink-0 lg:size-14" />
+                <span className="hidden font-heading font-bold text-[length:var(--fs-h5)] leading-[var(--lh-h5)] lg:inline">
+                  CleanEZ
+                </span>
+              </div>
+
+              {/* Center: Navy Desktop Navigation Links */}
+              <div className="hidden items-center gap-[var(--space-24)] justify-self-center lg:flex">
+                {NAV_LINKS.map((link) => (
+                  <span
+                    key={link.href}
+                    className="whitespace-nowrap font-body font-medium text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary"
+                  >
+                    {link.label}
+                  </span>
+                ))}
+              </div>
+
+              {/* Right: Inverted Brand-Mint CTA (lg+) & Navy Hamburger (< lg) */}
+              <div className="flex items-center justify-self-end">
+                <span className="hidden h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-brand px-[var(--space-24)] font-body font-bold text-[length:var(--fs-body-reg)] leading-[var(--lh-body-reg)] text-text-primary lg:inline-flex">
+                  Book an Appointment
+                </span>
+
+                <span className="inline-flex size-8 items-center justify-center text-icon-primary lg:hidden">
+                  <List size={32} weight="regular" aria-hidden="true" />
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Expanded Mobile / Tablet Menu Panel (< lg) */}
         {isMenuOpen && (

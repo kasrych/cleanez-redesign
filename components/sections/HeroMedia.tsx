@@ -109,6 +109,12 @@ export default function HeroMedia({
       container.style.setProperty("--spot-x", `${x.toFixed(1)}px`);
       container.style.setProperty("--spot-y", `${y.toFixed(1)}px`);
       container.style.setProperty("--spot-r", `${r}px`);
+
+      const rect = container.getBoundingClientRect();
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--hero-spot-vx", `${(rect.left + x).toFixed(1)}px`);
+      rootStyle.setProperty("--hero-spot-vy", `${(rect.top + y).toFixed(1)}px`);
+      rootStyle.setProperty("--hero-spot-r", `${r}px`);
     };
 
     const shouldUseAmbientDrift = () =>
@@ -202,17 +208,33 @@ export default function HeroMedia({
       }
     };
 
-    const handleMouseMove = (event: MouseEvent) => {
+    const handlePointerMove = (event: PointerEvent) => {
       if (reducedMotionQuery.matches || shouldUseAmbientDrift()) return;
       const rect = container.getBoundingClientRect();
-      isHovering = true;
-      targetX = event.clientX - rect.left;
-      targetY = event.clientY - rect.top;
-      ensureLoop();
+      const inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+      if (inside) {
+        isHovering = true;
+        targetX = event.clientX - rect.left;
+        targetY = event.clientY - rect.top;
+        ensureLoop();
+      } else if (isHovering) {
+        isHovering = false;
+        const { rx, ry } = getRestCoords();
+        targetX = rx;
+        targetY = ry;
+        ensureLoop();
+      }
     };
 
-    const handleMouseLeave = () => {
-      if (reducedMotionQuery.matches || shouldUseAmbientDrift()) return;
+    const handleWindowLeave = () => {
+      if (reducedMotionQuery.matches || shouldUseAmbientDrift() || !isHovering) {
+        return;
+      }
       isHovering = false;
       const { rx, ry } = getRestCoords();
       targetX = rx;
@@ -220,24 +242,33 @@ export default function HeroMedia({
       ensureLoop();
     };
 
+    const handleScroll = () => {
+      applySpot(currentX, currentY, preset.radius);
+    };
+
     const handleResize = () => syncDimensions(false);
     const handleMediaChange = () => syncDimensions(true);
 
     syncDimensions(true);
 
-    container.addEventListener("mousemove", handleMouseMove, { passive: true });
-    container.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    document.addEventListener("mouseleave", handleWindowLeave);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     reducedMotionQuery.addEventListener("change", handleMediaChange);
     finePointerQuery.addEventListener("change", handleMediaChange);
 
     return () => {
       stopLoop();
-      container.removeEventListener("mousemove", handleMouseMove);
-      container.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("pointermove", handlePointerMove);
+      document.removeEventListener("mouseleave", handleWindowLeave);
+      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
       reducedMotionQuery.removeEventListener("change", handleMediaChange);
       finePointerQuery.removeEventListener("change", handleMediaChange);
+      document.documentElement.style.setProperty("--hero-spot-r", "0px");
+      document.documentElement.style.removeProperty("--hero-spot-vx");
+      document.documentElement.style.removeProperty("--hero-spot-vy");
     };
   }, []);
 

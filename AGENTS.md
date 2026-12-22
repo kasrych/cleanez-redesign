@@ -54,6 +54,12 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Build responsive layouts cleanly across Mobile, Tablet, and Desktop breakpoints.
 - Use docs/webcopy.md for all page copy and docs/pricing-spec.md for booking calculator pricing.
 
+## Figma MCP Handoff Rules
+- Always inspect linked Figma frames/component sets via the Figma MCP (`get_design_context`) to extract exact `min-width`, `max-width`, padding, gap, Hug/Fill, and Auto Layout constraints.
+- If any Figma variable or token name differs from `app/globals.css`, always map it to the existing renamed semantic token in `app/globals.css` that matches its role and value—never invent new tokens or hardcode hex values.
+- Ignore inconsistent or generic Figma layer names; output clean, semantic HTML (`<nav>`, `<section>`, `<button>`, etc.).
+- When given a Figma Component Set link, combine its variants into a single responsive React component rather than creating separate files per variant.
+
 ## Assets & Media (`public/`)
 - Always check the existing files inside `public/` before referencing an image, icon, or video path. Never invent placeholder URLs.
 - Reuse shared assets from their single source of truth (e.g., testimonial portraits reused as Hero rating avatars, shared room background reused across banners, shared gallery photos reused on About Us).

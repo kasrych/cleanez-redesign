@@ -527,7 +527,7 @@ Note: Shared modals triggered by "See What's Included" on the Landing Page and t
     - + Inside Oven & Hood Degreasing · ₱400
     - + Inside Cabinets & Drawers · ₱450
     - + Kitchen Grease Trap Cleaning · ₱500
-    - + Upholstery Steam Extraction · ₱600
+    - + Upholstery Steam Extraction · ₱500
     - + Interior Window Glass Cleaning · ₱350
 - Move-In / Move-Out
     - + Inside Fridge Cleaning · ₱350

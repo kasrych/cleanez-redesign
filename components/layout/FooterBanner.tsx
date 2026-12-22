@@ -13,7 +13,7 @@ export default function FooterBanner() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1679px] px-[var(--padding-horizontal)]">
-        <div className="relative mx-auto flex w-full max-w-[1120px] flex-col overflow-hidden rounded-8 bg-surface-accent shadow-[0_4px_8px_rgba(0,0,0,0.2)] md:h-[280px] md:flex-row md:items-stretch lg:h-[320px] xl:h-[360px]">
+        <div className="relative mx-auto flex w-full max-w-[1120px] flex-col overflow-hidden rounded-8 bg-surface-accent shadow-sm md:h-[280px] md:flex-row md:items-stretch lg:h-[320px] xl:h-[360px]">
           {/* Decorative Corner Circles on the outer card */}
           <CornerCircles
             variant="mint"

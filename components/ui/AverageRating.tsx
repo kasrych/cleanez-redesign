@@ -17,7 +17,7 @@ type AverageRatingProps = {
 export default function AverageRating({ className = "" }: AverageRatingProps) {
   return (
     <div
-      className={`relative flex w-fit min-w-[263px] flex-col items-start gap-[var(--space-16)] overflow-hidden rounded-8 bg-surface-primary-mint p-[var(--card-padding)] shadow-[0_4px_12px_rgba(0,0,0,0.08)] ${className}`}
+      className={`relative flex w-fit min-w-[263px] flex-col items-start gap-[var(--space-16)] overflow-hidden rounded-8 bg-surface-primary-mint p-[var(--card-padding)] shadow-xs ${className}`}
     >
       {/* Subtle decorative corner rings in the top-right corner */}
       <CornerCircles

@@ -54,6 +54,10 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - Build responsive layouts cleanly across Mobile, Tablet, and Desktop breakpoints.
 - Use docs/webcopy.md for all page copy and docs/pricing-spec.md for booking calculator pricing.
 
+## Layout & Widescreen Container
+- Section backgrounds, banners, and the fixed Navbar bar span full viewport width (`w-full`).
+- On screens wider than `1920px` (widescreen/ultrawide), constrain the inner content container of every component and section to `max-w-[1679px] mx-auto` so content stays centered instead of stretching edge-to-edge. *(Check `app/globals.css` first—if a container max-width token exists for `1679px`, use that token instead of an arbitrary value.)*
+
 ## Figma MCP Handoff Rules
 - Always inspect linked Figma frames/component sets via the Figma MCP (`get_design_context`) to extract exact `min-width`, `max-width`, padding, gap, Hug/Fill, and Auto Layout constraints.
 - If any Figma variable or token name differs from `app/globals.css`, always map it to the existing renamed semantic token in `app/globals.css` that matches its role and value—never invent new tokens or hardcode hex values.

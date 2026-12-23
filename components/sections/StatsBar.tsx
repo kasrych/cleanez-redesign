@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   Clock,
   Receipt,
@@ -36,16 +37,32 @@ export default function StatsBar() {
       className="relative z-20 -mt-[56px] w-full pb-[var(--space-20)] md:-mt-[102px] md:pb-[var(--space-40)] lg:pb-[var(--space-48)]"
     >
       <div className="mx-auto w-full max-w-[1679px] px-[var(--padding-horizontal)]">
-        <div className="grid grid-cols-1 gap-[var(--space-16)] md:grid-cols-2 lg:grid-cols-4">
-          {TRUST_STATS.map(({ title, description, Icon }) => (
-            <StatsCard
-              key={title}
-              icon={<Icon size={24} weight="regular" aria-hidden="true" />}
-              title={title}
-              description={description}
-              className="h-full md:min-h-[204px]"
+        {/* White outer separation stroke */}
+        <div className="rounded-[calc(var(--radius-12)+var(--space-12))] bg-surface-primary p-[var(--space-12)] md:rounded-[calc(var(--radius-12)+var(--space-16))] md:p-[var(--space-16)]">
+          {/* Unified sunlit bar container */}
+          <div className="relative overflow-hidden rounded-12">
+            <Image
+              src="/images/stats-bar-bg.webp"
+              alt=""
+              fill
+              sizes="(max-width: 1679px) 100vw, 1679px"
+              className="pointer-events-none select-none object-cover object-center"
+              aria-hidden="true"
+              priority
             />
-          ))}
+
+            <div className="relative z-10 grid grid-cols-1 gap-0 px-[var(--space-8)] py-[var(--space-12)] md:grid-cols-2 md:px-[var(--space-24)] md:py-[var(--space-16)] lg:grid-cols-4">
+              {TRUST_STATS.map(({ title, description, Icon }) => (
+                <StatsCard
+                  key={title}
+                  icon={<Icon size={24} weight="regular" aria-hidden="true" />}
+                  title={title}
+                  description={description}
+                  className="h-full"
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

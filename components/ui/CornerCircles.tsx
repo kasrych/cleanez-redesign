@@ -1,4 +1,4 @@
-type CornerCirclesVariant = "mint" | "light" | "navy";
+type CornerCirclesVariant = "mint" | "light" | "accent" | "navy";
 
 type CornerCirclesProps = {
   variant?: CornerCirclesVariant;
@@ -8,6 +8,7 @@ type CornerCirclesProps = {
 const VARIANT_FILLS: Record<CornerCirclesVariant, string> = {
   mint: "var(--surface-primary-mint)",
   light: "var(--primitive-brand-mint-200)",
+  accent: "var(--surface-accent)",
   navy: "var(--overlay-subtle-on-primary)",
 };
 

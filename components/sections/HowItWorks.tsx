@@ -164,13 +164,13 @@ export default function HowItWorks() {
       className="scroll-mt-24 w-full overflow-x-clip bg-surface-primary-mint"
     >
       {/* Tall Scroll Runway (collapses to normal flow under prefers-reduced-motion) */}
-      <div className="h-[320vh] md:h-[260vh] motion-reduce:h-auto">
-        {/* Sticky Viewport Stage */}
-        <div className="sticky top-0 flex min-h-[100dvh] w-full flex-col justify-start pt-[88px] pb-[var(--space-32)] md:justify-center md:py-[var(--padding-vertical)] motion-reduce:static motion-reduce:min-h-0 motion-reduce:py-[var(--padding-vertical)]">
-          <div className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-24)] px-[var(--padding-horizontal)] md:gap-[var(--space-40)]">
+      <div className="mt-0 h-[320vh] pt-0 md:h-[260vh] motion-reduce:h-auto">
+        {/* Sticky Viewport Stage (mobile pins at top-0 with 20px top padding) */}
+        <div className="sticky top-0 flex min-h-[100dvh] w-full flex-col justify-start pt-[var(--space-20)] pb-[var(--space-20)] md:justify-center md:py-[var(--padding-vertical)] motion-reduce:static motion-reduce:min-h-0 motion-reduce:py-[var(--padding-vertical)]">
+          <div className="mx-auto mt-0 flex w-full max-w-[1679px] flex-col gap-[var(--space-20)] px-[var(--padding-horizontal)] pt-0 md:gap-[var(--space-40)]">
             {/* Section Introduction */}
-            <div className="flex w-full flex-col items-start gap-[var(--section-intro-gap)]">
-              <div className="flex items-center gap-[var(--space-8)] py-[var(--space-4)]">
+            <div className="mt-0 flex w-full flex-col items-start gap-[var(--section-intro-gap)] pt-0">
+              <div className="flex items-center gap-[var(--space-8)] pt-0 md:py-[var(--space-4)]">
                 <span
                   aria-hidden="true"
                   className="size-2 shrink-0 rounded-full bg-text-accent"
@@ -182,11 +182,14 @@ export default function HowItWorks() {
 
               <h2
                 id="how-it-works-heading"
-                className="type-h1 w-full text-text-primary"
+                className="type-h2 md:type-h1 w-full text-text-primary"
               >
-                Four steps. One{" "}
-                <span className="text-text-accent-on-primary">spotless</span>{" "}
-                space.
+                <span className="whitespace-nowrap">Four steps.</span>{" "}
+                <span className="whitespace-nowrap">
+                  One{" "}
+                  <span className="text-text-accent-on-primary">spotless</span>{" "}
+                  space.
+                </span>
               </h2>
             </div>
 

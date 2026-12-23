@@ -8,6 +8,7 @@ import BeforeAfter from "@/components/sections/BeforeAfter";
 import CleanEZStandard from "@/components/sections/CleanEZStandard";
 import Gallery from "@/components/sections/Gallery";
 import Testimonials from "@/components/sections/Testimonials";
+import FAQ from "@/components/sections/FAQ";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <CleanEZStandard />
       <Gallery />
       <Testimonials />
+      <FAQ />
     </main>
   );
 }

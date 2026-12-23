@@ -2,6 +2,7 @@ import Hero from "@/components/sections/Hero";
 import StatsBar from "@/components/sections/StatsBar";
 import BrandOverview from "@/components/sections/BrandOverview";
 import Services from "@/components/sections/Services";
+import HowItWorks from "@/components/sections/HowItWorks";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <StatsBar />
       <BrandOverview />
       <Services />
+      <HowItWorks />
     </main>
   );
 }

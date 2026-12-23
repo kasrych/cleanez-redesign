@@ -173,14 +173,11 @@ export default function Navbar() {
 
           {/* Right: Desktop CTA (lg+) & Mobile/Tablet Menu Toggle (< lg) */}
           <div className="flex items-center justify-self-end">
-            <Button
-              href="/book"
-              variant="primary"
-              size="lg"
-              className="hidden lg:inline-flex"
-            >
-              Book an Appointment
-            </Button>
+            <div className="hidden lg:block">
+              <Button href="/book" variant="primary" size="lg">
+                Book an Appointment
+              </Button>
+            </div>
 
             <button
               type="button"
@@ -234,14 +231,15 @@ export default function Navbar() {
 
               {/* Right: Inverted Brand-Mint CTA (lg+) & Navy Hamburger (< lg) */}
               <div className="flex items-center justify-self-end">
-                <div
-                  className={getButtonClasses({
-                    variant: "brand",
-                    size: "lg",
-                    className: "hidden lg:inline-flex",
-                  })}
-                >
-                  <span>Book an Appointment</span>
+                <div className="hidden lg:block">
+                  <div
+                    className={getButtonClasses({
+                      variant: "brand",
+                      size: "lg",
+                    })}
+                  >
+                    <span>Book an Appointment</span>
+                  </div>
                 </div>
 
                 <span className="inline-flex size-8 items-center justify-center text-icon-primary lg:hidden">

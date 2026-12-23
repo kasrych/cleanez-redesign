@@ -11,7 +11,7 @@ function HeroContent({ variant }: { variant: "base" | "navy" }) {
   const textColor = isNavy ? "text-text-primary" : "text-text-on-primary";
 
   return (
-    <div className="mx-auto flex w-full max-w-[1679px] flex-1 flex-col gap-[var(--space-40)] px-[var(--padding-horizontal)] pt-[var(--space-120)] pb-[var(--space-24)] md:pb-[var(--space-40)] lg:justify-between lg:gap-0 lg:pb-[var(--space-80)]">
+    <div className="mx-auto flex w-full max-w-[1679px] flex-1 flex-col gap-[var(--space-40)] px-[var(--padding-horizontal)] pt-[var(--space-120)] pb-[176px] md:pb-[252px] lg:justify-between lg:gap-0">
       {/* Body Copy (below CTA on mobile/tablet; top-left on desktop) */}
       <p
         className={`type-body-regular order-2 max-w-[366px] lg:order-1 lg:max-w-[280px] ${textColor}`}
@@ -62,7 +62,7 @@ export default function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="w-full">
       <HeroMedia
-        className="min-h-[680px] md:min-h-[700px] lg:min-h-[800px]"
+        className="min-h-[680px] md:min-h-[760px] lg:min-h-[880px]"
         overlayContent={<HeroContent variant="navy" />}
       >
         <HeroContent variant="base" />

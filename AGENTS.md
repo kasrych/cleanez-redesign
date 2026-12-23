@@ -80,7 +80,8 @@ Before the final response, run one reporting pass. If candidates remain, run `np
   - The "5-star promise" circular badge, dark stat cards (`1,200+`, `85%`), rating pill card, and text-readability gradient overlays.
 
 ## Component Architecture
-- `components/ui/` — Reusable primitives (`Button`, `ArrowButton`, `CornerCircles`, `AverageRating`, `BrandLogo`, etc.).
+- `components/ui/` — Reusable primitives (`Button`, `ArrowButton`, `StatsCard`, `CornerCircles`, `AverageRating`, `BrandLogo`, etc.).
+  - **`<StatsCard />`:** Mint feature/stat card (`bg-surface-accent`, `rounded-8`, top-right `CornerCircles`, navy icon badge, `type-h6` title, `type-body-regular` description); supports `orientation?: 'responsive' | 'vertical' | 'horizontal'` (`responsive` switches horizontal on mobile to vertical on `md+`).
 - **Buttons & CTAs (Strict Rule):** ALWAYS use `components/ui/Button.tsx` (`<Button />`) for standard text/inline-icon buttons and `components/ui/ArrowButton.tsx` (`<ArrowButton />`) for directional CTAs with a trailing square icon box instead of styling raw `<button>` or button-styled `<Link>` elements inline.
   - **`<Button />`:** Variants `primary` (default), `brand`, `secondary`, `tertiary`; sizes `lg` (48px), `md` (40px), `sm` (32px), `xs` (24px); supports `href`, `fullWidth`, `leftIcon`, `rightIcon`, and `getButtonClasses(...)` for non-interactive overlay clones.
   - **`<ArrowButton />`:** Variants `primary` (default), `brand`, `secondary`; sizes `lg` (48px), `md` (40px), `sm` (36px), `xs` (32px); defaults to Phosphor `ArrowRight` (override via `icon`), supports `href`, `fullWidth`, and `asDiv` + `inverted` for non-interactive spotlight overlay clones.

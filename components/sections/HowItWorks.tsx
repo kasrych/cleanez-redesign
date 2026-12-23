@@ -182,13 +182,14 @@ export default function HowItWorks() {
 
               <h2
                 id="how-it-works-heading"
-                className="type-h2 md:type-h1 w-full text-text-primary"
+                className="type-h1 w-full text-text-primary"
               >
-                <span className="whitespace-nowrap">Four steps.</span>{" "}
+                <span className="whitespace-nowrap">Four steps to</span>{" "}
                 <span className="whitespace-nowrap">
-                  One{" "}
-                  <span className="text-text-accent-on-primary">spotless</span>{" "}
-                  space.
+                  a{" "}
+                  <span className="text-text-accent-on-primary">
+                    fresh start
+                  </span>
                 </span>
               </h2>
             </div>

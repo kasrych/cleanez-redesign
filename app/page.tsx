@@ -6,6 +6,7 @@ import HowItWorks from "@/components/sections/HowItWorks";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import BeforeAfter from "@/components/sections/BeforeAfter";
 import CleanEZStandard from "@/components/sections/CleanEZStandard";
+import Gallery from "@/components/sections/Gallery";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <WhyChooseUs />
       <BeforeAfter />
       <CleanEZStandard />
+      <Gallery />
     </main>
   );
 }

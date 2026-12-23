@@ -516,3 +516,32 @@
   font-weight: var(--tw-font-weight, 400);
   letter-spacing: 0;
 }
+
+/* ==========================================================================
+   6. MARQUEE KEYFRAMES (Gallery vertical infinite scroll)
+   ========================================================================== */
+@keyframes marquee-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-up {
+  animation: marquee-up var(--marquee-duration, 40s) linear infinite;
+}
+
+.animate-marquee-down {
+  animation: marquee-down var(--marquee-duration, 44s) linear infinite;
+}

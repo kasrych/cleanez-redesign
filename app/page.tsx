@@ -4,6 +4,7 @@ import BrandOverview from "@/components/sections/BrandOverview";
 import Services from "@/components/sections/Services";
 import HowItWorks from "@/components/sections/HowItWorks";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
+import BeforeAfter from "@/components/sections/BeforeAfter";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Services />
       <HowItWorks />
       <WhyChooseUs />
+      <BeforeAfter />
     </main>
   );
 }

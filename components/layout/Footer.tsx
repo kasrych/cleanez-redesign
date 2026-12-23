@@ -14,6 +14,7 @@ import {
   TiktokLogo,
 } from "@phosphor-icons/react";
 import FooterBanner from "@/components/layout/FooterBanner";
+import Button from "@/components/ui/Button";
 
 const SERVICE_LINKS = [
   { label: "Residential Cleaning", href: "/#services" },
@@ -96,13 +97,19 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
                 placeholder="Enter your email address"
                 className="type-body-regular h-12 w-full rounded-4 border border-border-primary bg-surface-primary pl-[var(--space-16)] pr-[var(--space-12)] py-[var(--space-4)] text-text-primary placeholder:text-text-body-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-mint lg:w-[300px]"
               />
-              <button
+              <Button
                 type="submit"
-                className="type-body-regular inline-flex h-12 min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-brand px-[var(--space-24)] font-bold text-text-primary transition-colors duration-200 hover:bg-button-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary lg:w-auto"
+                variant="brand"
+                size="lg"
+                fullWidth
+                suppressHydrationWarning
+                className="focus-visible:outline-border-on-primary lg:w-auto"
+                rightIcon={
+                  <ArrowRight size={20} weight="regular" aria-hidden="true" />
+                }
               >
-                <span>Subscribe</span>
-                <ArrowRight size={20} weight="regular" aria-hidden="true" />
-              </button>
+                Subscribe
+              </Button>
             </form>
 
             {subscribedEmail && (

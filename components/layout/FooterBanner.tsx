@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import CornerCircles from "@/components/ui/CornerCircles";
+import Button from "@/components/ui/Button";
 
 export default function FooterBanner() {
   return (
@@ -62,13 +62,16 @@ export default function FooterBanner() {
               </p>
             </div>
 
-            <Link
+            <Button
               href="/book"
-              className="type-body-regular inline-flex h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-primary px-[var(--space-24)] font-bold text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+              variant="primary"
+              size="lg"
+              rightIcon={
+                <ArrowRight size={20} weight="regular" aria-hidden="true" />
+              }
             >
-              <span>Book a Clean Today</span>
-              <ArrowRight size={20} weight="regular" aria-hidden="true" />
-            </Link>
+              Book a Clean Today
+            </Button>
           </div>
 
           {/* Mobile (< md): Centered cleaners across the full 320px–767px range */}

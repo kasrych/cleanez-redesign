@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { List, X } from "@phosphor-icons/react";
 import BrandLogo from "@/components/ui/BrandLogo";
+import Button, { getButtonClasses } from "@/components/ui/Button";
 
 const NAV_LINKS = [
   { label: "Services", href: "/#services" },
@@ -172,12 +173,14 @@ export default function Navbar() {
 
           {/* Right: Desktop CTA (lg+) & Mobile/Tablet Menu Toggle (< lg) */}
           <div className="flex items-center justify-self-end">
-            <Link
+            <Button
               href="/book"
-              className="type-body-regular hidden h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-primary px-[var(--space-24)] font-bold text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy lg:inline-flex"
+              variant="primary"
+              size="lg"
+              className="hidden lg:inline-flex"
             >
               Book an Appointment
-            </Link>
+            </Button>
 
             <button
               type="button"
@@ -231,9 +234,15 @@ export default function Navbar() {
 
               {/* Right: Inverted Brand-Mint CTA (lg+) & Navy Hamburger (< lg) */}
               <div className="flex items-center justify-self-end">
-                <span className="type-body-regular hidden h-12 min-h-12 shrink-0 items-center justify-center gap-[var(--space-8)] whitespace-nowrap rounded-4 bg-button-brand px-[var(--space-24)] font-bold text-text-primary lg:inline-flex">
-                  Book an Appointment
-                </span>
+                <div
+                  className={getButtonClasses({
+                    variant: "brand",
+                    size: "lg",
+                    className: "hidden lg:inline-flex",
+                  })}
+                >
+                  <span>Book an Appointment</span>
+                </div>
 
                 <span className="inline-flex size-8 items-center justify-center text-icon-primary lg:hidden">
                   <List size={32} weight="regular" aria-hidden="true" />
@@ -273,13 +282,15 @@ export default function Navbar() {
             </div>
 
             <div className="w-full pt-[var(--space-20)]">
-              <Link
+              <Button
                 href="/book"
+                variant="primary"
+                size="lg"
+                fullWidth
                 onClick={closeMenu}
-                className="type-body-regular inline-flex h-12 min-h-12 w-full items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-primary px-[var(--space-24)] font-bold text-text-on-primary transition-colors duration-200 hover:bg-button-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
               >
                 Book an Appointment
-              </Link>
+              </Button>
             </div>
           </div>
         )}

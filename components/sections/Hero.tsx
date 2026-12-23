@@ -1,11 +1,13 @@
-import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import HeroMedia from "@/components/sections/HeroMedia";
 import AverageRating from "@/components/ui/AverageRating";
+import Button, { getButtonClasses } from "@/components/ui/Button";
 
 const HERO_HEADLINE = "Clean your space, the easy way.";
 const HERO_BODY =
   "Book background-checked, top-rated cleaners for your home, office, or commercial space with real-time pricing and zero hassle.";
+const HERO_CTA_CLASS =
+  "h-auto min-h-0 py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)]";
 
 function HeroContent({ variant }: { variant: "base" | "navy" }) {
   const isNavy = variant === "navy";
@@ -33,30 +35,42 @@ function HeroContent({ variant }: { variant: "base" | "navy" }) {
           )}
 
           {isNavy ? (
-            <div className="type-body-regular inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-primary py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-bold text-text-subtle-accent-on-primary">
-              <span className="whitespace-nowrap">Explore Services</span>
-              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-brand text-icon-primary lg:size-10">
-                <ArrowRight
-                  weight="bold"
-                  aria-hidden="true"
-                  className="size-4 lg:size-5"
-                />
+            <div
+              className={getButtonClasses({
+                variant: "primary",
+                size: "lg",
+                className: `${HERO_CTA_CLASS} !text-text-subtle-accent-on-primary`,
+              })}
+            >
+              <span>Explore Services</span>
+              <span className="inline-flex shrink-0 items-center justify-center">
+                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-brand text-icon-primary lg:size-10">
+                  <ArrowRight
+                    weight="bold"
+                    aria-hidden="true"
+                    className="size-4 lg:size-5"
+                  />
+                </span>
               </span>
             </div>
           ) : (
-            <Link
+            <Button
               href="#services"
-              className="type-body-regular inline-flex items-center justify-center gap-[var(--space-8)] rounded-4 bg-button-brand py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)] font-bold text-text-primary transition-colors duration-200 hover:bg-button-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-on-primary"
+              variant="brand"
+              size="lg"
+              className={`${HERO_CTA_CLASS} focus-visible:outline-border-on-primary`}
+              rightIcon={
+                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-primary text-icon-on-primary lg:size-10">
+                  <ArrowRight
+                    weight="bold"
+                    aria-hidden="true"
+                    className="size-4 lg:size-5"
+                  />
+                </span>
+              }
             >
-              <span className="whitespace-nowrap">Explore Services</span>
-              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-primary text-icon-on-primary lg:size-10">
-                <ArrowRight
-                  weight="bold"
-                  aria-hidden="true"
-                  className="size-4 lg:size-5"
-                />
-              </span>
-            </Link>
+              Explore Services
+            </Button>
           )}
         </div>
 

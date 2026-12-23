@@ -10,7 +10,7 @@ const STEPS = [
     stepLabel: "Space & Service",
     title: "Customize Clean",
     description:
-      "Pick your service, floor area, and add-ons to see your live price and crew size.",
+      "Pick service, floor area, and add-ons to see your live price and crew size.",
     Icon: Broom,
     desktopStaggerClass: "lg:mt-0",
     mobileDeckClass: "max-md:top-0 max-md:z-10",

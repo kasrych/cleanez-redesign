@@ -15,13 +15,15 @@ export default function CleanEZStandard() {
         {/* Mobile/Tablet: stacked cards | Desktop: unified 2-column floating white card */}
         <div className="flex w-full flex-col gap-[var(--space-16)] lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch lg:gap-0 lg:overflow-hidden lg:rounded-8 lg:bg-surface-secondary lg:shadow-sm">
           {/* Left Column: Copy, Guarantee Callout & CTAs */}
-          <div className="flex flex-col justify-center gap-[var(--space-24)] rounded-8 bg-surface-secondary p-[var(--card-padding)] shadow-xs md:p-[var(--space-40)] lg:rounded-none lg:bg-transparent lg:py-[var(--space-72)] lg:pl-[var(--space-72)] lg:pr-[var(--space-88)] lg:shadow-none xl:py-[var(--space-80)] xl:pl-[var(--space-80)] xl:pr-[var(--space-96)]">
-            <div className="flex w-full max-w-[520px] flex-col gap-[var(--space-20)] lg:gap-[var(--space-24)]">
+          <div className="flex flex-col justify-center gap-[var(--space-24)] rounded-8 bg-surface-secondary p-[var(--card-padding)] shadow-xs md:p-[var(--space-32)] lg:rounded-none lg:bg-transparent lg:p-[var(--space-48)] lg:shadow-none xl:p-14 2xl:p-[var(--space-64)]">
+            <div className="flex w-full flex-col gap-[var(--space-20)] lg:gap-[var(--space-24)]">
               <h2
                 id="cleanez-standard-heading"
-                className="type-h1 text-text-primary"
+                className="type-h2 md:type-h1 text-text-primary"
               >
-                Thorough down to the <br className="hidden lg:block" />
+                <span className="whitespace-nowrap">Thorough down</span>{" "}
+                <span className="whitespace-nowrap">to the</span>{" "}
+                <br className="hidden lg:block" />
                 <span className="whitespace-nowrap text-text-accent-on-primary">
                   smallest detail
                 </span>
@@ -42,14 +44,19 @@ export default function CleanEZStandard() {
               </p>
 
               {/* CTA Buttons */}
-              <div className="grid w-full grid-cols-1 gap-[var(--space-12)] pt-[var(--space-4)] sm:grid-cols-2">
+              <div className="flex w-full flex-col gap-[var(--space-12)] pt-[var(--space-4)] sm:flex-row sm:flex-wrap xl:grid xl:grid-cols-2">
                 <Button
                   href="/book"
                   variant="primary"
                   size="lg"
-                  fullWidth
+                  className="w-full min-w-fit px-[var(--space-20)] whitespace-nowrap sm:w-auto sm:flex-1 lg:px-[var(--space-16)] xl:w-full xl:px-[var(--space-24)]"
                   rightIcon={
-                    <ArrowRight size={18} weight="regular" aria-hidden="true" />
+                    <ArrowRight
+                      size={18}
+                      weight="regular"
+                      aria-hidden="true"
+                      className="shrink-0"
+                    />
                   }
                 >
                   Book With Confidence
@@ -59,8 +66,7 @@ export default function CleanEZStandard() {
                   href="#services"
                   variant="tertiary"
                   size="lg"
-                  fullWidth
-                  className="bg-surface-secondary"
+                  className="w-full min-w-fit bg-surface-secondary px-[var(--space-20)] whitespace-nowrap sm:w-auto sm:flex-1 lg:px-[var(--space-16)] xl:w-full xl:px-[var(--space-24)]"
                 >
                   See What&apos;s Included
                 </Button>
@@ -70,7 +76,7 @@ export default function CleanEZStandard() {
 
           {/* Right Column: Photo + Floating 5-Star Promise Badge (overflow-visible so badge straddles seam cleanly) */}
           <div className="relative overflow-visible">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-8 bg-surface-brand shadow-xs sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[520px] lg:rounded-none lg:shadow-none">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-8 bg-surface-brand shadow-xs sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:rounded-none lg:shadow-none">
               <Image
                 src="/images/quality-promise.webp"
                 alt="CleanEZ carpet extraction cleaning in progress"
@@ -83,9 +89,9 @@ export default function CleanEZStandard() {
             {/* Floating "5-star promise" Circular Badge */}
             <div
               aria-label="5-star promise"
-              className="absolute top-3 left-3 z-10 flex size-[88px] translate-x-0 translate-y-0 flex-col items-center justify-center gap-[var(--space-2)] rounded-full border-2 border-border-brand-navy bg-surface-secondary text-center shadow-xs sm:top-4 sm:left-4 sm:size-24 lg:top-[42%] lg:left-0 lg:size-[144px] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:gap-[var(--space-4)]"
+              className="absolute top-3 left-3 z-10 flex size-[88px] translate-x-0 translate-y-0 flex-col items-center justify-center gap-[var(--space-2)] rounded-full border-2 border-border-brand-navy bg-surface-secondary text-center shadow-xs sm:top-4 sm:left-4 sm:size-24 lg:top-[32%] lg:left-0 lg:size-[104px] lg:-translate-x-[40%] lg:-translate-y-1/2 lg:gap-[var(--space-4)] xl:top-[42%] xl:size-[132px] xl:-translate-x-1/2 xl:-translate-y-1/2"
             >
-              <span className="type-body-sm lg:type-body-lg font-bold italic leading-tight text-text-primary">
+              <span className="type-body-sm lg:type-body-md xl:type-body-lg font-bold italic leading-tight text-text-primary">
                 5-star
                 <br />
                 promise
@@ -98,7 +104,7 @@ export default function CleanEZStandard() {
                   <Star
                     key={star}
                     weight="fill"
-                    className="size-2.5 lg:size-4"
+                    className="size-2.5 lg:size-3.5 xl:size-4"
                   />
                 ))}
               </span>

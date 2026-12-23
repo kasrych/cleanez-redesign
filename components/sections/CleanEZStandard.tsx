@@ -83,22 +83,22 @@ export default function CleanEZStandard() {
             {/* Floating "5-star promise" Circular Badge */}
             <div
               aria-label="5-star promise"
-              className="absolute top-[24%] left-6 z-10 flex size-[112px] flex-col items-center justify-center gap-[var(--space-4)] rounded-full border-2 border-border-brand-navy bg-surface-secondary text-center shadow-xs sm:size-[124px] lg:top-[42%] lg:left-0 lg:size-[144px] lg:-translate-x-1/2 lg:-translate-y-1/2"
+              className="absolute top-3 left-3 z-10 flex size-[88px] translate-x-0 translate-y-0 flex-col items-center justify-center gap-[var(--space-2)] rounded-full border-2 border-border-brand-navy bg-surface-secondary text-center shadow-xs sm:top-4 sm:left-4 sm:size-24 lg:top-[42%] lg:left-0 lg:size-[144px] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:gap-[var(--space-4)]"
             >
-              <span className="type-body-md lg:type-body-lg font-bold italic leading-tight text-text-primary">
+              <span className="type-body-sm lg:type-body-lg font-bold italic leading-tight text-text-primary">
                 5-star
                 <br />
                 promise
               </span>
               <span
                 aria-hidden="true"
-                className="flex items-center gap-[var(--space-2)] text-icon-warning"
+                className="flex items-center gap-px text-icon-warning lg:gap-[var(--space-2)]"
               >
                 {STARS.map((star) => (
                   <Star
                     key={star}
                     weight="fill"
-                    className="size-3.5 lg:size-4"
+                    className="size-2.5 lg:size-4"
                   />
                 ))}
               </span>

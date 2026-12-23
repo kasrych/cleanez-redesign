@@ -80,11 +80,10 @@ Before the final response, run one reporting pass. If candidates remain, run `np
   - The "5-star promise" circular badge, dark stat cards (`1,200+`, `85%`), rating pill card, and text-readability gradient overlays.
 
 ## Component Architecture
-- `components/ui/` — Reusable primitives (`Button`, `CornerCircles`, `AverageRating`, `BrandLogo`, etc.).
-- **Buttons & CTAs (Strict Rule):** ALWAYS use `components/ui/Button.tsx` (`<Button />`) for CTAs and buttons instead of styling raw `<button>` or button-styled `<Link>` elements inline.
-  - **Variants:** `primary` (default), `brand`, `secondary`, `tertiary`.
-  - **Sizes:** `lg` (default, 48px), `md` (40px), `sm` (32px), `xs` (24px).
-  - **Navigation & Icons:** Pass `href` to render a Next.js `<Link>` (automatically falls back to a disabled `<button>` when `disabled` is true), `fullWidth` for full-width layout, and `leftIcon` / `rightIcon` for leading/trailing icons or badges.
+- `components/ui/` — Reusable primitives (`Button`, `ArrowButton`, `CornerCircles`, `AverageRating`, `BrandLogo`, etc.).
+- **Buttons & CTAs (Strict Rule):** ALWAYS use `components/ui/Button.tsx` (`<Button />`) for standard text/inline-icon buttons and `components/ui/ArrowButton.tsx` (`<ArrowButton />`) for directional CTAs with a trailing square icon box instead of styling raw `<button>` or button-styled `<Link>` elements inline.
+  - **`<Button />`:** Variants `primary` (default), `brand`, `secondary`, `tertiary`; sizes `lg` (48px), `md` (40px), `sm` (32px), `xs` (24px); supports `href`, `fullWidth`, `leftIcon`, `rightIcon`, and `getButtonClasses(...)` for non-interactive overlay clones.
+  - **`<ArrowButton />`:** Variants `primary` (default), `brand`, `secondary`; sizes `lg` (48px), `md` (40px), `sm` (36px), `xs` (32px); defaults to Phosphor `ArrowRight` (override via `icon`), supports `href`, `fullWidth`, and `asDiv` + `inverted` for non-interactive spotlight overlay clones.
 - `components/layout/` — Global shell (`Navbar`, `Footer`) mounted in `app/layout.tsx`.
 - `components/sections/` — Landing page sections composed inside `app/page.tsx`.
 - Keep components modular, accessible (semantic HTML, proper contrast, `alt` text), and strictly faithful to provided Figma screenshots.

@@ -1,13 +1,10 @@
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import HeroMedia from "@/components/sections/HeroMedia";
+import ArrowButton from "@/components/ui/ArrowButton";
 import AverageRating from "@/components/ui/AverageRating";
-import Button, { getButtonClasses } from "@/components/ui/Button";
 
 const HERO_HEADLINE = "Clean your space, the easy way.";
 const HERO_BODY =
   "Book background-checked, top-rated cleaners for your home, office, or commercial space with real-time pricing and zero hassle.";
-const HERO_CTA_CLASS =
-  "h-auto min-h-0 py-[var(--space-4)] pl-[var(--space-16)] pr-[var(--space-4)]";
 
 function HeroContent({ variant }: { variant: "base" | "navy" }) {
   const isNavy = variant === "navy";
@@ -35,42 +32,18 @@ function HeroContent({ variant }: { variant: "base" | "navy" }) {
           )}
 
           {isNavy ? (
-            <div
-              className={getButtonClasses({
-                variant: "primary",
-                size: "lg",
-                className: `${HERO_CTA_CLASS} !text-text-subtle-accent-on-primary`,
-              })}
-            >
-              <span>Explore Services</span>
-              <span className="inline-flex shrink-0 items-center justify-center">
-                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-brand text-icon-primary lg:size-10">
-                  <ArrowRight
-                    weight="bold"
-                    aria-hidden="true"
-                    className="size-4 lg:size-5"
-                  />
-                </span>
-              </span>
-            </div>
+            <ArrowButton asDiv inverted variant="brand" size="lg">
+              Explore Services
+            </ArrowButton>
           ) : (
-            <Button
+            <ArrowButton
               href="#services"
               variant="brand"
               size="lg"
-              className={`${HERO_CTA_CLASS} focus-visible:outline-border-on-primary`}
-              rightIcon={
-                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-4 bg-button-primary text-icon-on-primary lg:size-10">
-                  <ArrowRight
-                    weight="bold"
-                    aria-hidden="true"
-                    className="size-4 lg:size-5"
-                  />
-                </span>
-              }
+              className="focus-visible:outline-border-on-primary"
             >
               Explore Services
-            </Button>
+            </ArrowButton>
           )}
         </div>
 

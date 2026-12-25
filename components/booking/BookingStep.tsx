@@ -8,6 +8,7 @@ export interface BookingStepProps {
   stepNumber: string | number;
   label: string;
   status: BookingStepStatus;
+  hideLabelOnMobile?: boolean;
   onClick?: () => void;
   className?: string;
 }
@@ -28,6 +29,7 @@ export default function BookingStep({
   stepNumber,
   label,
   status,
+  hideLabelOnMobile = false,
   onClick,
   className = "",
 }: BookingStepProps) {
@@ -48,14 +50,18 @@ export default function BookingStep({
       </span>
 
       <span
-        className={`type-body-regular whitespace-nowrap transition-colors duration-200 ${LABEL_CLASSES[status]}`}
+        className={`type-body-regular whitespace-nowrap transition-colors duration-200 ${
+          hideLabelOnMobile ? "sr-only lg:not-sr-only" : ""
+        } ${LABEL_CLASSES[status]}`}
       >
         {label}
       </span>
     </>
   );
 
-  const baseClasses = `inline-flex items-center gap-[var(--space-12)] select-none ${className}`;
+  const baseClasses = `inline-flex items-center select-none ${
+    hideLabelOnMobile ? "gap-0 lg:gap-[var(--space-12)]" : "gap-[var(--space-12)]"
+  } ${className}`;
 
   if (onClick) {
     return (
@@ -63,7 +69,9 @@ export default function BookingStep({
         type="button"
         onClick={onClick}
         aria-current={status === "active" ? "step" : undefined}
-        className={`${baseClasses} cursor-pointer rounded-full pr-[var(--space-4)] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy`}
+        className={`${baseClasses} cursor-pointer rounded-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${
+          hideLabelOnMobile ? "pr-0 lg:pr-[var(--space-4)]" : "pr-[var(--space-4)]"
+        }`}
       >
         {content}
       </button>

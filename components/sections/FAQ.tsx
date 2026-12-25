@@ -87,7 +87,7 @@ function SupportCard() {
     <div className="flex w-full flex-col items-start gap-[var(--space-20)] rounded-8 bg-surface-primary-hover p-[var(--space-20)] lg:gap-[var(--space-24)] lg:p-[var(--space-24)]">
       <div className="flex w-full items-center gap-[var(--space-12)] lg:gap-[var(--space-16)]">
         <Image
-          src="/icons/cat.svg"
+          src="/icons/logo-head.svg"
           alt=""
           width={34}
           height={34}

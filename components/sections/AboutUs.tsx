@@ -16,14 +16,17 @@ export default function AboutUs() {
     >
       <div className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-32)] px-[var(--padding-horizontal)] pt-[var(--space-80)] pb-[var(--padding-vertical)] md:gap-[var(--space-40)] lg:gap-[var(--space-48)] lg:pt-[var(--space-140)]">
         {/* Header Row: Heading (Left on md+) + 3 Story Paragraphs (Right on md+) */}
-        <div className="grid w-full grid-cols-1 items-start gap-[var(--space-24)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-[var(--space-40)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-[var(--space-64)]">
+        <div className="grid w-full grid-cols-1 items-start gap-[var(--space-24)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-[var(--space-40)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-[var(--space-48)] xl:gap-[var(--space-64)]">
           <h1
             id="about-us-heading"
-            className="type-h2 w-full text-text-primary"
+            className="type-h2 w-full text-balance text-text-primary"
           >
-            Where quality cleaning meets{" "}
-            <br className="hidden md:block" />
-            <span className="text-text-accent-on-primary">genuine care</span>
+            <span className="whitespace-nowrap">Where quality</span>{" "}
+            <span className="whitespace-nowrap">cleaning meets</span>{" "}
+            <br className="hidden xl:block" />
+            <span className="whitespace-nowrap text-text-accent-on-primary">
+              genuine care
+            </span>
           </h1>
 
           <div className="flex w-full flex-col gap-[var(--space-16)]">

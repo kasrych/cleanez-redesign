@@ -14,7 +14,7 @@ export default function AboutUs() {
       aria-labelledby="about-us-heading"
       className="w-full bg-surface-secondary"
     >
-      <div className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-32)] px-[var(--padding-horizontal)] pt-[var(--space-120)] pb-[var(--padding-vertical)] md:gap-[var(--space-40)] lg:gap-[var(--space-48)] lg:pt-[var(--space-140)]">
+      <div className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-32)] px-[var(--padding-horizontal)] pt-[var(--space-80)] pb-[var(--padding-vertical)] md:gap-[var(--space-40)] lg:gap-[var(--space-48)] lg:pt-[var(--space-140)]">
         {/* Header Row: Heading (Left on md+) + 3 Story Paragraphs (Right on md+) */}
         <div className="grid w-full grid-cols-1 items-start gap-[var(--space-24)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-[var(--space-40)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-[var(--space-64)]">
           <h1
@@ -47,7 +47,7 @@ export default function AboutUs() {
               alt="CleanEZ cleaning team smiling together in uniform"
               fill
               sizes="(max-width: 1023px) 100vw, 33vw"
-              className="object-cover object-top"
+              className="object-cover object-center"
               priority
             />
           </div>

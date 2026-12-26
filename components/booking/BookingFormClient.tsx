@@ -9,16 +9,42 @@ import CleaningTypeSelector, {
   type ServiceCategory,
 } from "@/components/booking/CleaningTypeSelector";
 import LiveQuoteSummary from "@/components/booking/LiveQuoteSummary";
-
-const SAMPLE_BASE_RATE = 1500;
+import SpaceDetailsSection, {
+  SPACE_DETAILS_CONFIG,
+  calculateStepTwoPricing,
+  createInitialSpaceDetails,
+  type SpaceDetailsState,
+} from "@/components/booking/SpaceDetailsSection";
 
 export default function BookingFormClient() {
   const [category, setCategory] = useState<ServiceCategory>("residential");
   const [selectedTier, setSelectedTier] = useState<CleaningTier>("standard");
+  const [spaceDetails, setSpaceDetails] = useState<SpaceDetailsState>(() =>
+    createInitialSpaceDetails("residential")
+  );
 
   const handleCategoryChange = (nextCategory: ServiceCategory) => {
+    const prevWasCommercial = category === "commercial";
+    const nextIsCommercial = nextCategory === "commercial";
+
     setCategory(nextCategory);
     setSelectedTier("standard");
+
+    if (prevWasCommercial !== nextIsCommercial) {
+      const nextConfig = SPACE_DETAILS_CONFIG[nextCategory];
+      setSpaceDetails((prev) => ({
+        ...prev,
+        propertyType: nextConfig.tabs[0].value,
+        selectedExtraRoomIds: [],
+        pets: nextCategory === "residential" ? prev.pets : 0,
+        floorArea: nextConfig.floorArea.defaultValue,
+      }));
+    } else if (nextCategory !== "residential") {
+      setSpaceDetails((prev) => ({
+        ...prev,
+        pets: 0,
+      }));
+    }
   };
 
   const upgradeTier = CLEANING_TYPE_CONFIG[category].tiers[1];
@@ -27,8 +53,19 @@ export default function BookingFormClient() {
       ? { label: upgradeTier.title, amount: upgradeTier.priceDelta }
       : null;
 
-  const estimatedTotal = SAMPLE_BASE_RATE + (stepOneUpgrade?.amount ?? 0);
-  const dueToday = Math.round(estimatedTotal * 0.5);
+  const stepTwoPricing = calculateStepTwoPricing(
+    category,
+    selectedTier,
+    spaceDetails
+  );
+
+  const estimatedTotal =
+    stepTwoPricing.baseRate +
+    (stepOneUpgrade?.amount ?? 0) +
+    stepTwoPricing.extraRoomsTotal;
+  const dueToday = stepTwoPricing.isCustomQuote
+    ? 0
+    : Math.round(estimatedTotal * 0.5);
 
   return (
     <section
@@ -56,15 +93,22 @@ export default function BookingFormClient() {
               onCategoryChange={handleCategoryChange}
               onTierChange={setSelectedTier}
             />
+
+            <SpaceDetailsSection
+              category={category}
+              value={spaceDetails}
+              onChange={setSpaceDetails}
+              recommendedAssignment={stepTwoPricing.recommendedAssignment}
+            />
           </div>
 
           {/* Right: Sticky Live Quote Summary Frame */}
           <div className="lg:sticky lg:top-[var(--space-88)] lg:w-[380px] lg:shrink-0 lg:self-start lg:pt-[var(--space-32)] xl:w-[420px]">
             <LiveQuoteSummary
-              mode="default"
+              mode={stepTwoPricing.isCustomQuote ? "custom" : "default"}
               frequencyLabel="One-Time Clean"
-              baseRate={SAMPLE_BASE_RATE}
-              extraRoomsTotal={0}
+              baseRate={stepTwoPricing.baseRate}
+              extraRoomsTotal={stepTwoPricing.extraRoomsTotal}
               addOnsTotal={0}
               stepOneUpgrade={stepOneUpgrade}
               estimatedTotal={estimatedTotal}

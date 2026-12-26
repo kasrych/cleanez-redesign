@@ -32,7 +32,10 @@ export default function BookingSectionHeading({
             {formattedNumber}
           </span>
         )}
-        <HeadingTag id={id} className="type-h5 min-w-0 flex-1 text-text-primary">
+        <HeadingTag
+          id={id}
+          className="type-h6 md:type-h5 min-w-0 flex-1 text-text-primary"
+        >
           {title}
         </HeadingTag>
       </div>

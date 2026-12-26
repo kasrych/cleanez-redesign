@@ -110,7 +110,7 @@ export default function SelectionCard({
               </span>
             )}
             {priceAdjustment && (
-              <span className="type-body-sm font-bold whitespace-nowrap text-text-primary tabular-nums">
+              <span className="type-body-sm font-heading font-bold whitespace-nowrap text-text-primary tabular-nums">
                 {priceAdjustment}
               </span>
             )}
@@ -120,7 +120,9 @@ export default function SelectionCard({
 
       {/* Title & Optional Description */}
       <div className="flex w-full flex-col items-start gap-[var(--space-4)]">
-        <span className="type-h6 w-full text-text-primary">{title}</span>
+        <span className="type-body-md w-full font-bold text-text-primary">
+          {title}
+        </span>
         {description && (
           <span className="type-body-sm w-full text-text-body-secondary">
             {description}

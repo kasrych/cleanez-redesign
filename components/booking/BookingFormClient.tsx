@@ -34,7 +34,7 @@ export default function BookingFormClient() {
   return (
     <section
       aria-label="Book a CleanEZ appointment"
-      className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-20)] px-[var(--padding-horizontal)] pt-[var(--space-80)] pb-36 lg:gap-[var(--space-32)] lg:pt-[var(--space-88)] lg:pb-[var(--space-80)]"
+      className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-20)] px-[var(--padding-horizontal)] pt-[var(--space-80)] pb-36 lg:gap-[var(--space-32)] lg:px-[var(--space-40)] lg:pt-[var(--space-88)] lg:pb-[var(--space-80)] xl:px-[var(--padding-horizontal)]"
     >
       {/* Child 1: Booking Introduction Banner */}
       <BookingIntroBanner />
@@ -44,9 +44,9 @@ export default function BookingFormClient() {
         <BookingProgress currentStep={1} />
 
         {/* (Form + LiveQuote) Horizontal Frame */}
-        <div className="flex w-full flex-col lg:flex-row lg:items-start lg:gap-[var(--space-40)]">
+        <div className="flex w-full flex-col lg:flex-row lg:items-start lg:gap-[var(--space-16)]">
           {/* Left: Form Frame */}
-          <div className="flex min-w-0 flex-1 flex-col gap-[var(--space-16)] pt-[var(--space-20)] lg:pt-[var(--space-40)]">
+          <div className="flex min-w-0 flex-1 flex-col gap-[var(--space-16)] pt-[var(--space-20)] lg:pt-[var(--space-32)]">
             <CleaningTypeSelector
               category={category}
               selectedTier={selectedTier}
@@ -56,7 +56,7 @@ export default function BookingFormClient() {
           </div>
 
           {/* Right: Sticky Live Quote Summary Frame */}
-          <div className="lg:sticky lg:top-[var(--space-88)] lg:w-[380px] lg:shrink-0 lg:pt-[var(--space-40)] xl:w-[420px]">
+          <div className="lg:sticky lg:top-[var(--space-88)] lg:w-[380px] lg:shrink-0 lg:pt-[var(--space-32)] xl:w-[420px]">
             <LiveQuoteSummary
               mode="default"
               frequencyLabel="One-Time Clean"

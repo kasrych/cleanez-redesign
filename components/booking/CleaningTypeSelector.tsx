@@ -198,18 +198,21 @@ export default function CleaningTypeSelector({
           aria-hidden="true"
           className="mt-[2px] shrink-0 text-icon-primary-body"
         />
-        <p className="type-body-sm text-text-body-secondary">
+        <p className="type-body-sm min-w-0 flex-1 text-text-body-secondary">
           <strong className="font-bold text-text-primary">
             What&apos;s included?
           </strong>{" "}
           {config.checklistPrefix}{" "}
-          <button
-            type="button"
-            onClick={() => onOpenChecklist?.(category)}
-            className="cursor-pointer rounded-2 font-bold text-text-primary underline decoration-border-brand-navy underline-offset-2 transition-colors duration-200 hover:text-text-accent hover:decoration-border-brand-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+          <a
+            href="#checklist"
+            onClick={(event) => {
+              event.preventDefault();
+              onOpenChecklist?.(category);
+            }}
+            className="inline cursor-pointer rounded-2 font-bold text-text-primary underline decoration-border-brand-navy underline-offset-2 transition-colors duration-200 hover:text-text-accent hover:decoration-border-brand-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
           >
             {config.checklistLabel}
-          </button>
+          </a>
           .
         </p>
       </div>

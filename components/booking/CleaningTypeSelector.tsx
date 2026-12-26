@@ -156,7 +156,7 @@ export default function CleaningTypeSelector({
   return (
     <section
       aria-labelledby={headingId}
-      className={`flex w-full flex-col gap-[var(--space-20)] rounded-12 border border-border-primary bg-surface-secondary p-[var(--booking-card-padding)] md:gap-[var(--space-24)] ${className}`}
+      className={`flex w-full flex-col gap-[var(--space-20)] rounded-none border-x-0 border-y border-border-primary bg-surface-secondary p-[var(--booking-card-padding)] md:gap-[var(--space-24)] lg:rounded-12 lg:border ${className}`}
     >
       <BookingSectionHeading
         id={headingId}

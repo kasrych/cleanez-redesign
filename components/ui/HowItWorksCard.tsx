@@ -24,8 +24,8 @@ export default function HowItWorksCard({
     >
       {/* Concentric Circle Graphics Accent (top-right, clipped by card) */}
       <CornerCircles
-        variant="light"
-        className="absolute -top-[479px] -right-[465px] z-0 size-[613px]"
+        variant="accent"
+        className="absolute -top-[420px] -right-[405px] z-0 size-[580px]"
       />
 
       {/* Step Eyebrow */}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { List, X } from "@phosphor-icons/react";
+import { ArrowLeft, List, X } from "@phosphor-icons/react";
 import BrandLogo from "@/components/ui/BrandLogo";
 import Button, { getButtonClasses } from "@/components/ui/Button";
 
@@ -104,6 +104,7 @@ export default function Navbar() {
     isMenuOpen || isAtTop || isVisible || isHoveringTopZone || isHoveringHeader;
   const hasSurfaceFill = isMenuOpen || !isAtTop;
   const isHeroTransparent = pathname === "/" && !hasSurfaceFill;
+  const isBookingPage = pathname?.startsWith("/book") ?? false;
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -149,8 +150,8 @@ export default function Navbar() {
             aria-label="CleanEZ home"
             className={`inline-flex items-center gap-[var(--space-12)] justify-self-start rounded-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${logoColorClass}`}
           >
-            <BrandLogo className="size-10 shrink-0 lg:size-14" />
-            <span className="type-h5 hidden lg:inline">
+            <BrandLogo className="size-10 shrink-0 lg:size-10" />
+            <span className="type-h5 hidden pt-1 lg:inline">
               CleanEZ
             </span>
           </Link>
@@ -174,9 +175,22 @@ export default function Navbar() {
           {/* Right: Desktop CTA (lg+) & Mobile/Tablet Menu Toggle (< lg) */}
           <div className="flex items-center justify-self-end">
             <div className="hidden lg:block">
-              <Button href="/book" variant="primary" size="lg">
-                Book an Appointment
-              </Button>
+              {isBookingPage ? (
+                <Button
+                  href="/"
+                  variant="tertiary"
+                  size="lg"
+                  leftIcon={
+                    <ArrowLeft size={20} weight="regular" aria-hidden="true" />
+                  }
+                >
+                  Back to Home
+                </Button>
+              ) : (
+                <Button href="/book" variant="primary" size="lg">
+                  Book an Appointment
+                </Button>
+              )}
             </div>
 
             <button
@@ -211,8 +225,8 @@ export default function Navbar() {
             <div className="mx-auto flex w-full max-w-[1679px] shrink-0 items-center justify-between px-[var(--padding-horizontal)] py-[var(--space-16)] lg:grid lg:grid-cols-[1fr_auto_1fr]">
               {/* Left: Navy Logo + Wordmark */}
               <div className="inline-flex items-center gap-[var(--space-12)] justify-self-start text-text-primary">
-                <BrandLogo className="size-10 shrink-0 lg:size-14" />
-                <span className="type-h5 hidden lg:inline">
+                <BrandLogo className="size-10 shrink-0 lg:size-10" />
+                <span className="type-h5 hidden pt-1 lg:inline">
                   CleanEZ
                 </span>
               </div>
@@ -280,15 +294,30 @@ export default function Navbar() {
             </div>
 
             <div className="w-full pt-[var(--space-20)]">
-              <Button
-                href="/book"
-                variant="primary"
-                size="lg"
-                fullWidth
-                onClick={closeMenu}
-              >
-                Book an Appointment
-              </Button>
+              {isBookingPage ? (
+                <Button
+                  href="/"
+                  variant="tertiary"
+                  size="lg"
+                  fullWidth
+                  onClick={closeMenu}
+                  leftIcon={
+                    <ArrowLeft size={20} weight="regular" aria-hidden="true" />
+                  }
+                >
+                  Back to Home
+                </Button>
+              ) : (
+                <Button
+                  href="/book"
+                  variant="primary"
+                  size="lg"
+                  fullWidth
+                  onClick={closeMenu}
+                >
+                  Book an Appointment
+                </Button>
+              )}
             </div>
           </div>
         )}

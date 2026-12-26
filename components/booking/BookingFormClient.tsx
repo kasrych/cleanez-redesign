@@ -29,7 +29,6 @@ export default function BookingFormClient() {
 
   const estimatedTotal = SAMPLE_BASE_RATE + (stepOneUpgrade?.amount ?? 0);
   const dueToday = Math.round(estimatedTotal * 0.5);
-  const balanceAfterCleaning = estimatedTotal - dueToday;
 
   return (
     <section
@@ -60,7 +59,7 @@ export default function BookingFormClient() {
           </div>
 
           {/* Right: Sticky Live Quote Summary Frame */}
-          <div className="lg:sticky lg:top-[var(--space-88)] lg:w-[380px] lg:shrink-0 lg:pt-[var(--space-32)] xl:w-[420px]">
+          <div className="lg:sticky lg:top-[var(--space-88)] lg:w-[380px] lg:shrink-0 lg:self-start lg:pt-[var(--space-32)] xl:w-[420px]">
             <LiveQuoteSummary
               mode="default"
               frequencyLabel="One-Time Clean"
@@ -70,7 +69,6 @@ export default function BookingFormClient() {
               stepOneUpgrade={stepOneUpgrade}
               estimatedTotal={estimatedTotal}
               dueToday={dueToday}
-              balanceAfterCleaning={balanceAfterCleaning}
               canGoBack={false}
               className="lg:static"
             />

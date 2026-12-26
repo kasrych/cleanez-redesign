@@ -27,7 +27,6 @@ export interface LiveQuoteSummaryProps {
   subtotalBeforeDiscount?: number;
   estimatedTotal: number;
   dueToday: number;
-  balanceAfterCleaning: number;
   onBack?: () => void;
   onContinue?: () => void;
   canGoBack?: boolean;
@@ -58,7 +57,6 @@ type QuoteBreakdownProps = Pick<
   | "subtotalBeforeDiscount"
   | "estimatedTotal"
   | "dueToday"
-  | "balanceAfterCleaning"
 >;
 
 function QuoteBreakdown({
@@ -72,7 +70,6 @@ function QuoteBreakdown({
   subtotalBeforeDiscount,
   estimatedTotal,
   dueToday,
-  balanceAfterCleaning,
 }: QuoteBreakdownProps) {
   const isCustom = mode === "custom";
   const showStrikethrough =
@@ -82,12 +79,16 @@ function QuoteBreakdown({
     subtotalBeforeDiscount > estimatedTotal;
 
   return (
-    <div className="flex w-full flex-col gap-[var(--space-20)]">
+    <div className="flex w-full flex-col gap-[var(--space-12)]">
       {/* Receipt Line Items */}
-      <dl className="flex w-full flex-col gap-[var(--space-12)]">
+      <dl className="flex w-full flex-col gap-[var(--space-4)]">
         <div className="flex items-baseline justify-between gap-[var(--space-16)]">
           <dt className="type-body-sm text-text-body-secondary">Base Rate</dt>
-          <dd className="type-body-sm font-bold text-text-primary tabular-nums">
+          <dd
+            className={`type-body-sm font-bold text-text-primary tabular-nums ${
+              isCustom ? "" : "font-heading"
+            }`}
+          >
             {isCustom ? "Custom Assessment" : formatPeso(baseRate)}
           </dd>
         </div>
@@ -98,7 +99,7 @@ function QuoteBreakdown({
             <dt className="type-body-sm text-text-body-secondary">
               {stepOneUpgrade.label}
             </dt>
-            <dd className="type-body-sm font-bold text-text-primary tabular-nums">
+            <dd className="type-body-sm font-heading font-bold text-text-primary tabular-nums">
               +{formatPeso(stepOneUpgrade.amount)}
             </dd>
           </div>
@@ -110,7 +111,7 @@ function QuoteBreakdown({
             <dt className="type-body-sm text-text-body-secondary">
               {unitCondition.label}
             </dt>
-            <dd className="type-body-sm font-bold text-text-primary tabular-nums">
+            <dd className="type-body-sm font-heading font-bold text-text-primary tabular-nums">
               +{formatPeso(unitCondition.amount)}
             </dd>
           </div>
@@ -118,7 +119,7 @@ function QuoteBreakdown({
 
         <div className="flex items-baseline justify-between gap-[var(--space-16)]">
           <dt className="type-body-sm text-text-body-secondary">Extra Rooms</dt>
-          <dd className="type-body-sm font-bold text-text-primary tabular-nums">
+          <dd className="type-body-sm font-heading font-bold text-text-primary tabular-nums">
             +{formatPeso(extraRoomsTotal)}
           </dd>
         </div>
@@ -127,7 +128,7 @@ function QuoteBreakdown({
           <dt className="type-body-sm text-text-body-secondary">
             Extra Detailing Add-Ons
           </dt>
-          <dd className="type-body-sm font-bold text-text-primary tabular-nums">
+          <dd className="type-body-sm font-heading font-bold text-text-primary tabular-nums">
             +{formatPeso(addOnsTotal)}
           </dd>
         </div>
@@ -135,7 +136,11 @@ function QuoteBreakdown({
         {discount && (
           <div className="flex items-baseline justify-between gap-[var(--space-16)]">
             <dt className="type-body-sm text-text-accent">{discount.label}</dt>
-            <dd className="type-body-sm font-bold text-text-accent tabular-nums">
+            <dd
+              className={`type-body-sm font-bold text-text-accent tabular-nums ${
+                isCustom ? "" : "font-heading"
+              }`}
+            >
               {isCustom ? "Applied to Quote" : `-${formatPeso(discount.amount)}`}
             </dd>
           </div>
@@ -143,51 +148,46 @@ function QuoteBreakdown({
       </dl>
 
       {/* Estimated Total Row */}
-      <div className="flex items-baseline justify-between gap-[var(--space-12)] border-t border-border-primary pt-[var(--space-16)]">
+      <div className="flex items-baseline justify-between gap-[var(--space-12)] border-t border-border-primary pt-[var(--space-8)]">
         <span className="type-body-regular font-bold text-text-primary">
           Estimated Total
         </span>
         <div className="flex items-baseline gap-[var(--space-8)] tabular-nums">
           {showStrikethrough && (
-            <span className="type-body-sm text-text-body-secondary line-through">
+            <span className="type-body-sm font-heading text-text-body-secondary line-through">
               {formatPeso(subtotalBeforeDiscount)}
             </span>
           )}
-          <span className="type-h5 text-text-primary">
+          <span
+            className={`type-body-sm font-bold text-text-primary tabular-nums ${
+              isCustom ? "" : "font-heading"
+            }`}
+          >
             {isCustom ? "To Be Quoted" : formatPeso(estimatedTotal)}
           </span>
         </div>
       </div>
 
       {/* Payment Split & Deposit Note */}
-      <div className="flex w-full flex-col gap-[var(--space-12)] border-t border-border-primary pt-[var(--space-16)]">
+      <div className="flex w-full flex-col gap-[var(--space-8)] border-t border-border-primary pt-[var(--space-8)]">
         <div className="flex items-baseline justify-between gap-[var(--space-12)]">
           <span className="type-body-sm font-bold text-text-primary">
-            Due Today to Reserve (50%)
+            {isCustom ? "Due Today" : "Due Today to Reserve (50%)"}
           </span>
-          <span className="type-h5 text-text-primary tabular-nums">
+          <span className="type-body-sm font-heading font-bold text-text-primary tabular-nums">
             {isCustom ? formatPeso(0) : formatPeso(dueToday)}
           </span>
         </div>
 
-        <div className="flex items-baseline justify-between gap-[var(--space-12)]">
-          <span className="type-body-sm text-text-body-secondary">
-            Balance Due After Cleaning (50%)
-          </span>
-          <span className="type-body-sm font-bold text-text-primary tabular-nums">
-            {isCustom ? "Due Upon Approval" : formatPeso(balanceAfterCleaning)}
-          </span>
-        </div>
-
         <p className="type-body-tiny text-text-body-secondary">
-          Your 50% reservation deposit locks in your crew via GCash, Maya, or
-          Card at Step 4. The remaining 50% is collected only after your
-          walkthrough.
+          {isCustom
+            ? "No payment is required today. Your 50% reservation deposit is only due once you approve your custom quote, with the remaining 50% collected after your walkthrough."
+            : "Your 50% reservation deposit locks in your crew via GCash, Maya, or Card at Step 4. The remaining 50% is collected only after your walkthrough."}
         </p>
       </div>
 
       {/* Reassurance Checkmark List */}
-      <ul className="flex w-full flex-col gap-[var(--space-8)] border-t border-border-primary pt-[var(--space-16)]">
+      <ul className="flex w-full flex-col gap-[var(--space-8)] border-t border-border-primary pt-[var(--space-8)]">
         {REASSURANCE_PERKS.map((perk) => (
           <li
             key={perk}
@@ -197,9 +197,9 @@ function QuoteBreakdown({
               size={16}
               weight="bold"
               aria-hidden="true"
-              className="mt-[2px] shrink-0 text-icon-brand"
+              className="mt-[3px] shrink-0 text-icon-brand"
             />
-            <span className="type-body-tiny">{perk}</span>
+            <span className="type-body-sm">{perk}</span>
           </li>
         ))}
       </ul>
@@ -219,7 +219,6 @@ export default function LiveQuoteSummary({
   subtotalBeforeDiscount,
   estimatedTotal,
   dueToday,
-  balanceAfterCleaning,
   onBack,
   onContinue,
   canGoBack = false,
@@ -255,7 +254,6 @@ export default function LiveQuoteSummary({
     subtotalBeforeDiscount,
     estimatedTotal,
     dueToday,
-    balanceAfterCleaning,
   };
 
   return (
@@ -282,7 +280,7 @@ export default function LiveQuoteSummary({
               className="relative z-10 my-[var(--space-20)] block h-1 w-12 rounded-full bg-text-accent-on-primary"
             />
           ) : (
-            <p className="type-h0 relative z-10 text-text-accent-on-primary tabular-nums">
+            <p className="type-h1 relative z-10 font-normal text-text-accent-on-primary tabular-nums">
               {formatPeso(estimatedTotal)}
             </p>
           )}
@@ -376,7 +374,7 @@ export default function LiveQuoteSummary({
                   className="my-[var(--space-12)] block h-1 w-9 rounded-full bg-text-accent-on-primary"
                 />
               ) : (
-                <p className="type-h3 text-text-accent-on-primary tabular-nums">
+                <p className="type-h3 font-normal text-text-accent-on-primary tabular-nums">
                   {formatPeso(estimatedTotal)}
                 </p>
               )}

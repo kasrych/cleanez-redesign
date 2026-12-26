@@ -28,14 +28,14 @@ export default function FooterBanner() {
             className="absolute -bottom-52 left-1/2 z-0 size-[320px] -translate-x-1/2 md:left-auto md:translate-x-0 md:-right-24 lg:-bottom-80 lg:-right-28 lg:size-[560px]"
           />
 
-          {/* Tablet & Desktop (md+): Single left flex child locking room-bg seam (80%) to cleaners' own width */}
-          <div className="relative hidden md:block md:h-full md:w-fit md:shrink-0">
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-0 w-[80%] overflow-hidden">
+          {/* Tablet & Desktop (md+): Constrained room-bg on md/lg; 80% seam lock restored on xl+ */}
+          <div className="relative hidden md:flex md:h-full md:w-fit md:shrink-0 md:items-end">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-0 overflow-hidden md:w-[200px] lg:w-[260px] xl:w-[80%]">
               <Image
                 src="/images/banner-room-bg.webp"
                 alt=""
                 fill
-                sizes="(max-width: 1023px) 300px, 360px"
+                sizes="(max-width: 1023px) 200px, (max-width: 1279px) 260px, 360px"
                 className="object-cover"
               />
             </div>
@@ -44,8 +44,8 @@ export default function FooterBanner() {
               alt="CleanEZ professional cleaners ready to help"
               width={848}
               height={704}
-              sizes="(max-width: 1023px) 340px, 440px"
-              className="pointer-events-none relative z-10 block h-full w-auto max-w-none"
+              sizes="(max-width: 1023px) 340px, (max-width: 1279px) 390px, 440px"
+              className="pointer-events-none relative z-10 block h-full w-auto max-w-none md:-ml-[68px] lg:-ml-14 xl:ml-0"
             />
           </div>
 
@@ -89,7 +89,7 @@ export default function FooterBanner() {
               width={848}
               height={704}
               sizes="(max-width: 639px) 270px, 320px"
-              className="pointer-events-none relative z-10 mx-auto block h-full w-auto max-w-none -translate-x-[3%] object-contain object-bottom"
+              className="pointer-events-none relative z-10 mx-auto block h-full w-auto max-w-none -translate-x-[11%] object-contain object-bottom"
             />
           </div>
         </div>

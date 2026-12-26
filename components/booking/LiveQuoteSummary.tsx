@@ -310,21 +310,22 @@ export default function LiveQuoteSummary({
           aria-label="Live quote summary"
           className="fixed inset-x-0 bottom-0 z-40 flex w-full flex-col overflow-hidden rounded-t-12 bg-surface-secondary shadow-md"
         >
-          {/* Top Toggle Bar: View Breakdown */}
+          {/* Top Toggle Bar: Live Quote Summary */}
           <button
             type="button"
+            aria-label="Toggle quote breakdown"
             aria-expanded={isExpanded}
             aria-controls={drawerPanelId}
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="flex w-full cursor-pointer flex-col items-center gap-[var(--space-8)] bg-surface-secondary px-[var(--space-20)] pt-[var(--space-8)] pb-[var(--space-12)] text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-brand-navy"
+            className="flex w-full cursor-pointer flex-col items-center gap-0 bg-surface-secondary px-[var(--space-20)] pt-[var(--space-8)] pb-[var(--space-12)] text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-brand-navy"
           >
             <span
               aria-hidden="true"
               className="h-1 w-12 rounded-full bg-surface-brand"
             />
-            <span className="flex w-full items-center justify-between gap-[var(--space-12)]">
+            <span className="flex w-full items-center justify-between gap-[var(--space-12)] pt-[var(--space-4)]">
               <span className="type-body-regular font-bold text-text-primary">
-                View Breakdown
+                Live Quote Summary
               </span>
               <span
                 aria-hidden="true"
@@ -356,30 +357,26 @@ export default function LiveQuoteSummary({
           </div>
 
           {/* Pinned Dark Navy Bottom Bar */}
-          <div className="relative flex w-full items-center justify-between gap-[var(--space-12)] overflow-hidden bg-surface-brand px-[var(--space-20)] py-[var(--space-16)]">
+          <div className="relative flex w-full items-center justify-between gap-[var(--space-8)] overflow-hidden bg-surface-brand px-[var(--space-16)] py-[var(--space-12)] sm:gap-[var(--space-12)] sm:px-[var(--space-20)]">
             <CornerCircles
               variant="navy"
               className="absolute -top-24 -right-24 z-0 size-[220px]"
             />
 
             {/* Left: Total + Frequency */}
-            <div className="relative z-10 flex min-w-0 flex-col items-start gap-[var(--space-2)]">
-              <p className="type-body-tiny font-bold tracking-wider uppercase text-text-secondary-on-primary">
-                LIVE QUOTE SUMMARY
-              </p>
-
+            <div className="relative z-10 flex min-w-0 flex-col items-start justify-center gap-[var(--space-2)]">
               {isCustom ? (
                 <span
                   aria-label="Custom quote"
-                  className="my-[var(--space-12)] block h-1 w-9 rounded-full bg-text-accent-on-primary"
+                  className="my-[var(--space-8)] block h-1 w-9 rounded-full bg-text-accent-on-primary"
                 />
               ) : (
-                <p className="type-h3 font-normal text-text-accent-on-primary tabular-nums">
+                <p className="type-h3 leading-none font-normal text-text-accent-on-primary tabular-nums">
                   {formatPeso(estimatedTotal)}
                 </p>
               )}
 
-              <p className="type-body-tiny max-w-full truncate text-text-secondary-on-primary">
+              <p className="type-body-tiny max-w-full truncate leading-tight text-text-secondary-on-primary">
                 {frequencyLabel}
               </p>
             </div>

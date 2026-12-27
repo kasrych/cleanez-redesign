@@ -114,8 +114,8 @@ export const SERVICE_CATEGORY_TABS: readonly TabOption<ServiceCategory>[] = [
 ];
 
 export interface CleaningTypeSelectorProps {
-  category?: ServiceCategory;
-  selectedTier?: CleaningTier;
+  category?: ServiceCategory | null;
+  selectedTier?: CleaningTier | null;
   onCategoryChange?: (category: ServiceCategory) => void;
   onTierChange?: (tier: CleaningTier) => void;
   onOpenChecklist?: (category: ServiceCategory) => void;
@@ -131,17 +131,20 @@ export default function CleaningTypeSelector({
   className = "",
 }: CleaningTypeSelectorProps) {
   const [internalCategory, setInternalCategory] =
-    useState<ServiceCategory>("residential");
-  const [internalTier, setInternalTier] = useState<CleaningTier>("standard");
+    useState<ServiceCategory | null>(null);
+  const [internalTier, setInternalTier] = useState<CleaningTier | null>(null);
   const headingId = useId();
 
-  const category = controlledCategory ?? internalCategory;
-  const selectedTier = controlledTier ?? internalTier;
-  const config = CLEANING_TYPE_CONFIG[category];
+  const category =
+    controlledCategory !== undefined ? controlledCategory : internalCategory;
+  const selectedTier =
+    controlledTier !== undefined ? controlledTier : internalTier;
+  const config = category ? CLEANING_TYPE_CONFIG[category] : null;
 
   const handleCategoryChange = (nextCategory: ServiceCategory) => {
     if (controlledCategory === undefined) {
       setInternalCategory(nextCategory);
+      setInternalTier(null);
     }
     onCategoryChange?.(nextCategory);
   };
@@ -171,51 +174,59 @@ export default function CleaningTypeSelector({
         ariaLabel="Cleaning service category"
       />
 
-      {/* 2-Card Tier Selection Grid */}
-      <div
-        role="radiogroup"
-        aria-labelledby={headingId}
-        className="grid w-full grid-cols-1 gap-[var(--space-12)] md:grid-cols-2"
-      >
-        {config.tiers.map((tier) => (
-          <SelectionCard
-            key={`${category}-${tier.id}`}
-            title={tier.title}
-            description={tier.description}
-            includedLabel={tier.includedLabel}
-            priceAdjustment={tier.priceAdjustment}
-            selected={selectedTier === tier.id}
-            onSelect={() => handleTierChange(tier.id)}
-          />
-        ))}
-      </div>
-
-      {/* Bottom Checklist Info Row */}
-      <div className="flex w-full items-start gap-[var(--space-8)]">
-        <Info
-          size={18}
-          weight="regular"
-          aria-hidden="true"
-          className="mt-[2px] shrink-0 text-icon-primary-body"
-        />
-        <p className="type-body-sm min-w-0 flex-1 text-text-body-secondary">
-          <strong className="font-bold text-text-primary">
-            What&apos;s included?
-          </strong>{" "}
-          {config.checklistPrefix}{" "}
-          <a
-            href="#checklist"
-            onClick={(event) => {
-              event.preventDefault();
-              onOpenChecklist?.(category);
-            }}
-            className="inline cursor-pointer rounded-2 font-bold text-text-primary underline decoration-border-brand-navy underline-offset-2 transition-colors duration-200 hover:text-text-accent hover:decoration-border-brand-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+      {config && category ? (
+        <div className="animate-booking-reveal flex w-full flex-col gap-[var(--space-12)]">
+          {/* 2-Card Tier Selection Grid */}
+          <div
+            role="radiogroup"
+            aria-labelledby={headingId}
+            className="grid w-full grid-cols-1 gap-[var(--space-12)] md:grid-cols-2"
           >
-            {config.checklistLabel}
-          </a>
-          .
+            {config.tiers.map((tier) => (
+              <SelectionCard
+                key={`${category}-${tier.id}`}
+                title={tier.title}
+                description={tier.description}
+                includedLabel={tier.includedLabel}
+                priceAdjustment={tier.priceAdjustment}
+                selected={selectedTier === tier.id}
+                onSelect={() => handleTierChange(tier.id)}
+              />
+            ))}
+          </div>
+
+          {/* Bottom Checklist Info Row */}
+          <div className="flex w-full items-start gap-[var(--space-8)]">
+            <Info
+              size={18}
+              weight="regular"
+              aria-hidden="true"
+              className="mt-[2px] shrink-0 text-icon-primary-body"
+            />
+            <p className="type-body-sm min-w-0 flex-1 text-text-body-secondary">
+              <strong className="font-bold text-text-primary">
+                What&apos;s included?
+              </strong>{" "}
+              {config.checklistPrefix}{" "}
+              <a
+                href="#checklist"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onOpenChecklist?.(category);
+                }}
+                className="inline cursor-pointer rounded-2 font-bold text-text-primary underline decoration-border-brand-navy underline-offset-2 transition-colors duration-200 hover:text-text-accent hover:decoration-border-brand-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
+              >
+                {config.checklistLabel}
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p className="type-body-sm text-text-body-secondary">
+          Choose a cleaning type to view available packages.
         </p>
-      </div>
+      )}
     </section>
   );
 }

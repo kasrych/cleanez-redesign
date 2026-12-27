@@ -25,7 +25,7 @@ import Tabs, { type TabOption } from "@/components/ui/Tabs";
 export type PropertyType = "condo" | "house" | "office" | "retail";
 
 export interface SpaceDetailsState {
-  propertyType: PropertyType;
+  propertyType: PropertyType | null;
   bedrooms: number;
   bathrooms: number;
   floors: number;
@@ -100,7 +100,7 @@ export function createInitialSpaceDetails(
 ): SpaceDetailsState {
   const config = SPACE_DETAILS_CONFIG[category];
   return {
-    propertyType: config.tabs[0].value,
+    propertyType: null,
     bedrooms: 0,
     bathrooms: 1,
     floors: 1,
@@ -288,95 +288,103 @@ export default function SpaceDetailsSection({
         ariaLabel="Property type"
       />
 
-      {/* Quantity Cards Grid */}
-      <div
-        className={`grid w-full gap-[var(--space-8)] md:gap-[var(--space-12)] ${
-          isResidential
-            ? "grid-cols-1 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
-            : "grid-cols-1 md:grid-cols-3"
-        }`}
-      >
-        <QuantityCard
-          icon={
-            isCommercial ? (
-              <Door weight="regular" />
-            ) : (
-              <Bed weight="regular" />
-            )
-          }
-          label={isCommercial ? "Private Offices" : "Bedrooms"}
-          value={value.bedrooms}
-          min={0}
-          max={15}
-          onChange={(next) => updateField("bedrooms", next)}
-        />
+      {value.propertyType !== null ? (
+        <div className="animate-booking-reveal flex w-full flex-col gap-[var(--space-12)]">
+          {/* Quantity Cards Grid */}
+          <div
+            className={`grid w-full gap-[var(--space-8)] md:gap-[var(--space-12)] ${
+              isResidential
+                ? "grid-cols-1 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
+                : "grid-cols-1 md:grid-cols-3"
+            }`}
+          >
+            <QuantityCard
+              icon={
+                isCommercial ? (
+                  <Door weight="regular" />
+                ) : (
+                  <Bed weight="regular" />
+                )
+              }
+              label={isCommercial ? "Private Offices" : "Bedrooms"}
+              value={value.bedrooms}
+              min={0}
+              max={15}
+              onChange={(next) => updateField("bedrooms", next)}
+            />
 
-        <QuantityCard
-          icon={
-            isCommercial ? (
-              <Toilet weight="regular" />
-            ) : (
-              <Shower weight="regular" />
-            )
-          }
-          label={isCommercial ? "Restrooms" : "Bathrooms"}
-          value={value.bathrooms}
-          min={1}
-          max={15}
-          onChange={(next) => updateField("bathrooms", next)}
-        />
+            <QuantityCard
+              icon={
+                isCommercial ? (
+                  <Toilet weight="regular" />
+                ) : (
+                  <Shower weight="regular" />
+                )
+              }
+              label={isCommercial ? "Restrooms" : "Bathrooms"}
+              value={value.bathrooms}
+              min={1}
+              max={15}
+              onChange={(next) => updateField("bathrooms", next)}
+            />
 
-        <QuantityCard
-          icon={<HouseLine weight="regular" />}
-          label="Floors"
-          value={value.floors}
-          min={1}
-          max={10}
-          onChange={(next) => updateField("floors", next)}
-        />
+            <QuantityCard
+              icon={<HouseLine weight="regular" />}
+              label="Floors"
+              value={value.floors}
+              min={1}
+              max={10}
+              onChange={(next) => updateField("floors", next)}
+            />
 
-        {isResidential && (
-          <QuantityCard
-            icon={<PawPrint weight="regular" />}
-            label="Pets"
-            value={value.pets}
-            min={0}
-            max={10}
-            onChange={(next) => updateField("pets", next)}
+            {isResidential && (
+              <QuantityCard
+                icon={<PawPrint weight="regular" />}
+                label="Pets"
+                value={value.pets}
+                min={0}
+                max={10}
+                onChange={(next) => updateField("pets", next)}
+              />
+            )}
+          </div>
+
+          {/* Included-Spaces Helper Note */}
+          <div className="flex w-full items-start gap-[var(--space-8)]">
+            <Info
+              size={18}
+              weight="regular"
+              aria-hidden="true"
+              className="mt-[2px] shrink-0 text-icon-primary-body"
+            />
+            <p className="type-body-sm min-w-0 flex-1 text-text-body-secondary">
+              {config.includedCopy}
+            </p>
+          </div>
+
+          {/* Additional Rooms / Specialized Facility Zones Accordion */}
+          <BookingAccordion
+            category={category}
+            selectedIds={value.selectedExtraRoomIds}
+            onToggleItem={handleToggleExtraRoom}
           />
-        )}
-      </div>
 
-      {/* Included-Spaces Helper Note */}
-      <div className="flex w-full items-start gap-[var(--space-8)]">
-        <Info
-          size={18}
-          weight="regular"
-          aria-hidden="true"
-          className="mt-[2px] shrink-0 text-icon-primary-body"
-        />
-        <p className="type-body-sm min-w-0 flex-1 text-text-body-secondary">
-          {config.includedCopy}
+          {/* Estimated Floor Area Slider + Input */}
+          <EstimatedFloorArea
+            value={value.floorArea}
+            onChange={(nextArea) => updateField("floorArea", nextArea)}
+            min={config.floorArea.min}
+            max={config.floorArea.max}
+            ticks={config.floorArea.ticks}
+            recommendedAssignment={recommendedAssignment}
+            className="mt-[var(--space-4)]"
+          />
+        </div>
+      ) : (
+        <p className="type-body-sm text-text-body-secondary">
+          Select your property type to configure space details.
         </p>
-      </div>
-
-      {/* Additional Rooms / Specialized Facility Zones Accordion */}
-      <BookingAccordion
-        category={category}
-        selectedIds={value.selectedExtraRoomIds}
-        onToggleItem={handleToggleExtraRoom}
-      />
-
-      {/* Estimated Floor Area Slider + Input */}
-      <EstimatedFloorArea
-        value={value.floorArea}
-        onChange={(nextArea) => updateField("floorArea", nextArea)}
-        min={config.floorArea.min}
-        max={config.floorArea.max}
-        ticks={config.floorArea.ticks}
-        recommendedAssignment={recommendedAssignment}
-        className="mt-[var(--space-4)]"
-      />
+      )}
     </section>
   );
 }

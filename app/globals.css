@@ -545,3 +545,24 @@
 .animate-marquee-down {
   animation: marquee-down var(--marquee-duration, 44s) linear infinite;
 }
+
+@keyframes booking-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-booking-reveal {
+  animation: booking-reveal 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-booking-reveal {
+    animation: none;
+  }
+}

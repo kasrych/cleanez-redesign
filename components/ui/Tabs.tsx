@@ -10,7 +10,7 @@ export interface TabOption<T extends string = string> {
 
 export interface TabsProps<T extends string = string> {
   options: readonly TabOption<T>[];
-  value: T;
+  value: T | null;
   onChange: (value: T) => void;
   ariaLabel?: string;
   ariaLabelledBy?: string;
@@ -29,8 +29,10 @@ export default function Tabs<T extends string = string>({
 
   if (options.length === 0) return null;
 
-  const foundIndex = options.findIndex((option) => option.value === value);
-  const activeIndex = foundIndex >= 0 ? foundIndex : 0;
+  const foundIndex =
+    value === null ? -1 : options.findIndex((option) => option.value === value);
+  const hasSelection = foundIndex >= 0;
+  const firstEnabledIndex = options.findIndex((option) => !option.disabled);
 
   const focusAndSelect = (index: number) => {
     const target = options[index];
@@ -88,19 +90,24 @@ export default function Tabs<T extends string = string>({
           gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
         }}
       >
-        {/* Sliding Active Pill */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-0 rounded-4 bg-surface-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style={{
-            width: `${100 / options.length}%`,
-            transform: `translateX(${activeIndex * 100}%)`,
-          }}
-        />
+        {/* Sliding Active Pill (rendered only when a tab is selected) */}
+        {hasSelection && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-0 rounded-4 bg-surface-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            style={{
+              width: `${100 / options.length}%`,
+              transform: `translateX(${foundIndex * 100}%)`,
+            }}
+          />
+        )}
 
         {options.map((option, index) => {
-          const isActive = index === activeIndex;
+          const isActive = hasSelection && index === foundIndex;
           const isDisabled = Boolean(option.disabled);
+          const isFocusable = hasSelection
+            ? isActive
+            : index === firstEnabledIndex;
 
           return (
             <button
@@ -112,7 +119,7 @@ export default function Tabs<T extends string = string>({
               role="tab"
               aria-selected={isActive}
               disabled={isDisabled}
-              tabIndex={isActive ? 0 : -1}
+              tabIndex={isFocusable ? 0 : -1}
               onClick={() => {
                 if (!isDisabled && !isActive) {
                   onChange(option.value);
@@ -124,7 +131,7 @@ export default function Tabs<T extends string = string>({
                   ? "cursor-not-allowed text-text-disabled"
                   : isActive
                     ? "cursor-pointer font-bold text-text-on-primary"
-                    : "cursor-pointer font-normal text-text-primary lg:hover:text-text-accent"
+                    : "cursor-pointer font-normal text-text-primary lg:hover:bg-surface-secondary/70 lg:hover:text-text-accent"
               }`}
             >
               <span className="truncate">{option.label}</span>

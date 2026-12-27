@@ -10,7 +10,7 @@ export type QuoteLineItem = {
 };
 
 export interface LiveQuoteSummaryProps {
-  mode: "default" | "custom";
+  mode: "empty" | "default" | "custom";
   frequencyLabel: string;
   baseRate: number;
   extraRoomsTotal?: number;
@@ -196,6 +196,35 @@ function QuoteBreakdown({
   );
 }
 
+function QuoteEmptyBody() {
+  return (
+    <div className="flex w-full flex-col gap-[var(--space-16)]">
+      <p className="type-body-sm text-text-body-secondary">
+        Choose a cleaning type and package in Step 01 to calculate your live
+        quote.
+      </p>
+
+      {/* Reassurance Checkmark List */}
+      <ul className="flex w-full flex-col gap-[var(--space-8)] border-t border-border-primary pt-[var(--space-12)]">
+        {REASSURANCE_PERKS.map((perk) => (
+          <li
+            key={perk}
+            className="flex items-start gap-[var(--space-8)] text-text-body-secondary"
+          >
+            <Check
+              size={16}
+              weight="bold"
+              aria-hidden="true"
+              className="mt-[3px] shrink-0 text-icon-brand"
+            />
+            <span className="type-body-sm">{perk}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function LiveQuoteSummary({
   mode,
   frequencyLabel,
@@ -212,6 +241,7 @@ export default function LiveQuoteSummary({
 }: LiveQuoteSummaryProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const drawerPanelId = useId();
+  const isEmpty = mode === "empty";
   const isCustom = mode === "custom";
 
   useEffect(() => {
@@ -258,7 +288,14 @@ export default function LiveQuoteSummary({
             LIVE QUOTE SUMMARY
           </p>
 
-          {isCustom ? (
+          {isEmpty ? (
+            <p
+              aria-label="No estimate yet"
+              className="type-h1 relative z-10 font-normal text-text-secondary-on-primary/50 tabular-nums"
+            >
+              ₱—
+            </p>
+          ) : isCustom ? (
             <span
               aria-label="Custom quote"
               className="relative z-10 my-[var(--space-20)] block h-1 w-12 rounded-full bg-text-accent-on-primary"
@@ -270,13 +307,19 @@ export default function LiveQuoteSummary({
           )}
 
           <p className="type-body-sm relative z-10 text-text-secondary-on-primary">
-            {frequencyLabel}
+            {isEmpty
+              ? "Select a cleaning type to see your estimate"
+              : frequencyLabel}
           </p>
         </div>
 
-        {/* Shared Receipt Breakdown */}
+        {/* Shared Receipt Breakdown or Empty Prompt */}
         <div className="w-full p-[var(--space-24)]">
-          <QuoteBreakdown {...breakdownProps} />
+          {isEmpty ? (
+            <QuoteEmptyBody />
+          ) : (
+            <QuoteBreakdown {...breakdownProps} />
+          )}
         </div>
       </aside>
 
@@ -335,7 +378,11 @@ export default function LiveQuoteSummary({
           >
             <div className="overflow-hidden">
               <div className="max-h-[60vh] overflow-y-auto border-t border-border-primary px-[var(--space-20)] py-[var(--space-20)]">
-                <QuoteBreakdown {...breakdownProps} />
+                {isEmpty ? (
+                  <QuoteEmptyBody />
+                ) : (
+                  <QuoteBreakdown {...breakdownProps} />
+                )}
               </div>
             </div>
           </div>
@@ -347,22 +394,35 @@ export default function LiveQuoteSummary({
               className="absolute -top-24 -right-24 z-0 size-[220px]"
             />
 
-            {/* Total + Frequency */}
+            {/* Total + Frequency (or Empty Prompt) */}
             <div className="relative z-10 flex min-w-0 flex-col items-start justify-center gap-[var(--space-2)]">
-              {isCustom ? (
-                <span
-                  aria-label="Custom quote"
-                  className="my-[var(--space-8)] block h-1 w-9 rounded-full bg-text-accent-on-primary"
-                />
-              ) : (
-                <p className="type-h3 leading-none font-normal text-text-accent-on-primary tabular-nums">
-                  {formatPeso(estimatedTotal)}
+              {isEmpty ? (
+                <p className="type-body-sm font-bold text-text-on-primary">
+                  <span className="min-[375px]:hidden">
+                    Select a cleaning type
+                  </span>
+                  <span className="hidden min-[375px]:inline">
+                    Select a cleaning type to see your estimate
+                  </span>
                 </p>
-              )}
+              ) : (
+                <>
+                  {isCustom ? (
+                    <span
+                      aria-label="Custom quote"
+                      className="my-[var(--space-8)] block h-1 w-9 rounded-full bg-text-accent-on-primary"
+                    />
+                  ) : (
+                    <p className="type-h3 leading-none font-normal text-text-accent-on-primary tabular-nums">
+                      {formatPeso(estimatedTotal)}
+                    </p>
+                  )}
 
-              <p className="type-body-tiny max-w-full truncate leading-tight text-text-secondary-on-primary">
-                {frequencyLabel}
-              </p>
+                  <p className="type-body-tiny max-w-full truncate leading-tight text-text-secondary-on-primary">
+                    {frequencyLabel}
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </aside>

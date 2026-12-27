@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CaretUp,
-  Check,
-} from "@phosphor-icons/react";
-import Button from "@/components/ui/Button";
+import { CaretUp, Check } from "@phosphor-icons/react";
 import CornerCircles from "@/components/ui/CornerCircles";
 
 export type QuoteLineItem = {
@@ -27,11 +21,6 @@ export interface LiveQuoteSummaryProps {
   subtotalBeforeDiscount?: number;
   estimatedTotal: number;
   dueToday: number;
-  onBack?: () => void;
-  onContinue?: () => void;
-  canGoBack?: boolean;
-  continueLabel?: string;
-  isContinueDisabled?: boolean;
   className?: string;
 }
 
@@ -219,11 +208,6 @@ export default function LiveQuoteSummary({
   subtotalBeforeDiscount,
   estimatedTotal,
   dueToday,
-  onBack,
-  onContinue,
-  canGoBack = false,
-  continueLabel = "Continue",
-  isContinueDisabled = false,
   className = "",
 }: LiveQuoteSummaryProps) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -357,13 +341,13 @@ export default function LiveQuoteSummary({
           </div>
 
           {/* Pinned Dark Navy Bottom Bar */}
-          <div className="relative flex w-full items-center justify-between gap-[var(--space-8)] overflow-hidden bg-surface-brand px-[var(--space-16)] py-[var(--space-12)] sm:gap-[var(--space-12)] sm:px-[var(--space-20)]">
+          <div className="relative flex w-full items-center justify-between gap-[var(--space-12)] overflow-hidden bg-surface-brand px-[var(--space-20)] py-[var(--space-12)]">
             <CornerCircles
               variant="navy"
               className="absolute -top-24 -right-24 z-0 size-[220px]"
             />
 
-            {/* Left: Total + Frequency */}
+            {/* Total + Frequency */}
             <div className="relative z-10 flex min-w-0 flex-col items-start justify-center gap-[var(--space-2)]">
               {isCustom ? (
                 <span
@@ -379,37 +363,6 @@ export default function LiveQuoteSummary({
               <p className="type-body-tiny max-w-full truncate leading-tight text-text-secondary-on-primary">
                 {frequencyLabel}
               </p>
-            </div>
-
-            {/* Right: Back + Continue Actions */}
-            <div className="relative z-10 flex shrink-0 items-center gap-[var(--space-8)]">
-              <Button
-                variant={canGoBack ? "secondary" : "tertiary"}
-                size="md"
-                disabled={!canGoBack}
-                onClick={onBack}
-                aria-label="Previous step"
-                className={
-                  canGoBack
-                    ? "w-10 rounded-8 px-0"
-                    : "w-10 rounded-8 border-border-subtle-on-primary bg-overlay-subtle-on-primary px-0 text-text-secondary-on-primary/50"
-                }
-              >
-                <ArrowLeft size={18} weight="regular" aria-hidden="true" />
-              </Button>
-
-              <Button
-                variant="brand"
-                size="md"
-                disabled={isContinueDisabled}
-                onClick={onContinue}
-                className="rounded-8"
-                rightIcon={
-                  <ArrowRight size={18} weight="regular" aria-hidden="true" />
-                }
-              >
-                {continueLabel}
-              </Button>
             </div>
           </div>
         </aside>

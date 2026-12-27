@@ -5,7 +5,6 @@ import Button from "@/components/ui/Button";
 
 export interface BookingStepActionsProps {
   showBack?: boolean;
-  backLabel?: string;
   continueLabel: string;
   onBack?: () => void;
   onContinue: () => void;
@@ -15,7 +14,6 @@ export interface BookingStepActionsProps {
 
 export default function BookingStepActions({
   showBack = false,
-  backLabel = "Back",
   continueLabel,
   onBack,
   onContinue,
@@ -24,11 +22,7 @@ export default function BookingStepActions({
 }: BookingStepActionsProps) {
   return (
     <div
-      className={`flex w-full px-[var(--space-20)] lg:px-0 ${
-        showBack
-          ? "flex-col-reverse gap-[var(--space-12)] sm:flex-row sm:items-center"
-          : "flex-col"
-      } ${className}`}
+      className={`flex w-full flex-row items-center gap-[var(--space-12)] px-[var(--space-20)] lg:px-0 ${className}`}
     >
       {showBack && (
         <Button
@@ -36,10 +30,10 @@ export default function BookingStepActions({
           variant="tertiary"
           size="lg"
           onClick={onBack}
-          leftIcon={<ArrowLeft size={18} weight="bold" />}
-          className="w-full rounded-12 sm:w-auto"
+          aria-label="Go back"
+          className="w-12 shrink-0 rounded-12 px-0"
         >
-          {backLabel}
+          <ArrowLeft size={18} weight="bold" aria-hidden="true" />
         </Button>
       )}
 
@@ -51,7 +45,7 @@ export default function BookingStepActions({
         disabled={continueDisabled}
         onClick={onContinue}
         rightIcon={<ArrowRight size={18} weight="bold" />}
-        className={showBack ? "w-full rounded-12 sm:flex-1" : "rounded-12"}
+        className={showBack ? "flex-1 rounded-12" : "rounded-12"}
       >
         {continueLabel}
       </Button>

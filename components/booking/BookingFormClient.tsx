@@ -221,7 +221,6 @@ export default function BookingFormClient() {
 
                 <BookingStepActions
                   showBack
-                  backLabel="Back"
                   continueLabel="Continue to Contact & Address"
                   onBack={handleBack}
                   onContinue={handleContinue}
@@ -247,10 +246,6 @@ export default function BookingFormClient() {
               }
               estimatedTotal={estimatedTotal}
               dueToday={dueToday}
-              canGoBack={currentStep > 1}
-              isContinueDisabled={currentStep === 2 && !selectedDate}
-              onBack={handleBack}
-              onContinue={handleContinue}
               className="lg:static"
             />
           </div>

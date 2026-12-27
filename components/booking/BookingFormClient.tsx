@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 import BookingIntroBanner from "@/components/booking/BookingIntroBanner";
-import BookingProgress from "@/components/booking/BookingProgress";
+import BookingProgress, {
+  type BookingStepNumber,
+} from "@/components/booking/BookingProgress";
+import BookingStepActions from "@/components/booking/BookingStepActions";
 import CleaningTypeSelector, {
   CLEANING_TYPE_CONFIG,
   type CleaningTier,
   type ServiceCategory,
 } from "@/components/booking/CleaningTypeSelector";
+import DateSelectionSection from "@/components/booking/DateSelectionSection";
 import ExtraDetailingSection, {
   EXTRA_DETAILING_OPTIONS,
   calculateAddOnsTotal,
@@ -27,6 +31,7 @@ import SpaceDetailsSection, {
 } from "@/components/booking/SpaceDetailsSection";
 
 export default function BookingFormClient() {
+  const [currentStep, setCurrentStep] = useState<BookingStepNumber>(1);
   const [category, setCategory] = useState<ServiceCategory>("residential");
   const [selectedTier, setSelectedTier] = useState<CleaningTier>("standard");
   const [spaceDetails, setSpaceDetails] = useState<SpaceDetailsState>(() =>
@@ -37,6 +42,24 @@ export default function BookingFormClient() {
   const [furnishingState, setFurnishingState] =
     useState<FurnishingState>("bare");
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+
+  const handleGoToStep = (step: BookingStepNumber) => {
+    setCurrentStep(step);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBack = () => {
+    if (currentStep > 1) {
+      handleGoToStep((currentStep - 1) as BookingStepNumber);
+    }
+  };
+
+  const handleContinue = () => {
+    if (currentStep === 1) {
+      handleGoToStep(2);
+    }
+  };
 
   const handleToggleAddOn = (id: string) => {
     setSelectedAddOns((prev) =>
@@ -141,40 +164,71 @@ export default function BookingFormClient() {
       {/* Child 2: Combined [BookingProgress + (Form + LiveQuote)] Frame */}
       <div className="flex w-full flex-col gap-0">
         <div className="w-full px-[var(--space-20)] lg:px-0">
-          <BookingProgress currentStep={1} />
+          <BookingProgress
+            currentStep={currentStep}
+            onStepClick={handleGoToStep}
+          />
         </div>
 
         {/* (Form + LiveQuote) Horizontal Frame */}
         <div className="flex w-full flex-col lg:flex-row lg:items-start lg:gap-[var(--space-16)]">
           {/* Left: Form Frame */}
           <div className="flex w-full min-w-0 flex-1 flex-col gap-[var(--space-16)] px-0 pt-[var(--space-20)] lg:pt-[var(--space-32)]">
-            <CleaningTypeSelector
-              category={category}
-              selectedTier={selectedTier}
-              onCategoryChange={handleCategoryChange}
-              onTierChange={setSelectedTier}
-            />
+            {currentStep === 1 && (
+              <>
+                <CleaningTypeSelector
+                  category={category}
+                  selectedTier={selectedTier}
+                  onCategoryChange={handleCategoryChange}
+                  onTierChange={setSelectedTier}
+                />
 
-            <SpaceDetailsSection
-              category={category}
-              value={spaceDetails}
-              onChange={setSpaceDetails}
-              recommendedAssignment={stepTwoPricing.recommendedAssignment}
-            />
+                <SpaceDetailsSection
+                  category={category}
+                  value={spaceDetails}
+                  onChange={setSpaceDetails}
+                  recommendedAssignment={stepTwoPricing.recommendedAssignment}
+                />
 
-            <FrequencyOrFurnishingSection
-              category={category}
-              visitFrequency={visitFrequency}
-              furnishingState={furnishingState}
-              onVisitFrequencyChange={setVisitFrequency}
-              onFurnishingStateChange={setFurnishingState}
-            />
+                <FrequencyOrFurnishingSection
+                  category={category}
+                  visitFrequency={visitFrequency}
+                  furnishingState={furnishingState}
+                  onVisitFrequencyChange={setVisitFrequency}
+                  onFurnishingStateChange={setFurnishingState}
+                />
 
-            <ExtraDetailingSection
-              category={category}
-              selectedIds={selectedAddOns}
-              onToggle={handleToggleAddOn}
-            />
+                <ExtraDetailingSection
+                  category={category}
+                  selectedIds={selectedAddOns}
+                  onToggle={handleToggleAddOn}
+                />
+
+                <BookingStepActions
+                  showBack={false}
+                  continueLabel="Continue to Schedule Appointment"
+                  onContinue={handleContinue}
+                />
+              </>
+            )}
+
+            {currentStep === 2 && (
+              <>
+                <DateSelectionSection
+                  selectedDate={selectedDate}
+                  onSelectDate={setSelectedDate}
+                />
+
+                <BookingStepActions
+                  showBack
+                  backLabel="Back"
+                  continueLabel="Continue to Contact & Address"
+                  onBack={handleBack}
+                  onContinue={handleContinue}
+                  continueDisabled={!selectedDate}
+                />
+              </>
+            )}
           </div>
 
           {/* Right: Sticky Live Quote Summary Frame */}
@@ -193,7 +247,10 @@ export default function BookingFormClient() {
               }
               estimatedTotal={estimatedTotal}
               dueToday={dueToday}
-              canGoBack={false}
+              canGoBack={currentStep > 1}
+              isContinueDisabled={currentStep === 2 && !selectedDate}
+              onBack={handleBack}
+              onContinue={handleContinue}
               className="lg:static"
             />
           </div>

@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 export interface BookingStepActionsProps {
   showBack?: boolean;
   continueLabel: string;
+  shortContinueLabel?: string;
   onBack?: () => void;
   onContinue: () => void;
   continueDisabled?: boolean;
@@ -15,6 +16,7 @@ export interface BookingStepActionsProps {
 export default function BookingStepActions({
   showBack = false,
   continueLabel,
+  shortContinueLabel = "Continue",
   onBack,
   onContinue,
   continueDisabled = false,
@@ -44,10 +46,16 @@ export default function BookingStepActions({
         fullWidth={!showBack}
         disabled={continueDisabled}
         onClick={onContinue}
-        rightIcon={<ArrowRight size={18} weight="bold" />}
-        className={showBack ? "flex-1 rounded-12" : "rounded-12"}
+        aria-label={continueLabel}
+        rightIcon={<ArrowRight size={18} weight="bold" aria-hidden="true" />}
+        className={
+          showBack
+            ? "min-w-0 flex-1 rounded-12 px-[var(--space-16)] sm:px-[var(--space-24)]"
+            : "min-w-0 rounded-12 px-[var(--space-16)] sm:px-[var(--space-24)]"
+        }
       >
-        {continueLabel}
+        <span className="min-[390px]:hidden">{shortContinueLabel}</span>
+        <span className="hidden min-[390px]:inline">{continueLabel}</span>
       </Button>
     </div>
   );

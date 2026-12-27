@@ -18,6 +18,7 @@ export interface SelectDropdownOption {
 
 export interface SelectDropdownProps {
   label?: string;
+  ariaLabel?: string;
   required?: boolean;
   options: readonly SelectDropdownOption[];
   value: string;
@@ -25,6 +26,8 @@ export interface SelectDropdownProps {
   onBlur?: () => void;
   placeholder?: string;
   searchPlaceholder?: string;
+  searchable?: boolean;
+  showCaret?: boolean;
   disabled?: boolean;
   loading?: boolean;
   error?: string | boolean;
@@ -32,6 +35,8 @@ export interface SelectDropdownProps {
   size?: TextInputSize;
   id?: string;
   containerClassName?: string;
+  triggerClassName?: string;
+  menuClassName?: string;
 }
 
 const TRIGGER_SIZE_CLASSES: Record<TextInputSize, string> = {
@@ -48,6 +53,7 @@ const TEXT_SIZE_CLASSES: Record<TextInputSize, string> = {
 
 export default function SelectDropdown({
   label,
+  ariaLabel,
   required = false,
   options,
   value,
@@ -55,6 +61,8 @@ export default function SelectDropdown({
   onBlur,
   placeholder = "Select an option",
   searchPlaceholder = "Search...",
+  searchable = true,
+  showCaret = true,
   disabled = false,
   loading = false,
   error,
@@ -62,6 +70,8 @@ export default function SelectDropdown({
   size = "lg",
   id,
   containerClassName = "",
+  triggerClassName = "",
+  menuClassName = "",
 }: SelectDropdownProps) {
   const generatedId = useId();
   const triggerId = id ?? generatedId;
@@ -75,6 +85,7 @@ export default function SelectDropdown({
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const selectedOption = useMemo(
@@ -118,7 +129,11 @@ export default function SelectDropdown({
     if (!isOpen) return;
 
     const frameId = window.requestAnimationFrame(() => {
-      searchInputRef.current?.focus();
+      if (searchable) {
+        searchInputRef.current?.focus();
+      } else {
+        menuRef.current?.focus();
+      }
     });
 
     const handleOutside = (event: MouseEvent | TouchEvent) => {
@@ -139,7 +154,7 @@ export default function SelectDropdown({
       document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("touchstart", handleOutside);
     };
-  }, [isOpen, onBlur]);
+  }, [isOpen, onBlur, searchable]);
 
   useEffect(() => {
     if (!isOpen || activeHighlightIndex < 0) return;
@@ -216,6 +231,7 @@ export default function SelectDropdown({
         id={triggerId}
         type="button"
         disabled={disabled}
+        aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={isOpen ? listboxId : undefined}
@@ -227,7 +243,7 @@ export default function SelectDropdown({
             openMenu();
           }
         }}
-        className={`flex w-full items-center justify-between border text-left outline-none transition-colors duration-200 ${TRIGGER_SIZE_CLASSES[size]} ${triggerStateClasses}`}
+        className={`flex w-full items-center justify-between border text-left outline-none transition-colors duration-200 ${TRIGGER_SIZE_CLASSES[size]} ${triggerStateClasses} ${triggerClassName}`}
       >
         <span
           className={`min-w-0 flex-1 truncate ${TEXT_SIZE_CLASSES[size]} ${
@@ -241,51 +257,57 @@ export default function SelectDropdown({
           {selectedOption ? selectedOption.label : placeholder}
         </span>
 
-        <CaretDown
-          size={18}
-          weight="regular"
-          aria-hidden="true"
-          className={`shrink-0 transition-transform duration-200 ${
-            disabled ? "text-icon-disabled" : "text-icon-primary"
-          } ${isOpen ? "rotate-180" : ""}`}
-        />
+        {showCaret && (
+          <CaretDown
+            size={18}
+            weight="regular"
+            aria-hidden="true"
+            className={`shrink-0 transition-transform duration-200 ${
+              disabled ? "text-icon-disabled" : "text-icon-primary"
+            } ${isOpen ? "rotate-180" : ""}`}
+          />
+        )}
       </button>
 
       {/* Open Floating Popover Menu */}
       {isOpen && !disabled && (
         <div
+          ref={menuRef}
+          tabIndex={searchable ? undefined : -1}
           onKeyDown={handleMenuKeyDown}
-          className="absolute top-full left-0 z-50 mt-[var(--space-4)] flex w-full flex-col overflow-hidden rounded-4 border border-border-secondary bg-surface-secondary shadow-md"
+          className={`absolute top-full left-0 z-50 mt-[var(--space-4)] flex w-full flex-col overflow-hidden rounded-4 border border-border-secondary bg-surface-secondary shadow-md outline-none ${menuClassName}`}
         >
-          {/* Pinned Search Filter */}
-          <div className="border-b border-border-primary p-[var(--space-8)]">
-            <div className="flex h-9 w-full items-center gap-[var(--space-8)] rounded-4 border border-border-secondary bg-surface-primary px-[var(--space-12)]">
-              <MagnifyingGlass
-                size={16}
-                weight="regular"
-                aria-hidden="true"
-                className="shrink-0 text-icon-primary-secondary"
-              />
-              <input
-                ref={searchInputRef}
-                type="text"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setHighlightedIndex(0);
-                }}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
-                className="type-body-sm min-w-0 flex-1 bg-transparent text-text-primary outline-none placeholder:text-text-body-secondary focus:outline-none focus:ring-0"
-              />
+          {/* Optional Pinned Search Filter */}
+          {searchable && (
+            <div className="border-b border-border-primary p-[var(--space-8)]">
+              <div className="flex h-9 w-full items-center gap-[var(--space-8)] rounded-4 border border-border-secondary bg-surface-primary px-[var(--space-12)]">
+                <MagnifyingGlass
+                  size={16}
+                  weight="regular"
+                  aria-hidden="true"
+                  className="shrink-0 text-icon-primary-secondary"
+                />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setHighlightedIndex(0);
+                  }}
+                  placeholder={searchPlaceholder}
+                  aria-label={searchPlaceholder}
+                  className="type-body-sm min-w-0 flex-1 bg-transparent text-text-primary outline-none placeholder:text-text-body-secondary focus:outline-none focus:ring-0"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Scrollable Option List */}
           <ul
             id={listboxId}
             role="listbox"
-            aria-label={label ?? placeholder}
+            aria-label={ariaLabel ?? label ?? placeholder}
             className="max-h-60 w-full overflow-y-auto py-[var(--space-4)]"
           >
             {loading ? (

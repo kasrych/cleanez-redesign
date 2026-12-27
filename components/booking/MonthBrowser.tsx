@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { CaretLeft, CaretRight, Check } from "@phosphor-icons/react";
+import { useMemo } from "react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import IconButton from "@/components/ui/IconButton";
+import SelectDropdown, {
+  type SelectDropdownOption,
+} from "@/components/ui/SelectDropdown";
 
 const SHORT_MONTHS = [
   "Jan",
@@ -83,11 +86,6 @@ export default function MonthBrowser({
   onChange,
   className = "",
 }: MonthBrowserProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const listboxId = useId();
-
   const minIdx = toMonthIndex(minDate);
   const maxIdx = Math.max(minIdx, toMonthIndex(maxDate));
   const maxStartIdx = Math.max(minIdx, maxIdx - (visibleMonths - 1));
@@ -99,7 +97,7 @@ export default function MonthBrowser({
   const canGoPrev = currentIdx > minIdx;
   const canGoNext = currentIdx < maxStartIdx;
 
-  const windowOptions = useMemo(() => {
+  const dropdownOptions: SelectDropdownOption[] = useMemo(() => {
     const indices: number[] = [];
     for (let idx = minIdx; idx <= maxStartIdx; idx += visibleMonths) {
       indices.push(idx);
@@ -110,46 +108,15 @@ export default function MonthBrowser({
     ) {
       indices.push(maxStartIdx);
     }
-    return indices.map((idx) => {
-      const date = fromMonthIndex(idx);
-      return {
-        index: idx,
-        date,
-        label: formatMonthRange(date, visibleMonths),
-      };
-    });
-  }, [minIdx, maxStartIdx, visibleMonths]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setIsOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("touchstart", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("touchstart", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
+    if (!indices.includes(currentIdx)) {
+      indices.push(currentIdx);
+      indices.sort((a, b) => a - b);
+    }
+    return indices.map((idx) => ({
+      value: String(idx),
+      label: formatMonthRange(fromMonthIndex(idx), visibleMonths),
+    }));
+  }, [minIdx, maxStartIdx, visibleMonths, currentIdx]);
 
   const handlePrev = () => {
     if (!canGoPrev) return;
@@ -163,20 +130,8 @@ export default function MonthBrowser({
     onChange(fromMonthIndex(nextIdx));
   };
 
-  const handleSelectOption = (date: Date) => {
-    onChange(date);
-    setIsOpen(false);
-    triggerRef.current?.focus();
-  };
-
-  const currentLabel = formatMonthRange(
-    fromMonthIndex(currentIdx),
-    visibleMonths
-  );
-
   return (
     <div
-      ref={containerRef}
       className={`relative inline-flex items-center gap-[var(--space-8)] ${className}`}
     >
       <IconButton
@@ -188,68 +143,18 @@ export default function MonthBrowser({
         icon={<CaretLeft weight="regular" />}
       />
 
-      <div className="relative">
-        <button
-          ref={triggerRef}
-          type="button"
-          aria-haspopup="listbox"
-          aria-expanded={isOpen}
-          aria-controls={listboxId}
-          onClick={() => setIsOpen((prev) => !prev)}
-          className={`type-body-sm inline-flex min-w-[136px] cursor-pointer items-center justify-center rounded-4 border bg-surface-secondary px-[var(--space-12)] py-[var(--space-4)] whitespace-nowrap text-text-primary tabular-nums transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${
-            isOpen
-              ? "border-border-brand-navy"
-              : "border-border-secondary hover:border-border-brand-navy/60"
-          }`}
-        >
-          {currentLabel}
-        </button>
-
-        {isOpen && (
-          <ul
-            id={listboxId}
-            role="listbox"
-            aria-label={
-              visibleMonths === 1
-                ? "Select month"
-                : "Select month range"
-            }
-            className="absolute top-full left-1/2 z-20 mt-[var(--space-4)] max-h-60 min-w-full -translate-x-1/2 overflow-y-auto rounded-4 border border-border-secondary bg-surface-secondary py-[var(--space-4)] shadow-md"
-          >
-            {windowOptions.map((option) => {
-              const isSelected = option.index === currentIdx;
-              return (
-                <li
-                  key={option.index}
-                  role="option"
-                  aria-selected={isSelected}
-                  className="px-[var(--space-4)]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => handleSelectOption(option.date)}
-                    className={`type-body-sm flex w-full cursor-pointer items-center justify-between gap-[var(--space-8)] rounded-4 px-[var(--space-8)] py-[var(--space-6)] text-left whitespace-nowrap tabular-nums transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-border-brand-navy ${
-                      isSelected
-                        ? "bg-surface-primary-mint font-bold text-text-primary"
-                        : "text-text-primary hover:bg-surface-primary-hover"
-                    }`}
-                  >
-                    <span>{option.label}</span>
-                    {isSelected && (
-                      <Check
-                        size={14}
-                        weight="bold"
-                        aria-hidden="true"
-                        className="shrink-0 text-icon-primary"
-                      />
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+      <SelectDropdown
+        searchable={false}
+        showCaret={false}
+        size="sm"
+        ariaLabel={visibleMonths === 1 ? "Select month" : "Select month range"}
+        options={dropdownOptions}
+        value={String(currentIdx)}
+        onChange={(nextVal) => onChange(fromMonthIndex(Number(nextVal)))}
+        containerClassName="w-auto"
+        triggerClassName="h-auto min-w-[136px] justify-center border-border-secondary bg-surface-secondary px-[var(--space-12)] py-[var(--space-4)] text-center tabular-nums"
+        menuClassName="left-1/2 w-max min-w-full -translate-x-1/2"
+      />
 
       <IconButton
         variant="on-primary"

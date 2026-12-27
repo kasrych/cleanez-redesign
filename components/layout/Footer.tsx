@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   EnvelopeSimple,
@@ -42,9 +43,16 @@ const SOCIAL_LINKS = [
 
 type FooterProps = {
   showCtaBanner?: boolean;
+  hideBanner?: boolean;
 };
 
-export default function Footer({ showCtaBanner = true }: FooterProps) {
+export default function Footer({
+  showCtaBanner = true,
+  hideBanner = false,
+}: FooterProps) {
+  const pathname = usePathname();
+  const isBookingPage = pathname === "/book" || pathname?.startsWith("/book/");
+  const shouldShowBanner = showCtaBanner && !hideBanner && !isBookingPage;
   const [email, setEmail] = useState("");
   const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
 
@@ -57,8 +65,12 @@ export default function Footer({ showCtaBanner = true }: FooterProps) {
   };
 
   return (
-    <footer className="w-full bg-surface-brand text-text-secondary-on-primary">
-      {showCtaBanner && <FooterBanner />}
+    <footer
+      className={`w-full bg-surface-brand text-text-secondary-on-primary ${
+        isBookingPage ? "hidden lg:block" : ""
+      }`}
+    >
+      {shouldShowBanner && <FooterBanner />}
 
       <div className="mx-auto flex w-full max-w-[1679px] flex-col px-[var(--padding-horizontal)] pt-[var(--space-40)] lg:pt-[var(--space-24)]">
         {/* Newsletter Row */}

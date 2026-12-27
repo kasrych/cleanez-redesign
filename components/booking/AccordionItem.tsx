@@ -31,7 +31,7 @@ export default function BookingAccordionItem({
   const containerStateClasses = disabled
     ? "cursor-not-allowed border-border-disabled bg-surface-disabled opacity-60"
     : selected
-      ? "cursor-pointer border-border-brand-navy bg-surface-secondary ring-1 ring-inset ring-border-brand-navy"
+      ? "cursor-pointer border-border-brand-navy bg-surface-primary-mint ring-1 ring-inset ring-border-brand-navy"
       : "cursor-pointer border-border-primary bg-surface-secondary lg:hover:border-border-brand-navy/60";
 
   return (

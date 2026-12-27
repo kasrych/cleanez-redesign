@@ -27,6 +27,7 @@ import SpaceDetailsSection, {
   createInitialSpaceDetails,
   type SpaceDetailsState,
 } from "@/components/booking/SpaceDetailsSection";
+import TimeSlotSection from "@/components/booking/TimeSlotSection";
 
 export default function BookingFormClient() {
   const [currentStep, setCurrentStep] = useState<BookingStepNumber>(1);
@@ -41,6 +42,12 @@ export default function BookingFormClient() {
     useState<FurnishingState>("bare");
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
+
+  const handleSelectDate = (nextDate: Date) => {
+    setSelectedDate(nextDate);
+    setSelectedTimeSlot(null);
+  };
 
   const handleGoToStep = (step: BookingStepNumber) => {
     setCurrentStep(step);
@@ -231,15 +238,27 @@ export default function BookingFormClient() {
               <>
                 <DateSelectionSection
                   selectedDate={selectedDate}
-                  onSelectDate={setSelectedDate}
+                  onSelectDate={handleSelectDate}
                 />
+
+                {selectedDate !== null && (
+                  <TimeSlotSection
+                    selectedDate={selectedDate}
+                    selectedTimeSlot={selectedTimeSlot}
+                    onSelectTimeSlot={setSelectedTimeSlot}
+                    recommendedAssignment={
+                      stepTwoPricing?.recommendedAssignment ?? ""
+                    }
+                    className="animate-booking-reveal"
+                  />
+                )}
 
                 <BookingStepActions
                   showBack
                   continueLabel="Continue to Contact & Address"
                   onBack={handleBack}
                   onContinue={handleContinue}
-                  continueDisabled={!selectedDate}
+                  continueDisabled={!selectedDate || !selectedTimeSlot}
                 />
               </>
             )}

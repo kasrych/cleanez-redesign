@@ -34,7 +34,7 @@ export default function BookingSectionHeading({
         )}
         <HeadingTag
           id={id}
-          className="type-h6 md:type-h5 min-w-0 flex-1 text-text-primary"
+          className="type-h6 min-w-0 flex-1 text-text-primary md:type-h5 lg:type-h6 xl:type-h5"
         >
           {title}
         </HeadingTag>

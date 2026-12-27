@@ -57,7 +57,7 @@ export default function SelectionCard({
     ? "cursor-not-allowed border-border-disabled bg-surface-disabled opacity-60"
     : selected
       ? "cursor-pointer border-border-brand-navy bg-surface-primary-mint ring-1 ring-inset ring-border-brand-navy"
-      : "cursor-pointer border-border-secondary bg-surface-secondary lg:hover:border-border-brand-navy/60";
+      : "cursor-pointer border-border-primary bg-surface-secondary lg:hover:border-border-brand-navy/60";
 
   const layoutClasses = mobileRow
     ? isCentered
@@ -159,7 +159,7 @@ export default function SelectionCard({
                 : "md:justify-start xl:justify-start"
             }`}
           >
-            <span className="type-body-md font-bold text-text-primary">
+            <span className="type-body-regular font-bold text-text-primary md:type-body-md lg:type-body-regular xl:type-body-md">
               {title}
             </span>
             {badgeText && (

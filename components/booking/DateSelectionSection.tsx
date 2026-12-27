@@ -113,7 +113,7 @@ export default function DateSelectionSection({
         <BookingSectionHeading
           id={headingId}
           number="01"
-          title="Choose your preferred date"
+          title="Choose preferred date"
         />
 
         {activeStart && minDate && maxDate && (

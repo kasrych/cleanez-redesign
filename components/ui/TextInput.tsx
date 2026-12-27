@@ -15,6 +15,7 @@ export interface TextInputProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "prefix"> {
   size?: TextInputSize;
   label?: string;
+  labelSuffix?: ReactNode;
   required?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
@@ -50,6 +51,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     {
       size = "md",
       label,
+      labelSuffix,
       required = false,
       leftIcon,
       rightIcon,
@@ -160,6 +162,11 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
             }`}
           >
             {label}
+            {labelSuffix && (
+              <span className="ml-1 font-normal text-text-body-secondary">
+                {labelSuffix}
+              </span>
+            )}
             {required && (
               <span aria-hidden="true" className="ml-0.5 text-icon-required">
                 *

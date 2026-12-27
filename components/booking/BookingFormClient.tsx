@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import AddressSection, {
+  INITIAL_ADDRESS_DETAILS,
+  isAddressDetailsValid,
+  type AddressDetailsState,
+} from "@/components/booking/AddressSection";
 import BookingIntroBanner from "@/components/booking/BookingIntroBanner";
 import BookingProgress, {
   type BookingStepNumber,
@@ -51,7 +56,10 @@ export default function BookingFormClient() {
   const [contactDetails, setContactDetails] = useState<ContactDetailsState>(
     INITIAL_CONTACT_DETAILS
   );
-  const [showContactErrors, setShowContactErrors] = useState(false);
+  const [addressDetails, setAddressDetails] = useState<AddressDetailsState>(
+    INITIAL_ADDRESS_DETAILS
+  );
+  const [showStepThreeErrors, setShowStepThreeErrors] = useState(false);
 
   const handleSelectDate = (nextDate: Date) => {
     setSelectedDate(nextDate);
@@ -75,8 +83,10 @@ export default function BookingFormClient() {
     } else if (currentStep === 2 && selectedDate && selectedTimeSlot) {
       handleGoToStep(3);
     } else if (currentStep === 3) {
-      if (!isContactDetailsValid(contactDetails)) {
-        setShowContactErrors(true);
+      const contactOk = isContactDetailsValid(contactDetails);
+      const addressOk = isAddressDetailsValid(addressDetails);
+      if (!contactOk || !addressOk) {
+        setShowStepThreeErrors(true);
       }
     }
   };
@@ -283,7 +293,14 @@ export default function BookingFormClient() {
                 <ContactDetailsSection
                   value={contactDetails}
                   onChange={setContactDetails}
-                  showAllErrors={showContactErrors}
+                  showAllErrors={showStepThreeErrors}
+                  className="animate-booking-reveal"
+                />
+
+                <AddressSection
+                  value={addressDetails}
+                  onChange={setAddressDetails}
+                  showAllErrors={showStepThreeErrors}
                   className="animate-booking-reveal"
                 />
 

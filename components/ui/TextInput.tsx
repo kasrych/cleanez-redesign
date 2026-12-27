@@ -28,9 +28,9 @@ export interface TextInputProps
 }
 
 const WRAPPER_SIZE_CLASSES: Record<TextInputSize, string> = {
-  lg: "h-12 px-[var(--space-16)] gap-[var(--space-8)] rounded-4",
-  md: "h-10 px-[var(--space-12)] gap-[var(--space-8)] rounded-4",
-  sm: "h-8 px-[var(--space-12)] gap-[var(--space-8)] rounded-4",
+  lg: "h-12 pl-[var(--space-16)] pr-[var(--space-12)] py-[var(--space-4)] gap-[var(--space-8)] rounded-4",
+  md: "h-10 pl-[var(--space-12)] pr-[var(--space-12)] py-[var(--space-4)] gap-[var(--space-8)] rounded-4",
+  sm: "h-8 pl-[var(--space-12)] pr-[var(--space-12)] py-[var(--space-4)] gap-[var(--space-8)] rounded-4",
 };
 
 const INPUT_TEXT_SIZE_CLASSES: Record<TextInputSize, string> = {
@@ -112,12 +112,12 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     const wrapperStateClasses = disabled
       ? "cursor-not-allowed border-border-disabled bg-surface-disabled"
       : hasError
-        ? "border-border-error bg-surface-secondary ring-1 ring-inset ring-border-error focus-within:border-border-error focus-within:ring-border-error"
+        ? "border-border-error bg-surface-primary ring-1 ring-inset ring-border-error focus-within:border-border-error focus-within:ring-border-error"
         : hasSuccess
-          ? "border-border-brand-mint bg-surface-secondary ring-1 ring-inset ring-border-brand-mint focus-within:border-border-brand-mint focus-within:ring-border-brand-mint"
+          ? "border-border-brand-mint bg-surface-primary ring-1 ring-inset ring-border-brand-mint focus-within:border-border-brand-mint focus-within:ring-border-brand-mint"
           : readOnly
             ? "border-border-primary bg-surface-primary"
-            : "border-border-secondary bg-surface-secondary lg:hover:border-border-brand-navy focus-within:border-border-brand-mint focus-within:ring-1 focus-within:ring-inset focus-within:ring-border-brand-mint";
+            : "border-border-primary bg-surface-primary lg:hover:border-border-brand-navy focus-within:border-border-brand-mint focus-within:ring-1 focus-within:ring-inset focus-within:ring-border-brand-mint";
 
     const iconColorClass = disabled
       ? "text-icon-disabled"
@@ -231,7 +231,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
               <p
                 id={messageId}
                 role={hasError ? "alert" : undefined}
-                className={`type-body-tiny min-w-0 flex-1 ${bottomMessageColorClass}`}
+                className={`type-body-sm min-w-0 flex-1 ${bottomMessageColorClass}`}
               >
                 {bottomMessage}
               </p>
@@ -240,7 +240,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
             )}
 
             {shouldShowCharCount && (
-              <span className="type-body-tiny shrink-0 text-text-body-secondary tabular-nums">
+              <span className="type-body-sm shrink-0 text-text-body-secondary tabular-nums">
                 {currentLength}/{maxLength}
               </span>
             )}

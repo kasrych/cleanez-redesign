@@ -11,6 +11,11 @@ import CleaningTypeSelector, {
   type CleaningTier,
   type ServiceCategory,
 } from "@/components/booking/CleaningTypeSelector";
+import ContactDetailsSection, {
+  INITIAL_CONTACT_DETAILS,
+  isContactDetailsValid,
+  type ContactDetailsState,
+} from "@/components/booking/ContactDetailsSection";
 import DateSelectionSection from "@/components/booking/DateSelectionSection";
 import ExtraDetailingSection, {
   calculateAddOnsTotal,
@@ -43,6 +48,10 @@ export default function BookingFormClient() {
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
+  const [contactDetails, setContactDetails] = useState<ContactDetailsState>(
+    INITIAL_CONTACT_DETAILS
+  );
+  const [showContactErrors, setShowContactErrors] = useState(false);
 
   const handleSelectDate = (nextDate: Date) => {
     setSelectedDate(nextDate);
@@ -63,6 +72,12 @@ export default function BookingFormClient() {
   const handleContinue = () => {
     if (currentStep === 1) {
       handleGoToStep(2);
+    } else if (currentStep === 2 && selectedDate && selectedTimeSlot) {
+      handleGoToStep(3);
+    } else if (currentStep === 3) {
+      if (!isContactDetailsValid(contactDetails)) {
+        setShowContactErrors(true);
+      }
     }
   };
 
@@ -259,6 +274,24 @@ export default function BookingFormClient() {
                   onBack={handleBack}
                   onContinue={handleContinue}
                   continueDisabled={!selectedDate || !selectedTimeSlot}
+                />
+              </>
+            )}
+
+            {currentStep === 3 && (
+              <>
+                <ContactDetailsSection
+                  value={contactDetails}
+                  onChange={setContactDetails}
+                  showAllErrors={showContactErrors}
+                  className="animate-booking-reveal"
+                />
+
+                <BookingStepActions
+                  showBack
+                  continueLabel="Continue to Summary & Deposit"
+                  onBack={handleBack}
+                  onContinue={handleContinue}
                 />
               </>
             )}

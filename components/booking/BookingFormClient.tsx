@@ -8,6 +8,10 @@ import CleaningTypeSelector, {
   type CleaningTier,
   type ServiceCategory,
 } from "@/components/booking/CleaningTypeSelector";
+import ExtraDetailingSection, {
+  EXTRA_DETAILING_OPTIONS,
+  calculateAddOnsTotal,
+} from "@/components/booking/ExtraDetailingSection";
 import FrequencyOrFurnishingSection, {
   FURNISHING_STATE_OPTIONS,
   VISIT_FREQUENCY_OPTIONS,
@@ -32,13 +36,24 @@ export default function BookingFormClient() {
     useState<VisitFrequency>("bi-weekly");
   const [furnishingState, setFurnishingState] =
     useState<FurnishingState>("bare");
+  const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
+
+  const handleToggleAddOn = (id: string) => {
+    setSelectedAddOns((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const handleCategoryChange = (nextCategory: ServiceCategory) => {
     const prevWasCommercial = category === "commercial";
     const nextIsCommercial = nextCategory === "commercial";
+    const validAddOnIds = new Set(
+      EXTRA_DETAILING_OPTIONS[nextCategory].map((option) => option.id)
+    );
 
     setCategory(nextCategory);
     setSelectedTier("standard");
+    setSelectedAddOns((prev) => prev.filter((id) => validAddOnIds.has(id)));
 
     if (prevWasCommercial !== nextIsCommercial) {
       const nextConfig = SPACE_DETAILS_CONFIG[nextCategory];
@@ -85,10 +100,13 @@ export default function BookingFormClient() {
         }
       : null;
 
+  const addOnsTotal = calculateAddOnsTotal(category, selectedAddOns);
+
   const subtotalBeforeDiscount =
     stepTwoPricing.baseRate +
     (stepOneUpgrade?.amount ?? 0) +
     stepTwoPricing.extraRoomsTotal +
+    addOnsTotal +
     (unitCondition?.amount ?? 0);
 
   const discountRate = isTurnover ? 0 : selectedFrequencyOption.discountRate;
@@ -151,6 +169,12 @@ export default function BookingFormClient() {
               onVisitFrequencyChange={setVisitFrequency}
               onFurnishingStateChange={setFurnishingState}
             />
+
+            <ExtraDetailingSection
+              category={category}
+              selectedIds={selectedAddOns}
+              onToggle={handleToggleAddOn}
+            />
           </div>
 
           {/* Right: Sticky Live Quote Summary Frame */}
@@ -160,7 +184,7 @@ export default function BookingFormClient() {
               frequencyLabel={frequencyLabel}
               baseRate={stepTwoPricing.baseRate}
               extraRoomsTotal={stepTwoPricing.extraRoomsTotal}
-              addOnsTotal={0}
+              addOnsTotal={addOnsTotal}
               unitCondition={unitCondition}
               stepOneUpgrade={stepOneUpgrade}
               discount={discount}

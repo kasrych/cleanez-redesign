@@ -80,7 +80,7 @@ export default function Tabs<T extends string = string>({
       role="tablist"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
-      className={`w-full rounded-12 bg-surface-primary-hover p-[var(--space-4)] ${className}`}
+      className={`w-full rounded-4 bg-surface-primary-hover p-[var(--space-4)] ${className}`}
     >
       <div
         className="relative grid w-full"
@@ -91,7 +91,7 @@ export default function Tabs<T extends string = string>({
         {/* Sliding Active Pill */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-0 rounded-8 bg-surface-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-y-0 left-0 z-0 rounded-4 bg-surface-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           style={{
             width: `${100 / options.length}%`,
             transform: `translateX(${activeIndex * 100}%)`,
@@ -119,7 +119,7 @@ export default function Tabs<T extends string = string>({
                 }
               }}
               onKeyDown={(event) => handleKeyDown(event, index)}
-              className={`type-body-regular relative z-10 flex min-h-[44px] w-full items-center justify-center rounded-8 px-[var(--space-12)] py-[var(--space-8)] text-center select-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${
+              className={`type-body-regular relative z-10 flex min-h-[44px] w-full items-center justify-center rounded-4 px-[var(--space-12)] py-[var(--space-8)] text-center select-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${
                 isDisabled
                   ? "cursor-not-allowed text-text-disabled"
                   : isActive

@@ -37,7 +37,7 @@ export default function BookingAccordionItem({
       onClick={() => {
         if (!disabled) onToggle();
       }}
-      className={`flex w-full items-center justify-between gap-[var(--space-12)] rounded-12 border px-[var(--space-16)] py-[var(--space-12)] text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy md:px-[var(--space-20)] md:py-[var(--space-16)] ${containerStateClasses} ${className}`}
+      className={`flex w-full items-center justify-between gap-[var(--space-12)] rounded-4 border px-[var(--space-16)] py-[var(--space-12)] text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy md:px-[var(--space-20)] md:py-[var(--space-16)] ${containerStateClasses} ${className}`}
     >
       {/* Left: Optional Leading Icon + Label */}
       <span className="flex min-w-0 flex-1 items-center gap-[var(--space-12)]">
@@ -77,7 +77,7 @@ export default function BookingAccordionItem({
           className={`inline-flex size-5 shrink-0 items-center justify-center rounded-4 border transition-colors duration-200 md:size-6 ${
             selected
               ? "border-border-brand-navy bg-surface-brand text-icon-on-primary"
-              : "border-border-primary bg-surface-secondary"
+              : "border-border-secondary bg-surface-secondary"
           }`}
         >
           {selected && <Check size={14} weight="bold" />}

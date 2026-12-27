@@ -48,25 +48,25 @@ export default function QuantityCard({
 
   return (
     <div
-      className={`flex w-full flex-col items-center justify-center gap-[var(--booking-inner-card-gap)] rounded-12 border border-border-secondary bg-surface-secondary p-[var(--booking-quantity-card-padding)] ${
+      className={`flex w-full flex-row items-center justify-between gap-[var(--space-12)] rounded-4 border border-border-primary bg-surface-secondary px-[var(--space-16)] py-[var(--space-12)] md:flex-col md:justify-center md:gap-[var(--booking-inner-card-gap)] md:p-[var(--booking-quantity-card-padding)] ${
         disabled ? "opacity-60" : ""
       } ${className}`}
     >
       {/* Header Row: Icon + Label */}
-      <div className="flex items-center justify-center gap-[var(--space-8)] text-text-primary">
+      <div className="flex min-w-0 items-center gap-[var(--space-8)] text-text-primary md:justify-center">
         <span
           aria-hidden="true"
-          className="inline-flex shrink-0 items-center justify-center text-icon-primary [&>svg]:size-[var(--booking-icon-size)]"
+          className="inline-flex shrink-0 items-center justify-center text-icon-primary [&>svg]:size-5"
         >
           {icon}
         </span>
-        <span className="type-body-sm font-bold whitespace-nowrap text-text-primary">
+        <span className="type-body-regular font-bold whitespace-nowrap text-text-primary">
           {label}
         </span>
       </div>
 
       {/* Stepper Row: Decrement - Value + Increment */}
-      <div className="flex items-center justify-center gap-[var(--space-16)]">
+      <div className="flex shrink-0 items-center justify-center gap-[var(--space-16)]">
         <IconButton
           type="button"
           variant="default"

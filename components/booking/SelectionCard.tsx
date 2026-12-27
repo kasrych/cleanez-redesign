@@ -60,7 +60,7 @@ export default function SelectionCard({
       onClick={() => {
         if (!disabled) onSelect();
       }}
-      className={`relative flex h-full w-full flex-col items-start gap-[var(--space-16)] overflow-visible rounded-12 border p-[var(--booking-card-padding)] text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${stateClasses} ${className}`}
+      className={`relative flex h-full w-full flex-col items-start gap-[var(--space-16)] overflow-visible rounded-4 border p-[var(--booking-card-padding)] text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${stateClasses} ${className}`}
     >
       {/* Optional Floating Badge (straddles top-right border edge) */}
       {badgeText && (
@@ -78,8 +78,10 @@ export default function SelectionCard({
           {/* Circular Selection Indicator */}
           <span
             aria-hidden="true"
-            className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full border-2 bg-surface-secondary transition-colors duration-200 ${
-              selected ? "border-border-brand-navy" : "border-border-secondary"
+            className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-secondary transition-colors duration-200 ${
+              selected
+                ? "border-2 border-border-brand-navy"
+                : "border border-border-secondary"
             }`}
           >
             {selected && (

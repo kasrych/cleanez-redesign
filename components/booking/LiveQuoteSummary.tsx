@@ -36,7 +36,7 @@ export interface LiveQuoteSummaryProps {
 }
 
 const REASSURANCE_PERKS = [
-  "All vacuums, mops, and eco-safe supplies brought by team",
+  "All equipment and eco-safe supplies included",
   "Free rescheduling up to 24 hours before arrival",
   "Backed by our 24-hour free re-clean guarantee",
 ] as const;

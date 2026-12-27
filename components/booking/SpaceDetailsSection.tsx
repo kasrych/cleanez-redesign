@@ -290,10 +290,10 @@ export default function SpaceDetailsSection({
 
       {/* Quantity Cards Grid */}
       <div
-        className={`grid w-full gap-[var(--space-12)] ${
+        className={`grid w-full gap-[var(--space-8)] md:gap-[var(--space-12)] ${
           isResidential
-            ? "grid-cols-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
-            : "grid-cols-2 sm:grid-cols-3"
+            ? "grid-cols-1 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
+            : "grid-cols-1 md:grid-cols-3"
         }`}
       >
         <QuantityCard
@@ -333,7 +333,6 @@ export default function SpaceDetailsSection({
           min={1}
           max={10}
           onChange={(next) => updateField("floors", next)}
-          className={!isResidential ? "col-span-2 sm:col-span-1" : ""}
         />
 
         {isResidential && (
@@ -376,6 +375,7 @@ export default function SpaceDetailsSection({
         max={config.floorArea.max}
         ticks={config.floorArea.ticks}
         recommendedAssignment={recommendedAssignment}
+        className="mt-[var(--space-4)]"
       />
     </section>
   );

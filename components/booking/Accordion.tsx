@@ -228,7 +228,7 @@ export default function BookingAccordion({
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={handleToggleOpen}
-        className={`group flex w-full cursor-pointer items-center justify-between gap-[var(--space-12)] rounded-12 border px-[var(--space-16)] py-[var(--space-12)] text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy md:px-[var(--space-20)] md:py-[var(--space-16)] ${
+        className={`group flex w-full cursor-pointer items-center justify-between gap-[var(--space-12)] rounded-4 border px-[var(--space-16)] py-[var(--space-12)] text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy md:px-[var(--space-20)] md:py-[var(--space-16)] ${
           isOpen
             ? "border-border-brand-mint bg-button-brand-hover/70"
             : "border-border-primary bg-surface-secondary lg:hover:border-border-brand-mint lg:hover:bg-surface-primary-mint"
@@ -248,10 +248,10 @@ export default function BookingAccordion({
           </span>
         </span>
 
-        {/* Right: Optional Helper Text (collapsed only) + Rotating Chevron */}
+        {/* Right: Optional Helper Text (collapsed & md+ only) + Rotating Chevron */}
         <span className="flex shrink-0 items-center gap-[var(--space-12)]">
           {!isOpen && (
-            <span className="type-body-sm whitespace-nowrap text-text-body-secondary">
+            <span className="type-body-sm hidden whitespace-nowrap text-text-body-secondary md:inline">
               Optional
             </span>
           )}
@@ -277,8 +277,8 @@ export default function BookingAccordion({
             : "grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="overflow-hidden">
-          <div className="grid grid-cols-1 gap-[var(--space-8)] px-[2px] pt-[var(--space-12)] pb-[2px] md:grid-cols-2 md:gap-[var(--space-12)]">
+        <div className="@container overflow-hidden">
+          <div className="grid grid-cols-1 gap-[var(--space-8)] px-[2px] pt-[var(--space-12)] pb-[2px] @[640px]:grid-cols-2 md:gap-[var(--space-12)]">
             {group.items.map(({ id, label, priceLabel, Icon }) => (
               <BookingAccordionItem
                 key={id}

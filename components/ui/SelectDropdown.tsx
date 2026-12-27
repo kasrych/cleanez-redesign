@@ -259,7 +259,7 @@ export default function SelectDropdown({
         >
           {/* Pinned Search Filter */}
           <div className="border-b border-border-primary p-[var(--space-8)]">
-            <div className="flex h-9 w-full items-center gap-[var(--space-8)] rounded-4 border border-border-primary bg-surface-primary px-[var(--space-12)] transition-colors duration-150 focus-within:border-border-brand-mint focus-within:ring-1 focus-within:ring-inset focus-within:ring-border-brand-mint">
+            <div className="flex h-9 w-full items-center gap-[var(--space-8)] rounded-4 border border-border-secondary bg-surface-primary px-[var(--space-12)]">
               <MagnifyingGlass
                 size={16}
                 weight="regular"
@@ -276,7 +276,7 @@ export default function SelectDropdown({
                 }}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="type-body-sm min-w-0 flex-1 bg-transparent text-text-primary outline-none placeholder:text-text-body-secondary"
+                className="type-body-sm min-w-0 flex-1 bg-transparent text-text-primary outline-none placeholder:text-text-body-secondary focus:outline-none focus:ring-0"
               />
             </div>
           </div>

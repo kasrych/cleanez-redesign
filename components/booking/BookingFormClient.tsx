@@ -8,6 +8,12 @@ import CleaningTypeSelector, {
   type CleaningTier,
   type ServiceCategory,
 } from "@/components/booking/CleaningTypeSelector";
+import FrequencyOrFurnishingSection, {
+  FURNISHING_STATE_OPTIONS,
+  VISIT_FREQUENCY_OPTIONS,
+  type FurnishingState,
+  type VisitFrequency,
+} from "@/components/booking/FrequencyOrFurnishingSection";
 import LiveQuoteSummary from "@/components/booking/LiveQuoteSummary";
 import SpaceDetailsSection, {
   SPACE_DETAILS_CONFIG,
@@ -22,6 +28,10 @@ export default function BookingFormClient() {
   const [spaceDetails, setSpaceDetails] = useState<SpaceDetailsState>(() =>
     createInitialSpaceDetails("residential")
   );
+  const [visitFrequency, setVisitFrequency] =
+    useState<VisitFrequency>("bi-weekly");
+  const [furnishingState, setFurnishingState] =
+    useState<FurnishingState>("bare");
 
   const handleCategoryChange = (nextCategory: ServiceCategory) => {
     const prevWasCommercial = category === "commercial";
@@ -59,10 +69,43 @@ export default function BookingFormClient() {
     spaceDetails
   );
 
-  const estimatedTotal =
+  const isTurnover = category === "move-in-out";
+  const selectedFurnishingOption =
+    FURNISHING_STATE_OPTIONS.find((option) => option.id === furnishingState) ??
+    FURNISHING_STATE_OPTIONS[0];
+  const selectedFrequencyOption =
+    VISIT_FREQUENCY_OPTIONS.find((option) => option.id === visitFrequency) ??
+    VISIT_FREQUENCY_OPTIONS[0];
+
+  const unitCondition =
+    isTurnover && selectedFurnishingOption.priceDelta > 0
+      ? {
+          label: selectedFurnishingOption.title,
+          amount: selectedFurnishingOption.priceDelta,
+        }
+      : null;
+
+  const subtotalBeforeDiscount =
     stepTwoPricing.baseRate +
     (stepOneUpgrade?.amount ?? 0) +
-    stepTwoPricing.extraRoomsTotal;
+    stepTwoPricing.extraRoomsTotal +
+    (unitCondition?.amount ?? 0);
+
+  const discountRate = isTurnover ? 0 : selectedFrequencyOption.discountRate;
+  const discountAmount = Math.round(subtotalBeforeDiscount * discountRate);
+  const discount =
+    discountRate > 0 && selectedFrequencyOption.discountLabel
+      ? {
+          label: selectedFrequencyOption.discountLabel,
+          amount: discountAmount,
+        }
+      : null;
+
+  const frequencyLabel = isTurnover
+    ? "One-Time Clean"
+    : selectedFrequencyOption.summaryLabel;
+
+  const estimatedTotal = subtotalBeforeDiscount - discountAmount;
   const dueToday = stepTwoPricing.isCustomQuote
     ? 0
     : Math.round(estimatedTotal * 0.5);
@@ -100,17 +143,30 @@ export default function BookingFormClient() {
               onChange={setSpaceDetails}
               recommendedAssignment={stepTwoPricing.recommendedAssignment}
             />
+
+            <FrequencyOrFurnishingSection
+              category={category}
+              visitFrequency={visitFrequency}
+              furnishingState={furnishingState}
+              onVisitFrequencyChange={setVisitFrequency}
+              onFurnishingStateChange={setFurnishingState}
+            />
           </div>
 
           {/* Right: Sticky Live Quote Summary Frame */}
           <div className="lg:sticky lg:top-[var(--space-24)] lg:mt-[var(--space-32)] lg:w-[380px] lg:shrink-0 lg:self-start xl:w-[420px]">
             <LiveQuoteSummary
               mode={stepTwoPricing.isCustomQuote ? "custom" : "default"}
-              frequencyLabel="One-Time Clean"
+              frequencyLabel={frequencyLabel}
               baseRate={stepTwoPricing.baseRate}
               extraRoomsTotal={stepTwoPricing.extraRoomsTotal}
               addOnsTotal={0}
+              unitCondition={unitCondition}
               stepOneUpgrade={stepOneUpgrade}
+              discount={discount}
+              subtotalBeforeDiscount={
+                discount ? subtotalBeforeDiscount : undefined
+              }
               estimatedTotal={estimatedTotal}
               dueToday={dueToday}
               canGoBack={false}

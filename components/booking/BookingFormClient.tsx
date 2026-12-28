@@ -51,6 +51,7 @@ import SpaceDetailsSection, {
   createInitialSpaceDetails,
   type SpaceDetailsState,
 } from "@/components/booking/SpaceDetailsSection";
+import TermsAgreementCheckbox from "@/components/booking/TermsAgreementCheckbox";
 import TimeSlotSection from "@/components/booking/TimeSlotSection";
 
 type BookingStatus = "editing" | "processing" | "confirmed";
@@ -99,16 +100,24 @@ export default function BookingFormClient() {
   );
   const [quoteDeliveryChannel, setQuoteDeliveryChannel] =
     useState<QuoteDeliveryChannel | null>(null);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [showStepFourErrors, setShowStepFourErrors] = useState(false);
 
   const handleSelectPaymentMethod = (method: PaymentMethod) => {
     setPaymentMethod(method);
-    setShowStepFourErrors(false);
+    if (agreedToTerms) setShowStepFourErrors(false);
   };
 
   const handleSelectQuoteChannel = (channel: QuoteDeliveryChannel) => {
     setQuoteDeliveryChannel(channel);
-    setShowStepFourErrors(false);
+    if (agreedToTerms) setShowStepFourErrors(false);
+  };
+
+  const handleToggleTerms = (checked: boolean) => {
+    setAgreedToTerms(checked);
+    if (checked && (isCustomQuote ? Boolean(quoteDeliveryChannel) : Boolean(paymentMethod))) {
+      setShowStepFourErrors(false);
+    }
   };
 
   const handleSelectDate = (nextDate: Date) => {
@@ -203,7 +212,11 @@ export default function BookingFormClient() {
 
   const handleForm4DisabledContinue = () => {
     setShowStepFourErrors(true);
-    scrollAndFocusElement("field-paymentOrQuote");
+    if (!hasStepFourSelection) {
+      scrollAndFocusElement("field-paymentOrQuote");
+    } else if (!agreedToTerms) {
+      scrollAndFocusElement("field-termsAgreement");
+    }
   };
 
   useEffect(() => {
@@ -236,6 +249,7 @@ export default function BookingFormClient() {
     setShowStepThreeErrors(false);
     setPaymentMethod(null);
     setQuoteDeliveryChannel(null);
+    setAgreedToTerms(false);
     setShowStepFourErrors(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -355,9 +369,10 @@ export default function BookingFormClient() {
   const isCustomQuote = Boolean(
     hasStepTwoProperty && stepTwoPricing?.isCustomQuote
   );
-  const isForm4Valid = isCustomQuote
+  const hasStepFourSelection = isCustomQuote
     ? Boolean(quoteDeliveryChannel)
     : Boolean(paymentMethod);
+  const isForm4Valid = hasStepFourSelection && agreedToTerms;
   const estimatedTotal = subtotalBeforeDiscount - discountAmount;
   const dueToday =
     !hasStepOnePackage || isCustomQuote ? 0 : Math.round(estimatedTotal * 0.5);
@@ -579,6 +594,14 @@ export default function BookingFormClient() {
                   onQuoteDeliveryChannelChange={handleSelectQuoteChannel}
                   contactEmail={contactDetails.email}
                   contactMobile={contactDetails.mobileNumber}
+                  showError={showStepFourErrors}
+                  className="animate-booking-reveal"
+                />
+
+                <TermsAgreementCheckbox
+                  id="field-termsAgreement"
+                  checked={agreedToTerms}
+                  onChange={handleToggleTerms}
                   showError={showStepFourErrors}
                   className="animate-booking-reveal"
                 />

@@ -25,12 +25,14 @@ function hasOpenCrewSlot(date: Date): boolean {
 export interface DateSelectionSectionProps {
   selectedDate: Date | null;
   onSelectDate: (date: Date) => void;
+  showError?: boolean;
   className?: string;
 }
 
 export default function DateSelectionSection({
   selectedDate,
   onSelectDate,
+  showError = false,
   className = "",
 }: DateSelectionSectionProps) {
   const headingId = useId();
@@ -155,6 +157,12 @@ export default function DateSelectionSection({
           aria-hidden="true"
           className="h-[316px] w-full rounded-4 bg-surface-primary"
         />
+      )}
+
+      {showError && selectedDate === null && (
+        <p role="alert" className="type-body-sm text-text-error">
+          Please select your preferred date.
+        </p>
       )}
     </section>
   );

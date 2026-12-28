@@ -67,6 +67,7 @@ export interface TimeSlotSectionProps {
   selectedTimeSlot: string | null;
   onSelectTimeSlot: (slot: string) => void;
   recommendedAssignment: string;
+  showError?: boolean;
   className?: string;
 }
 
@@ -75,6 +76,7 @@ export default function TimeSlotSection({
   selectedTimeSlot,
   onSelectTimeSlot,
   recommendedAssignment,
+  showError = false,
   className = "",
 }: TimeSlotSectionProps) {
   const headingId = useId();
@@ -137,6 +139,12 @@ export default function TimeSlotSection({
           );
         })}
       </div>
+
+      {showError && selectedTimeSlot === null && (
+        <p role="alert" className="type-body-sm text-text-error">
+          Please select an arrival time slot.
+        </p>
+      )}
     </section>
   );
 }

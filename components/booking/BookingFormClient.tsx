@@ -60,6 +60,7 @@ export default function BookingFormClient() {
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
+  const [showStepTwoErrors, setShowStepTwoErrors] = useState(false);
   const [contactDetails, setContactDetails] = useState<ContactDetailsState>(
     INITIAL_CONTACT_DETAILS
   );
@@ -74,6 +75,12 @@ export default function BookingFormClient() {
   const handleSelectDate = (nextDate: Date) => {
     setSelectedDate(nextDate);
     setSelectedTimeSlot(null);
+    setShowStepTwoErrors(false);
+  };
+
+  const handleSelectTimeSlot = (slot: string) => {
+    setSelectedTimeSlot(slot);
+    setShowStepTwoErrors(false);
   };
 
   const handleGoToStep = (step: BookingStepNumber) => {
@@ -116,6 +123,7 @@ export default function BookingFormClient() {
   };
 
   const handleForm2DisabledContinue = () => {
+    setShowStepTwoErrors(true);
     if (!selectedDate) {
       scrollAndFocusElement("section-date-selection");
     } else if (!selectedTimeSlot) {
@@ -158,6 +166,7 @@ export default function BookingFormClient() {
     if (currentStep === 1) {
       handleGoToStep(2);
     } else if (currentStep === 2 && selectedDate && selectedTimeSlot) {
+      setShowStepTwoErrors(false);
       handleGoToStep(3);
     } else if (currentStep === 3) {
       if (!isForm3Valid) {
@@ -340,6 +349,7 @@ export default function BookingFormClient() {
                   <DateSelectionSection
                     selectedDate={selectedDate}
                     onSelectDate={handleSelectDate}
+                    showError={showStepTwoErrors}
                   />
                 </div>
 
@@ -348,10 +358,11 @@ export default function BookingFormClient() {
                     <TimeSlotSection
                       selectedDate={selectedDate}
                       selectedTimeSlot={selectedTimeSlot}
-                      onSelectTimeSlot={setSelectedTimeSlot}
+                      onSelectTimeSlot={handleSelectTimeSlot}
                       recommendedAssignment={
                         stepTwoPricing?.recommendedAssignment ?? ""
                       }
+                      showError={showStepTwoErrors}
                       className="animate-booking-reveal"
                     />
                   </div>

@@ -143,6 +143,8 @@ export default function ContactDetailsSection({
       <div className="flex w-full flex-col gap-[var(--space-12)]">
         {/* Row 1: Full Name (always full width) */}
         <TextInput
+          id="field-fullName"
+          containerClassName="scroll-mt-28"
           size="lg"
           label="Full Name"
           required
@@ -159,6 +161,8 @@ export default function ContactDetailsSection({
         {/* Row 2: Email Address + Mobile Number */}
         <div className="grid w-full grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <TextInput
+            id="field-email"
+            containerClassName="scroll-mt-28"
             size="lg"
             type="email"
             inputMode="email"
@@ -173,6 +177,8 @@ export default function ContactDetailsSection({
           />
 
           <TextInput
+            id="field-mobileNumber"
+            containerClassName="scroll-mt-28"
             size="lg"
             type="tel"
             inputMode="numeric"

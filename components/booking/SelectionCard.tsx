@@ -14,6 +14,7 @@ export interface SelectionCardProps {
   hideRadio?: boolean;
   align?: "left" | "center";
   mobileRow?: boolean;
+  iconRowOnCompact?: boolean;
   disabled?: boolean;
   role?: "radio" | "checkbox";
   className?: string;
@@ -31,6 +32,7 @@ export default function SelectionCard({
   hideRadio = false,
   align = "left",
   mobileRow = false,
+  iconRowOnCompact = false,
   disabled = false,
   role = "radio",
   className = "",
@@ -50,7 +52,8 @@ export default function SelectionCard({
         : null;
 
   const hasRightMeta = Boolean(includedText || priceAdjustment);
-  const showTopRow = !hideRadio || Boolean(icon) || hasRightMeta;
+  const showTopRow =
+    !iconRowOnCompact && (!hideRadio || Boolean(icon) || hasRightMeta);
   const isCentered = align === "center";
 
   const stateClasses = disabled
@@ -59,13 +62,15 @@ export default function SelectionCard({
       ? "cursor-pointer border-border-brand-navy bg-surface-primary-mint ring-1 ring-inset ring-border-brand-navy"
       : "cursor-pointer border-border-primary bg-surface-secondary lg:hover:border-border-brand-navy/60";
 
-  const layoutClasses = mobileRow
-    ? isCentered
-      ? "flex-row items-center justify-between gap-[var(--space-12)] px-[var(--space-16)] py-[var(--space-12)] text-left md:flex-col md:items-center md:justify-center md:gap-[var(--space-16)] md:p-[var(--booking-card-padding)] md:text-center lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--space-12)] lg:px-[var(--space-16)] lg:py-[var(--space-12)] lg:text-left xl:flex-col xl:items-center xl:justify-center xl:gap-[var(--space-16)] xl:p-[var(--booking-card-padding)] xl:text-center"
-      : "flex-row items-center justify-between gap-[var(--space-12)] px-[var(--space-16)] py-[var(--space-12)] text-left md:flex-col md:items-start md:gap-[var(--space-16)] md:p-[var(--booking-card-padding)] lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--space-12)] lg:px-[var(--space-16)] lg:py-[var(--space-12)] xl:flex-col xl:items-start xl:gap-[var(--space-16)] xl:p-[var(--booking-card-padding)]"
-    : isCentered
-      ? "flex-col items-center justify-center gap-[var(--space-16)] p-[var(--booking-card-padding)] text-center"
-      : "flex-col items-start gap-[var(--space-16)] p-[var(--booking-card-padding)] text-left";
+  const layoutClasses = iconRowOnCompact
+    ? "flex-row items-start gap-[var(--space-12)] p-[var(--space-16)] text-left md:flex-col md:items-start md:gap-[var(--space-16)] md:p-[var(--booking-card-padding)] lg:flex-row lg:items-start lg:gap-[var(--space-12)] lg:p-[var(--space-16)] xl:flex-col xl:items-start xl:gap-[var(--space-16)] xl:p-[var(--booking-card-padding)]"
+    : mobileRow
+      ? isCentered
+        ? "flex-row items-center justify-between gap-[var(--space-12)] px-[var(--space-16)] py-[var(--space-12)] text-left md:flex-col md:items-center md:justify-center md:gap-[var(--space-16)] md:p-[var(--booking-card-padding)] md:text-center lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--space-12)] lg:px-[var(--space-16)] lg:py-[var(--space-12)] lg:text-left xl:flex-col xl:items-center xl:justify-center xl:gap-[var(--space-16)] xl:p-[var(--booking-card-padding)] xl:text-center"
+        : "flex-row items-center justify-between gap-[var(--space-12)] px-[var(--space-16)] py-[var(--space-12)] text-left md:flex-col md:items-start md:gap-[var(--space-16)] md:p-[var(--booking-card-padding)] lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--space-12)] lg:px-[var(--space-16)] lg:py-[var(--space-12)] xl:flex-col xl:items-start xl:gap-[var(--space-16)] xl:p-[var(--booking-card-padding)]"
+      : isCentered
+        ? "flex-col items-center justify-center gap-[var(--space-16)] p-[var(--booking-card-padding)] text-center"
+        : "flex-col items-start gap-[var(--space-16)] p-[var(--booking-card-padding)] text-left";
 
   return (
     <button
@@ -144,7 +149,28 @@ export default function SelectionCard({
       )}
 
       {/* Title & Optional Description */}
-      {mobileRow ? (
+      {iconRowOnCompact ? (
+        <>
+          {icon && (
+            <span
+              aria-hidden="true"
+              className="mt-[2px] inline-flex shrink-0 items-center justify-center text-icon-primary md:mt-0 lg:mt-[2px] xl:mt-0 [&>svg]:size-6"
+            >
+              {icon}
+            </span>
+          )}
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-[var(--space-4)] md:w-full lg:w-auto xl:w-full">
+            <span className="type-body-md w-full font-bold text-text-primary">
+              {title}
+            </span>
+            {description && (
+              <span className="type-body-sm w-full text-text-body-secondary">
+                {description}
+              </span>
+            )}
+          </div>
+        </>
+      ) : mobileRow ? (
         <div
           className={`flex w-full flex-row items-center justify-between gap-[var(--space-12)] md:flex-col md:gap-[var(--space-4)] lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--space-12)] xl:flex-col xl:gap-[var(--space-4)] ${
             isCentered

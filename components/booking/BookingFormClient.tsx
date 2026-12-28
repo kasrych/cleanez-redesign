@@ -4,6 +4,7 @@ import { useState } from "react";
 import AddressSection, {
   INITIAL_ADDRESS_DETAILS,
   isAddressDetailsValid,
+  validateAddressField,
   type AddressDetailsState,
 } from "@/components/booking/AddressSection";
 import BookingIntroBanner from "@/components/booking/BookingIntroBanner";
@@ -19,6 +20,7 @@ import CleaningTypeSelector, {
 import ContactDetailsSection, {
   INITIAL_CONTACT_DETAILS,
   isContactDetailsValid,
+  validateContactField,
   type ContactDetailsState,
 } from "@/components/booking/ContactDetailsSection";
 import DateSelectionSection from "@/components/booking/DateSelectionSection";
@@ -32,6 +34,11 @@ import FrequencyOrFurnishingSection, {
   type VisitFrequency,
 } from "@/components/booking/FrequencyOrFurnishingSection";
 import LiveQuoteSummary from "@/components/booking/LiveQuoteSummary";
+import PropertyAccessSection, {
+  INITIAL_PROPERTY_ACCESS,
+  isPropertyAccessValid,
+  type PropertyAccessState,
+} from "@/components/booking/PropertyAccessSection";
 import SpaceDetailsSection, {
   calculateStepTwoPricing,
   createInitialSpaceDetails,
@@ -59,6 +66,9 @@ export default function BookingFormClient() {
   const [addressDetails, setAddressDetails] = useState<AddressDetailsState>(
     INITIAL_ADDRESS_DETAILS
   );
+  const [propertyAccess, setPropertyAccess] = useState<PropertyAccessState>(
+    INITIAL_PROPERTY_ACCESS
+  );
   const [showStepThreeErrors, setShowStepThreeErrors] = useState(false);
 
   const handleSelectDate = (nextDate: Date) => {
@@ -77,16 +87,81 @@ export default function BookingFormClient() {
     }
   };
 
+  const isForm3Valid =
+    isContactDetailsValid(contactDetails) &&
+    isAddressDetailsValid(addressDetails) &&
+    isPropertyAccessValid(propertyAccess);
+
+  const scrollAndFocusElement = (elementId: string) => {
+    const target = document.getElementById(elementId);
+    if (!target) return;
+
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    window.setTimeout(() => {
+      const isDirectlyFocusable =
+        (target.tagName === "INPUT" ||
+          target.tagName === "BUTTON" ||
+          target.tagName === "TEXTAREA") &&
+        !target.hasAttribute("disabled");
+
+      const focusTarget = isDirectlyFocusable
+        ? target
+        : target.querySelector<HTMLElement>(
+            "input:not(:disabled), button:not(:disabled), textarea:not(:disabled)"
+          );
+
+      focusTarget?.focus({ preventScroll: true });
+    }, 300);
+  };
+
+  const handleForm2DisabledContinue = () => {
+    if (!selectedDate) {
+      scrollAndFocusElement("section-date-selection");
+    } else if (!selectedTimeSlot) {
+      scrollAndFocusElement("section-time-slot");
+    }
+  };
+
+  const handleForm3DisabledContinue = () => {
+    setShowStepThreeErrors(true);
+
+    const firstInvalidId = validateContactField(
+      "fullName",
+      contactDetails.fullName
+    )
+      ? "field-fullName"
+      : validateContactField("email", contactDetails.email)
+        ? "field-email"
+        : validateContactField("mobileNumber", contactDetails.mobileNumber)
+          ? "field-mobileNumber"
+          : validateAddressField("provinceCode", addressDetails)
+            ? "field-province"
+            : validateAddressField("cityCode", addressDetails)
+              ? "field-city"
+              : validateAddressField("barangayCode", addressDetails)
+                ? "field-barangay"
+                : validateAddressField("street", addressDetails)
+                  ? "field-street"
+                  : validateAddressField("unitFloor", addressDetails)
+                    ? "field-unitFloor"
+                    : !isPropertyAccessValid(propertyAccess)
+                      ? "field-accessMethod"
+                      : null;
+
+    if (firstInvalidId) {
+      scrollAndFocusElement(firstInvalidId);
+    }
+  };
+
   const handleContinue = () => {
     if (currentStep === 1) {
       handleGoToStep(2);
     } else if (currentStep === 2 && selectedDate && selectedTimeSlot) {
       handleGoToStep(3);
     } else if (currentStep === 3) {
-      const contactOk = isContactDetailsValid(contactDetails);
-      const addressOk = isAddressDetailsValid(addressDetails);
-      if (!contactOk || !addressOk) {
-        setShowStepThreeErrors(true);
+      if (!isForm3Valid) {
+        handleForm3DisabledContinue();
       }
     }
   };
@@ -261,21 +336,25 @@ export default function BookingFormClient() {
 
             {currentStep === 2 && (
               <>
-                <DateSelectionSection
-                  selectedDate={selectedDate}
-                  onSelectDate={handleSelectDate}
-                />
+                <div id="section-date-selection" className="scroll-mt-28">
+                  <DateSelectionSection
+                    selectedDate={selectedDate}
+                    onSelectDate={handleSelectDate}
+                  />
+                </div>
 
                 {selectedDate !== null && (
-                  <TimeSlotSection
-                    selectedDate={selectedDate}
-                    selectedTimeSlot={selectedTimeSlot}
-                    onSelectTimeSlot={setSelectedTimeSlot}
-                    recommendedAssignment={
-                      stepTwoPricing?.recommendedAssignment ?? ""
-                    }
-                    className="animate-booking-reveal"
-                  />
+                  <div id="section-time-slot" className="scroll-mt-28">
+                    <TimeSlotSection
+                      selectedDate={selectedDate}
+                      selectedTimeSlot={selectedTimeSlot}
+                      onSelectTimeSlot={setSelectedTimeSlot}
+                      recommendedAssignment={
+                        stepTwoPricing?.recommendedAssignment ?? ""
+                      }
+                      className="animate-booking-reveal"
+                    />
+                  </div>
                 )}
 
                 <BookingStepActions
@@ -283,6 +362,7 @@ export default function BookingFormClient() {
                   continueLabel="Continue to Contact & Address"
                   onBack={handleBack}
                   onContinue={handleContinue}
+                  onDisabledContinue={handleForm2DisabledContinue}
                   continueDisabled={!selectedDate || !selectedTimeSlot}
                 />
               </>
@@ -304,11 +384,20 @@ export default function BookingFormClient() {
                   className="animate-booking-reveal"
                 />
 
+                <PropertyAccessSection
+                  value={propertyAccess}
+                  onChange={setPropertyAccess}
+                  showError={showStepThreeErrors}
+                  className="animate-booking-reveal"
+                />
+
                 <BookingStepActions
                   showBack
                   continueLabel="Continue to Summary & Deposit"
                   onBack={handleBack}
                   onContinue={handleContinue}
+                  onDisabledContinue={handleForm3DisabledContinue}
+                  continueDisabled={!isForm3Valid}
                 />
               </>
             )}

@@ -290,6 +290,8 @@ export default function AddressSection({
         {/* Row 1: Province + City or Municipality */}
         <div className="grid w-full grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <SelectDropdown
+            id="field-province"
+            containerClassName="scroll-mt-28"
             label="Province"
             required
             placeholder="Select province"
@@ -303,6 +305,8 @@ export default function AddressSection({
           />
 
           <SelectDropdown
+            id="field-city"
+            containerClassName="scroll-mt-28"
             label="City or Municipality"
             required={!isCityDisabled}
             disabled={isCityDisabled}
@@ -315,12 +319,18 @@ export default function AddressSection({
             onBlur={() => {
               if (!isCityDisabled) markTouched("cityCode");
             }}
-            error={isCityDisabled ? undefined : getVisibleError("cityCode")}
+            error={
+              isCityDisabled && !showAllErrors
+                ? undefined
+                : getVisibleError("cityCode")
+            }
           />
         </div>
 
         {/* Row 2: Barangay (Full Width) */}
         <SelectDropdown
+          id="field-barangay"
+          containerClassName="scroll-mt-28"
           label="Barangay"
           required={!isBarangayDisabled}
           disabled={isBarangayDisabled}
@@ -334,13 +344,17 @@ export default function AddressSection({
             if (!isBarangayDisabled) markTouched("barangayCode");
           }}
           error={
-            isBarangayDisabled ? undefined : getVisibleError("barangayCode")
+            isBarangayDisabled && !showAllErrors
+              ? undefined
+              : getVisibleError("barangayCode")
           }
         />
 
         {/* Row 3: Street, Building, or Subdivision + Unit, Floor, or House No. */}
         <div className="grid w-full grid-cols-1 gap-[var(--space-12)] md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <TextInput
+            id="field-street"
+            containerClassName="scroll-mt-28"
             size="lg"
             label="Street, Building, or Subdivision"
             required
@@ -355,6 +369,8 @@ export default function AddressSection({
           />
 
           <TextInput
+            id="field-unitFloor"
+            containerClassName="scroll-mt-28"
             size="lg"
             label="Unit, Floor, or House No."
             required

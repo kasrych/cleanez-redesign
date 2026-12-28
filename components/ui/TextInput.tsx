@@ -119,7 +119,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           ? "border-border-brand-mint bg-surface-primary ring-1 ring-inset ring-border-brand-mint focus-within:border-border-brand-mint focus-within:ring-border-brand-mint"
           : readOnly
             ? "border-border-primary bg-surface-primary"
-            : "border-border-primary bg-surface-primary lg:hover:border-border-brand-navy focus-within:border-border-brand-mint focus-within:ring-1 focus-within:ring-inset focus-within:ring-border-brand-mint";
+            : "border-border-primary bg-surface-primary [&:not(:focus-within)]:lg:hover:border-border-brand-navy focus-within:border-border-brand-mint focus-within:hover:border-border-brand-mint focus-within:ring-1 focus-within:ring-inset focus-within:ring-border-brand-mint";
 
     const iconColorClass = disabled
       ? "text-icon-disabled"

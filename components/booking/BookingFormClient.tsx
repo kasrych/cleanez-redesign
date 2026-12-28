@@ -39,6 +39,7 @@ import PropertyAccessSection, {
   isPropertyAccessValid,
   type PropertyAccessState,
 } from "@/components/booking/PropertyAccessSection";
+import ReviewBookingSection from "@/components/booking/ReviewBookingSection";
 import SpaceDetailsSection, {
   calculateStepTwoPricing,
   createInitialSpaceDetails,
@@ -171,6 +172,9 @@ export default function BookingFormClient() {
     } else if (currentStep === 3) {
       if (!isForm3Valid) {
         handleForm3DisabledContinue();
+      } else {
+        setShowStepThreeErrors(false);
+        handleGoToStep(4);
       }
     }
   };
@@ -409,6 +413,43 @@ export default function BookingFormClient() {
                   onContinue={handleContinue}
                   onDisabledContinue={handleForm3DisabledContinue}
                   continueDisabled={!isForm3Valid}
+                />
+              </>
+            )}
+
+            {currentStep === 4 && category !== null && selectedTier !== null && (
+              <>
+                <ReviewBookingSection
+                  category={category}
+                  selectedTier={selectedTier}
+                  spaceDetails={spaceDetails}
+                  visitFrequency={visitFrequency}
+                  furnishingState={furnishingState}
+                  selectedAddOns={selectedAddOns}
+                  recommendedAssignment={
+                    stepTwoPricing?.recommendedAssignment ?? ""
+                  }
+                  selectedDate={selectedDate}
+                  selectedTimeSlot={selectedTimeSlot}
+                  contactDetails={contactDetails}
+                  addressDetails={addressDetails}
+                  propertyAccess={propertyAccess}
+                  onEditStep={handleGoToStep}
+                  className="animate-booking-reveal"
+                />
+
+                <BookingStepActions
+                  showBack
+                  continueLabel={
+                    isCustomQuote
+                      ? "Request Custom Quote"
+                      : "Confirm & Reserve Crew"
+                  }
+                  shortContinueLabel={
+                    isCustomQuote ? "Request Quote" : "Confirm"
+                  }
+                  onBack={handleBack}
+                  onContinue={handleContinue}
                 />
               </>
             )}

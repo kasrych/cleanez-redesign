@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddressSection, {
   INITIAL_ADDRESS_DETAILS,
   isAddressDetailsValid,
   validateAddressField,
   type AddressDetailsState,
 } from "@/components/booking/AddressSection";
+import BookingConfirmationState from "@/components/booking/BookingConfirmationState";
 import BookingIntroBanner from "@/components/booking/BookingIntroBanner";
+import BookingProcessingState from "@/components/booking/BookingProcessingState";
 import BookingProgress, {
   type BookingStepNumber,
 } from "@/components/booking/BookingProgress";
@@ -51,7 +53,23 @@ import SpaceDetailsSection, {
 } from "@/components/booking/SpaceDetailsSection";
 import TimeSlotSection from "@/components/booking/TimeSlotSection";
 
+type BookingStatus = "editing" | "processing" | "confirmed";
+
+function generateBookingReference(): string {
+  const now = new Date();
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let suffix = "";
+  for (let i = 0; i < 4; i += 1) {
+    suffix += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return `CEZ-${yy}${mm}-${suffix}`;
+}
+
 export default function BookingFormClient() {
+  const [bookingStatus, setBookingStatus] = useState<BookingStatus>("editing");
+  const [bookingReference, setBookingReference] = useState("");
   const [currentStep, setCurrentStep] = useState<BookingStepNumber>(1);
   const [category, setCategory] = useState<ServiceCategory | null>(null);
   const [selectedTier, setSelectedTier] = useState<CleaningTier | null>(null);
@@ -188,6 +206,40 @@ export default function BookingFormClient() {
     scrollAndFocusElement("field-paymentOrQuote");
   };
 
+  useEffect(() => {
+    if (bookingStatus !== "processing") return;
+
+    const timerId = window.setTimeout(() => {
+      setBookingStatus("confirmed");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 2400);
+
+    return () => window.clearTimeout(timerId);
+  }, [bookingStatus]);
+
+  const handleBookAnother = () => {
+    setBookingStatus("editing");
+    setBookingReference("");
+    setCurrentStep(1);
+    setCategory(null);
+    setSelectedTier(null);
+    setSpaceDetails(createInitialSpaceDetails("residential"));
+    setVisitFrequency("bi-weekly");
+    setFurnishingState("bare");
+    setSelectedAddOns([]);
+    setSelectedDate(null);
+    setSelectedTimeSlot(null);
+    setShowStepTwoErrors(false);
+    setContactDetails(INITIAL_CONTACT_DETAILS);
+    setAddressDetails(INITIAL_ADDRESS_DETAILS);
+    setPropertyAccess(INITIAL_PROPERTY_ACCESS);
+    setShowStepThreeErrors(false);
+    setPaymentMethod(null);
+    setQuoteDeliveryChannel(null);
+    setShowStepFourErrors(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleContinue = () => {
     if (currentStep === 1) {
       handleGoToStep(2);
@@ -204,6 +256,11 @@ export default function BookingFormClient() {
     } else if (currentStep === 4) {
       if (!isForm4Valid) {
         handleForm4DisabledContinue();
+      } else {
+        setShowStepFourErrors(false);
+        setBookingReference(generateBookingReference());
+        setBookingStatus("processing");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
   };
@@ -310,6 +367,50 @@ export default function BookingFormClient() {
     : isCustomQuote
       ? "custom"
       : "default";
+
+  if (bookingStatus === "processing") {
+    return (
+      <section
+        aria-label="Processing your CleanEZ booking"
+        className="mx-auto flex w-full max-w-[1679px] flex-col items-center justify-center px-0 pt-[var(--space-96)] pb-[var(--space-80)] lg:px-[var(--space-40)] lg:pt-[var(--space-120)] xl:px-[var(--padding-horizontal)]"
+      >
+        <BookingProcessingState
+          isCustomQuote={isCustomQuote}
+          paymentMethod={paymentMethod}
+        />
+      </section>
+    );
+  }
+
+  if (bookingStatus === "confirmed" && category !== null && selectedTier !== null) {
+    return (
+      <section
+        aria-label="CleanEZ booking confirmation"
+        className="mx-auto flex w-full max-w-[1679px] flex-col px-0 pt-[var(--space-96)] pb-[var(--space-80)] lg:px-[var(--space-40)] lg:pt-[var(--space-120)] xl:px-[var(--padding-horizontal)]"
+      >
+        <BookingConfirmationState
+          isCustomQuote={isCustomQuote}
+          bookingReference={bookingReference}
+          category={category}
+          selectedTier={selectedTier}
+          spaceDetails={spaceDetails}
+          visitFrequency={visitFrequency}
+          furnishingState={furnishingState}
+          recommendedAssignment={stepTwoPricing?.recommendedAssignment ?? ""}
+          selectedDate={selectedDate}
+          selectedTimeSlot={selectedTimeSlot}
+          contactDetails={contactDetails}
+          addressDetails={addressDetails}
+          propertyAccess={propertyAccess}
+          paymentMethod={paymentMethod}
+          quoteDeliveryChannel={quoteDeliveryChannel}
+          estimatedTotal={estimatedTotal}
+          dueToday={dueToday}
+          onBookAnother={handleBookAnother}
+        />
+      </section>
+    );
+  }
 
   return (
     <section

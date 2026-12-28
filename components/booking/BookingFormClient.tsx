@@ -34,6 +34,10 @@ import FrequencyOrFurnishingSection, {
   type VisitFrequency,
 } from "@/components/booking/FrequencyOrFurnishingSection";
 import LiveQuoteSummary from "@/components/booking/LiveQuoteSummary";
+import PaymentOrQuoteSection, {
+  type PaymentMethod,
+  type QuoteDeliveryChannel,
+} from "@/components/booking/PaymentOrQuoteSection";
 import PropertyAccessSection, {
   INITIAL_PROPERTY_ACCESS,
   isPropertyAccessValid,
@@ -72,6 +76,22 @@ export default function BookingFormClient() {
     INITIAL_PROPERTY_ACCESS
   );
   const [showStepThreeErrors, setShowStepThreeErrors] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(
+    null
+  );
+  const [quoteDeliveryChannel, setQuoteDeliveryChannel] =
+    useState<QuoteDeliveryChannel | null>(null);
+  const [showStepFourErrors, setShowStepFourErrors] = useState(false);
+
+  const handleSelectPaymentMethod = (method: PaymentMethod) => {
+    setPaymentMethod(method);
+    setShowStepFourErrors(false);
+  };
+
+  const handleSelectQuoteChannel = (channel: QuoteDeliveryChannel) => {
+    setQuoteDeliveryChannel(channel);
+    setShowStepFourErrors(false);
+  };
 
   const handleSelectDate = (nextDate: Date) => {
     setSelectedDate(nextDate);
@@ -163,6 +183,11 @@ export default function BookingFormClient() {
     }
   };
 
+  const handleForm4DisabledContinue = () => {
+    setShowStepFourErrors(true);
+    scrollAndFocusElement("field-paymentOrQuote");
+  };
+
   const handleContinue = () => {
     if (currentStep === 1) {
       handleGoToStep(2);
@@ -175,6 +200,10 @@ export default function BookingFormClient() {
       } else {
         setShowStepThreeErrors(false);
         handleGoToStep(4);
+      }
+    } else if (currentStep === 4) {
+      if (!isForm4Valid) {
+        handleForm4DisabledContinue();
       }
     }
   };
@@ -269,6 +298,9 @@ export default function BookingFormClient() {
   const isCustomQuote = Boolean(
     hasStepTwoProperty && stepTwoPricing?.isCustomQuote
   );
+  const isForm4Valid = isCustomQuote
+    ? Boolean(quoteDeliveryChannel)
+    : Boolean(paymentMethod);
   const estimatedTotal = subtotalBeforeDiscount - discountAmount;
   const dueToday =
     !hasStepOnePackage || isCustomQuote ? 0 : Math.round(estimatedTotal * 0.5);
@@ -438,6 +470,18 @@ export default function BookingFormClient() {
                   className="animate-booking-reveal"
                 />
 
+                <PaymentOrQuoteSection
+                  isCustomQuote={isCustomQuote}
+                  paymentMethod={paymentMethod}
+                  quoteDeliveryChannel={quoteDeliveryChannel}
+                  onPaymentMethodChange={handleSelectPaymentMethod}
+                  onQuoteDeliveryChannelChange={handleSelectQuoteChannel}
+                  contactEmail={contactDetails.email}
+                  contactMobile={contactDetails.mobileNumber}
+                  showError={showStepFourErrors}
+                  className="animate-booking-reveal"
+                />
+
                 <BookingStepActions
                   showBack
                   continueLabel={
@@ -450,6 +494,8 @@ export default function BookingFormClient() {
                   }
                   onBack={handleBack}
                   onContinue={handleContinue}
+                  onDisabledContinue={handleForm4DisabledContinue}
+                  continueDisabled={!isForm4Valid}
                 />
               </>
             )}

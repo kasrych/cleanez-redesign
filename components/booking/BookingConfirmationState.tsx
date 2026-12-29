@@ -1,17 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import confetti from "canvas-confetti";
 import {
-  CalendarCheck,
   Check,
   CheckCircle,
-  ClipboardText,
-  Clock,
   Copy,
   DownloadSimple,
-  IdentificationCard,
-  Sparkle,
 } from "@phosphor-icons/react";
 import { getExtraRoomsForCategory } from "@/components/booking/Accordion";
 import type { AddressDetailsState } from "@/components/booking/AddressSection";
@@ -331,38 +327,30 @@ export default function BookingConfirmationState({
   const nextSteps = isCustomQuote
     ? [
         {
-          icon: <ClipboardText size={20} weight="regular" aria-hidden="true" />,
-          title: "Dispatch reviews your space",
-          body: "Our specialists assess your floor area and requirements.",
+          title: "Space Review",
+          body: "Our dispatch team reviews your property details.",
         },
         {
-          icon: <Clock size={20} weight="regular" aria-hidden="true" />,
-          title: "Proposal sent within 2 hours",
-          body: `Delivered straight to your ${channelLabel}.`,
+          title: "2-Hour Proposal",
+          body: "Receive your tailored crew plan and rate estimate.",
         },
         {
-          icon: <CalendarCheck size={20} weight="regular" aria-hidden="true" />,
-          title: "Approve to lock in your crew",
-          body: "Your 50% deposit is only due once you approve.",
+          title: "Lock In Crew",
+          body: "Approve the quote to confirm your cleaning schedule.",
         },
       ]
     : [
         {
-          icon: (
-            <IdentificationCard size={20} weight="regular" aria-hidden="true" />
-          ),
-          title: "Crew IDs emailed before arrival",
-          body: "We'll send your assigned team's details ahead of time.",
+          title: "Crew IDs Sent",
+          body: "We'll email your assigned team's details before arrival.",
         },
         {
-          icon: <Sparkle size={20} weight="regular" aria-hidden="true" />,
-          title: "Crew arrives in your window",
+          title: "Crew Arrives",
           body: "All vacuums, mops, and eco-safe supplies included.",
         },
         {
-          icon: <CheckCircle size={20} weight="regular" aria-hidden="true" />,
-          title: "Walkthrough & remaining balance",
-          body: "Settle the remaining 50% only after your walkthrough.",
+          title: "Final Walkthrough",
+          body: "Settle the remaining 50% only after your approval.",
         },
       ];
 
@@ -554,35 +542,49 @@ export default function BookingConfirmationState({
           )}
         </div>
 
-        {/* What Happens Next Strip */}
+        {/* What Happens Next Strip (Stats Bar sunlit aesthetic, borderless 12px) */}
         <div
           style={{ animationDelay: "240ms" }}
-          className="animate-fade-up flex w-full flex-col gap-[var(--space-16)] rounded-12 border border-border-primary bg-surface-secondary p-[var(--booking-card-padding)]"
+          className="animate-fade-up relative w-full overflow-hidden rounded-12"
         >
-          <h2 className="type-body-tiny font-bold tracking-wider uppercase text-text-body-secondary">
-            What happens next
-          </h2>
+          <Image
+            src="/images/stats-bar-bg.webp"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 672px"
+            className="pointer-events-none select-none object-cover object-center"
+            aria-hidden="true"
+          />
 
-          <ol className="grid w-full grid-cols-1 gap-[var(--space-16)] md:grid-cols-3">
-            {nextSteps.map((step, index) => (
-              <li
-                key={step.title}
-                className="flex flex-row items-start gap-[var(--space-12)] md:flex-col md:gap-[var(--space-8)]"
-              >
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-primary-mint text-icon-primary">
-                  {step.icon}
-                </span>
-                <div className="flex min-w-0 flex-col gap-[var(--space-2)]">
-                  <p className="type-body-sm font-bold text-text-primary">
-                    {index + 1}. {step.title}
-                  </p>
-                  <p className="type-body-tiny text-text-body-secondary">
-                    {step.body}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div className="relative z-10 flex w-full flex-col gap-[var(--space-16)] p-[var(--space-20)] md:p-[var(--space-24)]">
+            <h2 className="type-body-tiny font-bold tracking-wider uppercase text-text-body-primary">
+              What happens next
+            </h2>
+
+            <ol className="grid w-full grid-cols-1 gap-[var(--space-16)] md:grid-cols-3 md:gap-[var(--space-20)]">
+              {nextSteps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="flex flex-row items-start gap-[var(--space-12)] md:flex-col md:gap-[var(--space-12)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="type-body-sm inline-flex size-8 shrink-0 items-center justify-center rounded-8 bg-surface-brand font-bold text-text-on-primary tabular-nums"
+                  >
+                    {index + 1}
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-[var(--space-4)]">
+                    <p className="type-tagline text-text-primary">
+                      {step.title}
+                    </p>
+                    <p className="type-body-sm text-text-body-primary">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
 
         {/* Bottom Actions */}

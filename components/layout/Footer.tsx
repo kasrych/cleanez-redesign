@@ -76,7 +76,7 @@ export default function Footer({
         {/* Newsletter Row */}
         <section
           aria-labelledby="footer-newsletter-heading"
-          className="flex w-full flex-col gap-[var(--space-20)] pb-[var(--space-40)] lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--space-40)] lg:pt-[var(--space-24)]"
+          className="flex w-full flex-col gap-[var(--space-20)] pb-[var(--space-40)] lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--space-40)] lg:pt-[var(--space-24)] lg:pb-[var(--space-48)]"
         >
           <div className="flex flex-1 flex-col gap-[var(--space-12)]">
             <h3
@@ -91,7 +91,7 @@ export default function Footer({
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-[var(--space-8)] lg:w-auto lg:shrink-0">
+          <div className="relative flex w-full flex-col gap-[var(--space-8)] lg:w-auto lg:shrink-0">
             <form
               onSubmit={handleSubscribe}
               className="flex w-full flex-col gap-[var(--space-8)] lg:flex-row lg:items-center"
@@ -127,7 +127,7 @@ export default function Footer({
             {subscribedEmail && (
               <p
                 role="status"
-                className="type-body-sm text-text-subtle-accent-on-primary"
+                className="type-body-sm text-text-subtle-accent-on-primary lg:absolute lg:top-full lg:right-0 lg:left-0 lg:mt-[var(--space-8)] lg:w-full"
               >
                 Thanks for subscribing! We&apos;ll send promos &amp; updates to{" "}
                 {subscribedEmail}.
@@ -143,7 +143,7 @@ export default function Footer({
         />
 
         {/* Main Footer Links Grid (strictly CSS Grid: 1 -> 2 -> 4 columns) */}
-        <div className="grid w-full grid-cols-1 gap-[var(--space-40)] py-[var(--space-40)] md:grid-cols-2 lg:grid-cols-4 lg:pb-[var(--space-24)]">
+        <div className="grid w-full grid-cols-1 gap-[var(--space-40)] pt-[var(--space-40)] pb-[var(--space-16)] md:grid-cols-2 lg:grid-cols-4 lg:pb-[var(--space-16)]">
           {/* Column 1: Brand Summary & Socials */}
           <div className="flex flex-col items-start gap-[var(--space-16)]">
             <p className="type-body-regular text-text-secondary-on-primary">
@@ -262,7 +262,7 @@ export default function Footer({
         </div>
 
         {/* Oversized Brand Wordmark */}
-        <div className="w-full py-[var(--space-20)] lg:py-[var(--space-64)]">
+        <div className="w-full pt-[var(--space-8)] pb-[var(--space-16)] lg:pt-[var(--space-20)] lg:pb-[var(--space-32)]">
           <Image
             src="/icons/brand-signature.svg"
             alt="CleanEZ"

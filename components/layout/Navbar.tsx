@@ -8,10 +8,10 @@ import BrandLogo from "@/components/ui/BrandLogo";
 import Button, { getButtonClasses } from "@/components/ui/Button";
 
 const NAV_LINKS = [
-  { label: "Services", href: "/#services" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "About Us", href: "/about" },
-  { label: "FAQs", href: "/#faqs" },
+  { label: "Services", href: "/#services", sectionId: "services" },
+  { label: "How It Works", href: "/#how-it-works", sectionId: "how-it-works" },
+  { label: "About Us", href: "/about", sectionId: null },
+  { label: "FAQs", href: "/#faqs", sectionId: "faq" },
 ] as const;
 
 const TOP_THRESHOLD = 10;
@@ -24,6 +24,7 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const [isHoveringTopZone, setIsHoveringTopZone] = useState(false);
   const [isHoveringHeader, setIsHoveringHeader] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
 
   const lastScrollY = useRef(0);
   const isMenuOpenRef = useRef(false);
@@ -100,11 +101,67 @@ export default function Navbar() {
     return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
+  // Scroll-spy for homepage anchor sections
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sectionIds = NAV_LINKS.map((l) => l.sectionId).filter(
+      (id): id is NonNullable<typeof id> => id !== null
+    );
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const visibleIds = new Set<string>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleIds.add(entry.target.id);
+          } else {
+            visibleIds.delete(entry.target.id);
+          }
+        });
+
+        const firstVisible = sectionIds.find((id) => visibleIds.has(id));
+        if (firstVisible) {
+          setActiveSectionId(firstVisible);
+        } else if (window.scrollY < 400) {
+          setActiveSectionId(null);
+        }
+      },
+      {
+        rootMargin: "-96px 0px -45% 0px",
+        threshold: 0,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [pathname]);
+
   const isShown =
     isMenuOpen || isAtTop || isVisible || isHoveringTopZone || isHoveringHeader;
   const hasSurfaceFill = isMenuOpen || !isAtTop;
   const isHeroTransparent = pathname === "/" && !hasSurfaceFill;
   const isBookingPage = pathname?.startsWith("/book") ?? false;
+
+  const isLinkActive = (link: (typeof NAV_LINKS)[number]): boolean => {
+    if (isBookingPage) return false;
+    if (link.sectionId === null) {
+      return (
+        pathname === link.href ||
+        Boolean(pathname?.startsWith(`${link.href}/`))
+      );
+    }
+    return pathname === "/" && !isAtTop && activeSectionId === link.sectionId;
+  };
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -112,8 +169,8 @@ export default function Navbar() {
     ? "text-text-on-primary"
     : "text-text-primary";
   const linkColorClass = isHeroTransparent
-    ? "text-text-on-primary hover:text-text-subtle-accent-on-primary"
-    : "text-text-primary hover:text-text-accent";
+    ? "text-text-on-primary"
+    : "text-text-primary";
   const menuIconColorClass = isHeroTransparent
     ? "text-icon-on-primary"
     : "text-icon-primary";
@@ -161,15 +218,34 @@ export default function Navbar() {
             aria-label="Primary navigation"
             className="hidden items-center gap-[var(--space-24)] justify-self-center lg:flex"
           >
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`type-body-regular whitespace-nowrap rounded-4 font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${linkColorClass}`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = isLinkActive(link);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => {
+                    if (link.sectionId) {
+                      setActiveSectionId(link.sectionId);
+                    }
+                  }}
+                  className={`group type-body-regular relative inline-flex items-center whitespace-nowrap rounded-4 py-[var(--space-4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${linkColorClass} ${
+                    isActive ? "font-bold" : "font-medium"
+                  }`}
+                >
+                  <span>{link.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none ${
+                      isActive
+                        ? "w-full bg-text-accent-on-primary"
+                        : "w-0 bg-text-primary group-hover:w-full group-focus-visible:w-full"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right: Desktop CTA (lg+) & Mobile/Tablet Menu Toggle (< lg) */}
@@ -275,16 +351,29 @@ export default function Navbar() {
                 aria-label="Mobile navigation"
                 className="flex w-full flex-col gap-[var(--space-8)]"
               >
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={closeMenu}
-                    className="type-body-lg flex min-h-12 w-full items-center rounded-4 py-[var(--space-12)] font-medium text-text-primary transition-colors duration-200 hover:text-text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                {NAV_LINKS.map((link) => {
+                  const isActive = isLinkActive(link);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => {
+                        if (link.sectionId) {
+                          setActiveSectionId(link.sectionId);
+                        }
+                        closeMenu();
+                      }}
+                      className={`type-body-lg flex min-h-12 w-full items-center rounded-4 px-[var(--space-12)] py-[var(--space-12)] text-text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-brand-navy ${
+                        isActive
+                          ? "border-l-2 border-text-accent-on-primary bg-surface-primary-mint font-bold"
+                          : "font-medium hover:bg-surface-primary-hover"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
               </nav>
 
               <div

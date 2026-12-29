@@ -654,3 +654,17 @@
     stroke-dashoffset: 0;
   }
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  canvas {
+    display: none !important;
+  }
+}

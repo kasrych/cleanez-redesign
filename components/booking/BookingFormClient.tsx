@@ -230,30 +230,6 @@ export default function BookingFormClient() {
     return () => window.clearTimeout(timerId);
   }, [bookingStatus]);
 
-  const handleBookAnother = () => {
-    setBookingStatus("editing");
-    setBookingReference("");
-    setCurrentStep(1);
-    setCategory(null);
-    setSelectedTier(null);
-    setSpaceDetails(createInitialSpaceDetails("residential"));
-    setVisitFrequency("bi-weekly");
-    setFurnishingState("bare");
-    setSelectedAddOns([]);
-    setSelectedDate(null);
-    setSelectedTimeSlot(null);
-    setShowStepTwoErrors(false);
-    setContactDetails(INITIAL_CONTACT_DETAILS);
-    setAddressDetails(INITIAL_ADDRESS_DETAILS);
-    setPropertyAccess(INITIAL_PROPERTY_ACCESS);
-    setShowStepThreeErrors(false);
-    setPaymentMethod(null);
-    setQuoteDeliveryChannel(null);
-    setAgreedToTerms(false);
-    setShowStepFourErrors(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const handleContinue = () => {
     if (currentStep === 1) {
       handleGoToStep(2);
@@ -411,6 +387,7 @@ export default function BookingFormClient() {
           spaceDetails={spaceDetails}
           visitFrequency={visitFrequency}
           furnishingState={furnishingState}
+          selectedAddOns={selectedAddOns}
           recommendedAssignment={stepTwoPricing?.recommendedAssignment ?? ""}
           selectedDate={selectedDate}
           selectedTimeSlot={selectedTimeSlot}
@@ -421,7 +398,6 @@ export default function BookingFormClient() {
           quoteDeliveryChannel={quoteDeliveryChannel}
           estimatedTotal={estimatedTotal}
           dueToday={dueToday}
-          onBookAnother={handleBookAnother}
         />
       </section>
     );

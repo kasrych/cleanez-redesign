@@ -49,7 +49,8 @@ const STEPS = [
       "Review your booking, pay a 50% deposit to reserve, and settle the rest after.",
     Icon: Receipt,
     desktopStaggerClass: "lg:mt-[var(--how-it-works-card-4-pt)]",
-    mobileDeckClass: "max-md:top-[168px] max-md:z-40",
+    mobileDeckClass:
+      "max-md:relative max-md:mt-[168px] max-md:z-40 motion-reduce:max-md:mt-0",
     desktopRange: [0.6, 0.82] as const,
     mobileRange: [0.55, 0.8] as const,
   },
@@ -165,8 +166,8 @@ export default function HowItWorks() {
     >
       {/* Tall Scroll Runway (collapses to normal flow under prefers-reduced-motion) */}
       <div className="mt-0 h-[320vh] pt-0 md:h-[260vh] motion-reduce:h-auto">
-        {/* Sticky Viewport Stage (mobile pins at top-0 with 20px top padding) */}
-        <div className="sticky top-0 flex min-h-[100dvh] w-full flex-col justify-start pt-[var(--space-20)] pb-[var(--space-20)] md:justify-center md:py-[var(--padding-vertical)] motion-reduce:static motion-reduce:min-h-0 motion-reduce:py-[var(--padding-vertical)]">
+        {/* Sticky Viewport Stage (mobile hugs content with exact 20px bottom padding) */}
+        <div className="sticky top-0 flex w-full flex-col justify-start pt-[var(--padding-vertical)] pb-[var(--space-20)] md:min-h-[100dvh] md:justify-center md:py-[var(--padding-vertical)] motion-reduce:static motion-reduce:min-h-0 motion-reduce:pt-[var(--padding-vertical)] motion-reduce:pb-[var(--space-20)] motion-reduce:md:py-[var(--padding-vertical)]">
           <div className="mx-auto mt-0 flex w-full max-w-[1679px] flex-col gap-[var(--space-20)] px-[var(--padding-horizontal)] pt-0 md:gap-[var(--space-40)]">
             {/* Section Introduction */}
             <div className="mt-0 flex w-full flex-col items-start gap-[var(--section-intro-gap)] pt-0">
@@ -194,10 +195,11 @@ export default function HowItWorks() {
               </h2>
             </div>
 
-            {/* Cards Stage: Mobile overlapping deck | Tablet 2x2 aligned | Desktop 4-col staggered hugging */}
-            <div className="relative min-h-[450px] w-full md:grid md:min-h-0 md:grid-cols-2 md:items-stretch md:gap-[var(--space-20)] lg:grid-cols-4 lg:items-start motion-reduce:flex motion-reduce:min-h-0 motion-reduce:flex-col motion-reduce:gap-[var(--space-16)] motion-reduce:md:grid">
+            {/* Cards Stage: Mobile overlapping deck (hugs Card 4) | Tablet 2x2 aligned | Desktop 4-col staggered hugging */}
+            <div className="relative w-full md:grid md:grid-cols-2 md:items-stretch md:gap-[var(--space-20)] lg:grid-cols-4 lg:items-start motion-reduce:flex motion-reduce:flex-col motion-reduce:gap-[var(--space-16)] motion-reduce:md:grid">
               {STEPS.map((step, index) => {
                 const StepIcon = step.Icon;
+                const isLastMobileCard = index === STEPS.length - 1;
                 return (
                   <div
                     key={step.stepNumber}
@@ -205,7 +207,10 @@ export default function HowItWorks() {
                       cardRefs.current[index] = el;
                     }}
                     className={[
-                      "w-full will-change-transform max-md:absolute max-md:inset-x-0 motion-reduce:will-change-auto motion-reduce:max-md:static motion-reduce:max-md:top-auto",
+                      "w-full will-change-transform motion-reduce:will-change-auto motion-reduce:max-md:static motion-reduce:max-md:top-auto",
+                      isLastMobileCard
+                        ? ""
+                        : "max-md:absolute max-md:inset-x-0",
                       step.mobileDeckClass,
                       step.desktopStaggerClass,
                     ].join(" ")}

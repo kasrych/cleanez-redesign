@@ -143,7 +143,7 @@ export default function WhyChooseUs() {
           </div>
 
           {/* Overlaid Typography (Constrained to 1679px on Widescreen) */}
-          <div className="relative z-10 mx-auto flex w-full max-w-[1679px] flex-1 flex-col items-start justify-between gap-[var(--space-48)] px-[var(--padding-horizontal)] pt-[var(--space-32)] pb-[var(--space-20)] text-left md:justify-end md:gap-[var(--space-24)] md:py-[var(--space-40)] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--space-48)] lg:py-[var(--space-80)]">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1679px] flex-1 flex-col items-start justify-between gap-[var(--space-48)] px-[var(--padding-horizontal)] pt-[var(--padding-vertical)] pb-[var(--space-20)] text-left md:justify-end md:gap-[var(--space-24)] md:py-[var(--space-40)] lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--space-48)] lg:py-[var(--space-80)]">
             {/* Headline */}
             <h2
               id="why-choose-us-heading"

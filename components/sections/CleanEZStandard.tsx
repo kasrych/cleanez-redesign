@@ -11,7 +11,7 @@ export default function CleanEZStandard() {
       aria-labelledby="cleanez-standard-heading"
       className="scroll-mt-24 w-full bg-surface-primary-mint"
     >
-      <div className="mx-auto w-full max-w-[1679px] px-[var(--padding-horizontal)] py-[var(--padding-vertical)]">
+      <div className="mx-auto w-full max-w-[1679px] px-[var(--padding-horizontal)] py-[var(--space-20)] md:py-[var(--padding-vertical)]">
         {/* Mobile/Tablet: stacked cards | Desktop: unified 2-column floating white card */}
         <div className="flex w-full flex-col gap-[var(--space-16)] lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch lg:gap-0 lg:overflow-hidden lg:rounded-8 lg:bg-surface-secondary lg:shadow-sm">
           {/* Left Column: Copy, Guarantee Callout & CTAs */}

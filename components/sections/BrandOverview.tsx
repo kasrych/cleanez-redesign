@@ -72,7 +72,7 @@ export default function BrandOverview() {
       aria-labelledby="brand-overview-heading"
       className="w-full bg-surface-primary"
     >
-      <div className="mx-auto flex w-full max-w-[1679px] flex-col items-center gap-[var(--space-40)] px-[var(--padding-horizontal)] pt-[var(--brand-intro-top-padding)] pb-[var(--padding-horizontal)]">
+      <div className="mx-auto flex w-full max-w-[1679px] flex-col items-center gap-[var(--space-40)] px-[var(--padding-horizontal)] pt-[var(--brand-intro-top-padding)] pb-[var(--padding-vertical)] md:pb-[var(--padding-horizontal)]">
         {/* Intro Copy & CTAs */}
         <div className="flex w-full max-w-[677px] flex-col items-center gap-[var(--space-24)] text-left md:text-center">
           <div className="flex w-full flex-col gap-[var(--space-8)]">

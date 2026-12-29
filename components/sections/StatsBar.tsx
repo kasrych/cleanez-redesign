@@ -34,7 +34,7 @@ export default function StatsBar() {
   return (
     <section
       aria-label="CleanEZ trust guarantees"
-      className="relative z-20 -mt-[56px] w-full pb-[var(--space-20)] md:-mt-[102px] md:pb-[var(--space-40)] lg:pb-[var(--space-48)]"
+      className="relative z-20 -mt-[56px] w-full pb-[var(--padding-vertical)] md:-mt-[102px] md:pb-[var(--space-40)] lg:pb-[var(--space-48)]"
     >
       <div className="mx-auto w-full max-w-[1679px] px-[var(--padding-horizontal)]">
         {/* White outer separation stroke */}

@@ -224,7 +224,7 @@ export default function Services() {
         </div>
       )}
 
-      <div className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-40)] px-[var(--padding-horizontal)] py-[var(--padding-vertical)]">
+      <div className="mx-auto flex w-full max-w-[1679px] flex-col gap-[var(--space-40)] px-[var(--padding-horizontal)] pt-[var(--padding-vertical)] pb-[var(--space-20)] md:py-[var(--padding-vertical)]">
         {/* Section Introduction */}
         <div className="flex w-full flex-col items-start gap-[var(--section-intro-gap)]">
           {/* Eyebrow */}

@@ -185,7 +185,7 @@
 
   /* --- Semantic Spacing (Mobile Default) --- */
   --padding-horizontal: var(--space-20);
-  --padding-vertical: var(--space-20);
+  --padding-vertical: var(--space-40);
   --card-padding: var(--space-20);
   --card-padding-x: var(--space-20);
   --card-padding-y: var(--space-20);

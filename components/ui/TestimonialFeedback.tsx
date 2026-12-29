@@ -193,7 +193,7 @@ export default function TestimonialFeedback({
         {/* Middle: Stars + Service Pill + Quote */}
         <div className="flex min-w-0 flex-1 flex-col items-start gap-[var(--space-20)]">
           {/* Rating + Service Pill */}
-          <div className="flex w-full flex-col items-start gap-[var(--space-8)] lg:flex-row lg:items-center lg:gap-[var(--space-12)]">
+          <div className="flex w-full flex-col items-start gap-[var(--space-8)] xl:flex-row xl:items-center xl:gap-[var(--space-12)]">
             <div className="flex shrink-0 items-center gap-[var(--space-8)]">
               <div
                 aria-label={`${active.rating} out of 5 stars`}
@@ -219,7 +219,7 @@ export default function TestimonialFeedback({
           </div>
 
           {/* Quote Copy (stable min-height prevents nav bar jumping across slides) */}
-          <blockquote className="type-body-lg min-h-[196px] w-full text-text-primary sm:min-h-[140px] lg:min-h-[180px]">
+          <blockquote className="type-body-lg min-h-[196px] w-full text-text-primary sm:min-h-[140px] lg:type-body-regular lg:min-h-[160px] xl:type-body-lg xl:min-h-[180px]">
             &ldquo;{active.quote}&rdquo;
           </blockquote>
         </div>
